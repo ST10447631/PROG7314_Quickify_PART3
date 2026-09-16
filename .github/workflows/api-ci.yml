@@ -1,0 +1,25 @@
+name: API CI
+
+on:
+  push:
+    paths:
+      - 'api/**'
+      - '.github/workflows/api-ci.yml'
+  pull_request:
+    paths:
+      - 'api/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore api/Quickify.sln
+      - name: Build
+        run: dotnet build api/Quickify.sln --no-restore --configuration Release
+      - name: Test
+        run: dotnet test api/Quickify.sln --no-build --configuration Release

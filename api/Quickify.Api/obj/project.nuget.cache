@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "P3oQosxJQZk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mooll\\AndroidStudioProjects\\PROG7312_Quickify_PART2\\api\\Quickify.Api\\Quickify.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\mooll\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.11\\microsoft.aspnetcore.openapi.10.0.11.nupkg.sha512",
+    "C:\\Users\\mooll\\.nuget\\packages\\microsoft.openapi\\2.7.5\\microsoft.openapi.2.7.5.nupkg.sha512"
+  ],
+  "logs": []
+}
