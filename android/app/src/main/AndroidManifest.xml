@@ -12,6 +12,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Quickify">
+        <activity android:name=".ui.role.RoleSelectionActivity" android:exported="false" />
+        <activity android:name=".ui.customer.CustomerHomeActivity" android:exported="false" />
         <activity
             android:name=".ui.signin.SignInActivity"
             android:exported="true">

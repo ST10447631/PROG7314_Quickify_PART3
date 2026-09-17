@@ -18,6 +18,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 /*
-Android CI TEST FIX
+Android CI TEST FIX 2
  */
 }

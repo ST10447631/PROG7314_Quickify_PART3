@@ -23,6 +23,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.quickify.app.ui.role.RoleSelectionActivity
+
 @AndroidEntryPoint
 class SignInActivity : AppCompatActivity() {
 
@@ -93,6 +95,8 @@ class SignInActivity : AppCompatActivity() {
     }
 
     private fun goToNextScreen() {
-        Log.d(tag, "Navigating past sign-in")
+        Log.d(tag, "Navigating past sign-in to role selection")
+        startActivity(Intent(this, RoleSelectionActivity::class.java))
+        finish()
     }
 }
