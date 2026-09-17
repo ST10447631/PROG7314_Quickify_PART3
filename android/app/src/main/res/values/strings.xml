@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Quickify</string>
+    <string name="default_web_client_id">434758783347-0gff9ktqlt93oi2jr38legvv5khjindl.apps.googleusercontent.com</string>
 </resources>
