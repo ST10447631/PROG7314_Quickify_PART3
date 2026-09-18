@@ -1,4 +1,12 @@
 <resources>
     <string name="app_name">Quickify</string>
     <string name="default_web_client_id">434758783347-0gff9ktqlt93oi2jr38legvv5khjindl.apps.googleusercontent.com</string>
+
+    <!-- Sign in / landing -->
+    <string name="sign_in_tagline">Verified trades. Fast callouts.</string>
+    <string name="sign_in_feature_verified">Certified &amp; verified professionals</string>
+    <string name="sign_in_feature_tracking">Track your callout, live</string>
+    <string name="sign_in_feature_private">Your address stays private until confirmed</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_terms">By continuing you agree to Quickify\'s\nTerms of Service and Privacy Policy</string>
 </resources>
