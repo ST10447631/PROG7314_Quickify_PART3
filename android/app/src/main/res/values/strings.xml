@@ -9,4 +9,13 @@
     <string name="sign_in_feature_private">Your address stays private until confirmed</string>
     <string name="sign_in_google">Continue with Google</string>
     <string name="sign_in_terms">By continuing you agree to Quickify\'s\nTerms of Service and Privacy Policy</string>
+
+    <!-- Role selection -->
+    <string name="role_title">How will you use Quickify?</string>
+    <string name="role_subtitle">This can\'t be changed later</string>
+    <string name="role_need_help_title">I need help</string>
+    <string name="role_need_help_desc">Request plumbers, electricians and other trades near you</string>
+    <string name="role_provider_title">I provide services</string>
+    <string name="role_provider_desc">Receive nearby job requests and send quotes</string>
+    <string name="role_coming_soon">Coming soon</string>
 </resources>
