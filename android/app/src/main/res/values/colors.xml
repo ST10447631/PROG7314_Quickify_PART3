@@ -2,4 +2,29 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+
+    <color name="brand_coral">#FF5A3C</color>
+    <color name="brand_gradient_start">#FF6D4F</color>
+    <color name="brand_gradient_end">#F04F32</color>
+    <color name="brand_coral_soft">#FFF4EC</color>       <!-- info boxes, step-number circles -->
+
+    <color name="surface_selected">#FFF9F6</color>       <!-- selected option card fill -->
+    <color name="surface_card">#FAF7F4</color>           <!-- summary cards -->
+    <color name="border_subtle">#EBE4DF</color>         <!-- outlines, unselected cards -->
+    <color name="divider">#EEE6E0</color>
+    <color name="progress_track">#EFE7E1</color>
+
+    <color name="ink">#0F0F0F</color>                    <!-- headings, values -->
+    <color name="ink_secondary">#514947</color>         <!-- body text, labels -->
+    <color name="ink_muted">#857770</color>             <!-- subtitles, hints -->
+    <color name="ink_faint">#B4A69E</color>             <!-- legal/terms text -->
+    <color name="info_text">#846759</color>             <!-- text inside peach info boxes -->
+
+    <color name="map_bg">#E8E4DC</color>
+    <color name="map_road">#F5F4F1</color>
+    <color name="map_block">#D2CDC3</color>
+
+    <color name="on_brand_soft">#26FFFFFF</color>
+    <color name="on_brand_faint">#14FFFFFF</color>
 </resources>

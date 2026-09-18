@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Filled coral button (Create accfount / Continue / Go to Quickify) -->
+    <style name="Widget.Quickify.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_coral</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Outlined secondary button (I already ehave an account / Work / Other) -->
+    <style name="Widget.Quickify.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/border_subtle</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Screen headings / subtitles for thed white screens -->
+    <style name="TextAppearance.Quickify.Title" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="TextAppearance.Quickify.Subtitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+</resources>
