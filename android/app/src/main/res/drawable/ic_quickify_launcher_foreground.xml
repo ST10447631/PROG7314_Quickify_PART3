@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="23"
+        android:translateY="23">
+        <!-- Pin -->
+        <path
+            android:fillColor="@color/brand_coral_soft"
+            android:pathData="M50,6C28,6 12,23 12,44C12,68 40,88 50,94C60,88 88,68 88,44C88,23 72,6 50,6Z" />
+        <!-- Q ring -->
+        <path
+            android:strokeColor="@color/brand_coral"
+            android:strokeWidth="8"
+            android:pathData="M50,42m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0" />
+        <!-- Q tail -->
+        <path
+            android:strokeColor="@color/brand_coral"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:pathData="M61,53L70,62" />
+    </group>
+</vector>
