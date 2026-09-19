@@ -1,14 +1,33 @@
 // Quickify API - entry point
-// Configures services (controllers, Swagger, logging) and the HTTP request pipeline.
+// Configures services (controllers, database, Swagger, logging) and the HTTP request pipeline.
 // Reference: Microsoft, 2025. Tutorial: Create a controller-based web API with ASP.NET Core.
 // Available at: https://learn.microsoft.com/aspnet/core/tutorials/first-web-api
+
+using Microsoft.EntityFrameworkCore;
+using Quickify.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ---------- Services ----------
 
-// Controller-based API (endpoints live in /Controllers)
 builder.Services.AddControllers();
+
+// Database - Azure SQL (quickify-db) via EF Core.
+// The connection string is NEVER stored in appsettings.json:
+//   local  -> dotnet user-secrets
+//   Azure  -> App Service > Configuration > Connection strings
+var connectionString = builder.Configuration.GetConnectionString("QuickifyDb");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Connection string 'QuickifyDb' is not configured. " +
+        "Set it with 'dotnet user-secrets' locally or in App Service configuration on Azure.");
+}
+
+builder.Services.AddDbContext<QuickifyDbContext>(options =>
+    options.UseSqlServer(connectionString, sql =>
+        // Retry transient failures - the free Azure SQL tier auto-pauses and takes a few seconds to wake
+        sql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null)));
 
 // Swagger / OpenAPI - interactive documentation used for testing and for Person 3's integration
 builder.Services.AddEndpointsApiExplorer();
