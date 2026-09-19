@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background tint for Widget.Quickify.Button.Primary buttons that can be disabled.
+     The shared style uses a flat brand_coral tint, which looks the same when disabled. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/progress_track" android:state_enabled="false" />
+    <item android:color="@color/brand_coral" />
+</selector>
