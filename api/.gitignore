@@ -1,0 +1,13 @@
+# .NET build output
+bin/
+obj/
+
+# User-specific / IDE files
+*.user
+.vs/
+
+# Local secrets - never commit connection strings or keys
+appsettings.Development.json
+*.env
+publish/
+publish.zip
