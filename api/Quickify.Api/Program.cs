@@ -82,6 +82,9 @@ builder.Services.AddHttpClient<IGeocodingService, NominatimGeocodingService>(cli
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProviderService, ProviderService>();
+builder.Services.AddScoped<IRequestService, RequestService>();
+
+
 
 // Swagger / OpenAPI - interactive documentation used for testing and for Person 3's integration
 builder.Services.AddEndpointsApiExplorer();
