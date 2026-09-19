@@ -9,3 +9,5 @@ obj/
 # Local secrets - never commit connection strings or keys
 appsettings.Development.json
 *.env
+publish/
+publish.zip
