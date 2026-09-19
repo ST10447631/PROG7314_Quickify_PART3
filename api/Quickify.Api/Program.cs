@@ -1,5 +1,5 @@
 // Quickify API - entry point
-// Configures services (controllers, database, Firebase auth, Swagger, logging) and the HTTP pipeline.
+// Configures services (controllers, database, Firebase auth, geocoding, Swagger, logging) and the HTTP pipeline.
 // Reference: Microsoft, 2025. Tutorial: Create a controller-based web API with ASP.NET Core.
 // Available at: https://learn.microsoft.com/aspnet/core/tutorials/first-web-api
 
@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Quickify.Api.Data;
 using Quickify.Api.Services;
+using Quickify.Api.Services.Geocoding;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+// Consistent RFC 7807 error bodies for unhandled exceptions (used by UseExceptionHandler below)
+builder.Services.AddProblemDetails();
 
 // Database - Azure SQL (quickify-db) via EF Core.
 // The connection string is NEVER stored in appsettings.json:
@@ -38,7 +42,6 @@ builder.Services.AddDbContext<QuickifyDbContext>(options =>
         sql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null)));
 
 // Authentication - Firebase ID tokens (Google SSO) validated as JWT bearer tokens.
-// Firebase signs tokens with Google's keys; the issuer and audience must match our Firebase project.
 // Reference: Google, 2025. Verify ID tokens using a third-party JWT library.
 // Available at: https://firebase.google.com/docs/auth/admin/verify-id-tokens
 var firebaseProjectId = builder.Configuration["Firebase:ProjectId"];
@@ -66,9 +69,19 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
+// Geocoding - OpenStreetMap Nominatim via a typed HttpClient.
+// Nominatim's usage policy requires a User-Agent that identifies the application.
+builder.Services.AddHttpClient<IGeocodingService, NominatimGeocodingService>(client =>
+{
+    client.BaseAddress = new Uri("https://nominatim.openstreetmap.org/");
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("QuickifyApi/1.0 (PROG7314 student project)");
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+
 // Business services (scoped = one instance per HTTP request, sharing that request's DbContext)
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IProviderService, ProviderService>();
 
 // Swagger / OpenAPI - interactive documentation used for testing and for Person 3's integration
 builder.Services.AddEndpointsApiExplorer();
@@ -103,6 +116,9 @@ builder.Logging.AddConsole();
 var app = builder.Build();
 
 // ---------- Pipeline ----------
+
+// Global error handler: unexpected exceptions become a clean JSON 500 (no stack traces leaked)
+app.UseExceptionHandler();
 
 // Swagger is enabled in all environments so the hosted API can be demonstrated in the video
 app.UseSwagger();
