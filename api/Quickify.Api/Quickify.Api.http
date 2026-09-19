@@ -1,6 +1,7 @@
 @Quickify.Api_HostAddress = http://localhost:5259
 
-GET {{Quickify.Api_HostAddress}}/weatherforecast/
+### Health check
+GET {{Quickify.Api_HostAddress}}/api/v1/health
 Accept: application/json
 
 ###
