@@ -1,16 +1,24 @@
 // Quickify API - entry point
-// Configures services (controllers, database, Swagger, logging) and the HTTP request pipeline.
+// Configures services (controllers, database, Firebase auth, Swagger, logging) and the HTTP pipeline.
 // Reference: Microsoft, 2025. Tutorial: Create a controller-based web API with ASP.NET Core.
 // Available at: https://learn.microsoft.com/aspnet/core/tutorials/first-web-api
 
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using Quickify.Api.Data;
+using Quickify.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ---------- Services ----------
 
-builder.Services.AddControllers();
+// Controllers + JSON: send enums as readable text ("Pending") instead of numbers
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 // Database - Azure SQL (quickify-db) via EF Core.
 // The connection string is NEVER stored in appsettings.json:
@@ -29,6 +37,39 @@ builder.Services.AddDbContext<QuickifyDbContext>(options =>
         // Retry transient failures - the free Azure SQL tier auto-pauses and takes a few seconds to wake
         sql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null)));
 
+// Authentication - Firebase ID tokens (Google SSO) validated as JWT bearer tokens.
+// Firebase signs tokens with Google's keys; the issuer and audience must match our Firebase project.
+// Reference: Google, 2025. Verify ID tokens using a third-party JWT library.
+// Available at: https://firebase.google.com/docs/auth/admin/verify-id-tokens
+var firebaseProjectId = builder.Configuration["Firebase:ProjectId"];
+if (string.IsNullOrWhiteSpace(firebaseProjectId))
+{
+    throw new InvalidOperationException("Firebase:ProjectId is not configured in appsettings.json.");
+}
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.Authority = $"https://securetoken.google.com/{firebaseProjectId}";
+        options.MapInboundClaims = false; // keep Firebase claim names ("sub", "email", "name")
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = $"https://securetoken.google.com/{firebaseProjectId}",
+            ValidateAudience = true,
+            ValidAudience = firebaseProjectId,
+            ValidateLifetime = true,
+            NameClaimType = "name"
+        };
+    });
+
+builder.Services.AddAuthorization();
+
+// Business services (scoped = one instance per HTTP request, sharing that request's DbContext)
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IUserService, UserService>();
+
 // Swagger / OpenAPI - interactive documentation used for testing and for Person 3's integration
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -38,6 +79,20 @@ builder.Services.AddSwaggerGen(options =>
         Title = "Quickify API",
         Version = "v1",
         Description = "REST API for the Quickify on-demand service request app (PROG7314 POE)"
+    });
+
+    // "Authorize" button - paste a Firebase ID token to call protected endpoints
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Paste a Firebase ID token (without the word 'Bearer')."
+    });
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
     });
 });
 
@@ -59,10 +114,13 @@ app.UseSwaggerUI(options =>
 
 app.UseHttpsRedirection();
 
+// Order matters: authenticate (who are you?) before authorize (are you allowed?)
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
-app.Logger.LogInformation("Quickify API started in {Environment} environment", app.Environment.EnvironmentName);
+app.Logger.LogInformation("Quickify API started in {Environment} environment (Firebase project {ProjectId})",
+    app.Environment.EnvironmentName, firebaseProjectId);
 
 app.Run();
