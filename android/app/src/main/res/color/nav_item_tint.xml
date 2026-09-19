@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Bottom navigation icon / label colour: coral when the tab is selected, muted otherwise. -->
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/brand_coral" android:state_selected="true" />
-    <item android:color="@color/ink_muted" />
-</selector>

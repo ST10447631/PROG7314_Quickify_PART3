@@ -14,18 +14,6 @@
         android:theme="@style/Theme.Quickify">
         <activity android:name=".ui.role.RoleSelectionActivity" android:exported="false" />
         <activity android:name=".ui.customer.CustomerHomeActivity" android:exported="false" />
-        <activity android:name=".ui.category.CategorySelectionActivity" android:exported="false" />
-        <activity android:name=".ui.request.RequestIntakeActivity" android:exported="false" />
-        <activity android:name=".ui.location.ConfirmLocationActivity" android:exported="false" />
-        <activity android:name=".ui.sent.RequestSentActivity" android:exported="false" />
-        <activity android:name=".ui.quotes.QuoteComparisonActivity" android:exported="false" />
-        <activity android:name=".ui.quotes.QuoteDetailActivity" android:exported="false" />
-        <activity android:name=".ui.quotes.ConfirmCalloutTimeActivity" android:exported="false" />
-        <activity android:name=".ui.booking.BookingConfirmedActivity" android:exported="false" />
-        <activity android:name=".ui.tracking.LiveTrackingActivity" android:exported="false" />
-        <activity android:name=".ui.rating.RateJobActivity" android:exported="false" />
-        <activity android:name=".ui.account.AccountActivity" android:exported="false" />
-        <activity android:name=".ui.notifications.NotificationsActivity" android:exported="false" />
         <activity
             android:name=".ui.signin.SignInActivity"
             android:exported="true">

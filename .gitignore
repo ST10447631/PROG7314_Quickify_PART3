@@ -18,13 +18,10 @@ google-services.json
 # ---- API ----
 api/bin/
 api/obj/
-api/**/appsettings.*.json
+api/**/appsettings.Development.json
 *.user
 
 # ---- Editor ----
 .DS_Store
 Thumbs.db
 .vscode/
-
-# ---- Local working notes (not part of the repo) ----
-quickify_status_report.md
