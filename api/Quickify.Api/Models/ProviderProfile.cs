@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Quickify.Api.Models;
@@ -33,6 +33,9 @@ public class ProviderProfile
     /// <summary>"Accepting jobs" toggle on the provider home screen.</summary>
     public bool IsAvailable { get; set; } = true;
 
+    /// <summary>True once identity + proof of business address are approved.</summary>
+    public bool IsVerified { get; set; } = false;
+
     // ---------- Reliability (recalculated on job completion) ----------
 
     public ReliabilityTier Tier { get; set; } = ReliabilityTier.Bronze;
@@ -46,4 +49,7 @@ public class ProviderProfile
 
     public User User { get; set; } = null!;
     public ICollection<ProviderCategory> Categories { get; set; } = new List<ProviderCategory>();
+
+    /// <summary>Private onboarding documents - never returned to customers.</summary>
+    public ICollection<VerificationDocument> Documents { get; set; } = new List<VerificationDocument>();
 }
