@@ -18,4 +18,197 @@
     <string name="role_provider_title">I provide services</string>
     <string name="role_provider_desc">Receive nearby job requests and send quotes</string>
     <string name="role_coming_soon">Coming soon</string>
+
+    <!-- Customer home -->
+    <string name="home_greeting_named">Hi, %1$s</string>
+    <string name="home_greeting_generic">Welcome back</string>
+    <string name="home_headline">What do you need help with?</string>
+    <string name="home_problem_hint">Describe the problem</string>
+    <string name="home_problem_helper">The more detail you give, the better the quotes you\'ll get</string>
+    <string name="home_add_photo">Add photo</string>
+    <string name="home_categories_title">Browse by category</string>
+    <string name="home_active_title">Active request</string>
+    <string name="home_active_empty_title">No active requests</string>
+    <string name="home_active_empty_desc">When you request help, you can follow your callout here.</string>
+
+    <!-- Service categories (names mirror the backend seed; TODO: load from GET /categories) -->
+    <string name="category_plumbing">Plumbing</string>
+    <string name="category_electrical">Electrical</string>
+    <string name="category_locksmith">Locksmith</string>
+    <string name="category_vehicle">Vehicle &amp; Roadside</string>
+    <string name="category_aircon">Aircon &amp; Refrigeration</string>
+    <string name="category_security">Alarm &amp; Security</string>
+    <string name="category_gas">Gas</string>
+    <string name="category_handyman">Handyman</string>
+    <string name="category_painting">Painting</string>
+
+    <!-- New request: category selection -->
+    <string name="category_step_label">New request — Step 1 of 4</string>
+    <string name="category_select_title">What do you need?</string>
+    <string name="category_continue">Continue</string>
+
+    <!-- New request: intake (description, photos, urgency) -->
+    <string name="intake_step_label">New request — Step 2 of 4</string>
+    <string name="intake_description_hint">What\'s happening?</string>
+    <string name="intake_photos_title">Add photos (optional)</string>
+    <string name="intake_photos_helper">Up to 3 photos help pros quote accurately</string>
+    <string name="intake_urgency_title">How urgent is it?</string>
+    <string name="urgency_emergency">Emergency</string>
+    <string name="urgency_emergency_desc">Something urgent or unsafe that can\'t wait</string>
+    <string name="urgency_emergency_badge">Notifies pros immediately</string>
+    <string name="urgency_same_day">Same day</string>
+    <string name="urgency_same_day_desc">You need help today</string>
+    <string name="urgency_flexible">Flexible</string>
+    <string name="urgency_flexible_desc">Any time in the next few days works</string>
+
+    <!-- New request: confirm location -->
+    <string name="location_step_label">New request — Step 3 of 4</string>
+    <string name="location_title">Confirm location</string>
+    <string name="location_home_label">Home</string>
+    <string name="location_precision_caption">~1.1 km precision shown to pros</string>
+    <string name="location_privacy_note">Your exact address is only shared once a provider is confirmed.</string>
+    <string name="location_send_request">Send request</string>
+
+    <!-- New request: request sent -->
+    <string name="sent_title">Request sent</string>
+    <string name="sent_notifying">Notifying nearby pros in %1$s</string>
+    <string name="sent_expires">Expires in 24 hours</string>
+    <string name="sent_waiting">Waiting for quotes...</string>
+
+    <!-- Quote comparison -->
+    <plurals name="quotes_title">
+        <item quantity="one">%d quote</item>
+        <item quantity="other">%d quotes</item>
+    </plurals>
+    <string name="quotes_subtitle">%1$s · %2$s</string>
+    <string name="quote_price">R%1$s</string>
+    <string name="quote_rating">★ %1$.1f</string>
+    <string name="quote_distance">%1$.1f km away</string>
+    <string name="rating_value">%1$.1f</string>
+    <string name="rating_description">Rated %1$.1f out of 5</string>
+    <string name="tier_bronze">Bronze</string>
+    <string name="tier_silver">Silver</string>
+    <string name="tier_gold">Gold</string>
+    <string name="arrival_within_1_hour">Arrives within 1 hour</string>
+    <string name="arrival_within_3_hours">Arrives within 3 hours</string>
+    <string name="arrival_today">Arrives today</string>
+    <string name="arrival_tomorrow">Arrives tomorrow</string>
+
+    <!-- Quote detail -->
+    <plurals name="quote_reviews">
+        <item quantity="one">%d review</item>
+        <item quantity="other">%d reviews</item>
+    </plurals>
+    <string name="quote_detail_tier_badge">%1$s pro</string>
+    <string name="quote_detail_price_label">Quoted price</string>
+    <string name="quote_detail_note">“%1$s”</string>
+    <string name="quote_detail_accept">Accept this quote</string>
+    <string name="quote_detail_message">Message before deciding</string>
+
+    <!-- Confirm callout time -->
+    <string name="confirm_time_title">Confirm callout time</string>
+    <string name="confirm_time_price_label">Accepted price</string>
+    <string name="confirm_time_proposed_by">%1$s proposed</string>
+    <string name="confirm_time_day_time">%1$s, %2$s</string>
+    <string name="confirm_time_today">Today</string>
+    <string name="confirm_time_tomorrow">Tomorrow</string>
+    <plurals name="confirm_time_in_minutes">
+        <item quantity="one">in about %d minute</item>
+        <item quantity="other">in about %d minutes</item>
+    </plurals>
+    <plurals name="confirm_time_in_hours">
+        <item quantity="one">in about %d hour</item>
+        <item quantity="other">in about %d hours</item>
+    </plurals>
+    <string name="confirm_time_privacy">Your address and contact number are only shared once the time is confirmed.</string>
+    <string name="confirm_time_confirm">Confirm %1$s</string>
+    <string name="confirm_time_suggest">Suggest another time</string>
+    <string name="confirm_time_suggestions_remaining">%1$d of %2$d suggestions remaining</string>
+
+    <!-- Booking confirmed -->
+    <string name="booked_heading">Booked — %1$s arrives %2$s at %3$s</string>
+    <string name="booked_day_today">today</string>
+    <string name="booked_day_tomorrow">tomorrow</string>
+    <string name="booked_day_on">on %1$s</string>
+    <string name="booked_agreed_price">Agreed price</string>
+    <string name="booked_address_label">Callout address</string>
+    <string name="booked_payment_label">Payment</string>
+    <string name="booked_payment_note">Payment is arranged directly with your provider. Quickify doesn\'t process payments.</string>
+    <string name="booked_cancel">Cancel booking</string>
+
+    <!-- Live tracking -->
+    <string name="track_eta_badge">%1$d min away</string>
+    <string name="track_truck_description">Provider\'s vehicle</string>
+    <string name="track_call">Call</string>
+    <string name="track_message">Message</string>
+    <string name="track_status_confirmed">Confirmed — %1$s</string>
+    <string name="track_status_en_route">En route — %1$d min away</string>
+
+    <!-- Rate the job -->
+    <string name="rate_heading">Job complete — How did %1$s do?</string>
+    <string name="rate_star_description">%1$d out of %2$d stars</string>
+    <string name="rate_review_hint">Add a review to help other customers…</string>
+    <string name="rate_double_blind_note">Your review stays hidden until both you and the provider have rated.</string>
+    <string name="rate_submit">Submit rating</string>
+    <string name="rate_skip">Skip for now</string>
+
+    <!-- TEMP-SIMULATE-EN-ROUTE START: debug-only, delete before committing -->
+    <string name="debug_simulate_en_route">Simulate en route (debug)</string>
+    <!-- TEMP-SIMULATE-EN-ROUTE END -->
+
+    <!-- TEMP-SIMULATE-JOB-COMPLETE START: debug-only, delete before committing -->
+    <string name="debug_simulate_job_complete">Simulate job complete (debug)</string>
+    <!-- TEMP-SIMULATE-JOB-COMPLETE END -->
+
+    <!-- TEMP-SAMPLE-QUOTES START: debug-only, delete before committing -->
+    <string name="debug_view_sample_quotes">View sample quotes (debug)</string>
+    <!-- TEMP-SAMPLE-QUOTES END -->
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_requests">Requests</string>
+    <string name="nav_account">Account</string>
+    <string name="nav_coming_soon">Soon</string>
+    <string name="nav_requests_description">Requests, coming soon</string>
+
+    <!-- Account -->
+    <string name="account_title">Account</string>
+    <string name="account_name_fallback">Quickify user</string>
+    <string name="account_sign_out">Sign out</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_empty">No notifications yet. Updates on your requests will show up here.</string>
+
+    <!-- Loading / error states for API calls -->
+    <string name="categories_loading">Loading categories…</string>
+    <string name="load_slow_hint">Still working. Our server may be waking up, which can take up to 30 seconds.</string>
+    <string name="load_error_no_internet_title">No internet connection</string>
+    <string name="load_error_no_internet_message">Check your connection and try again.</string>
+    <string name="load_error_server_title">Something went wrong on our side</string>
+    <string name="load_error_server_message">We couldn\'t reach the server. Please try again in a moment.</string>
+    <string name="load_retry">Try again</string>
+
+    <!-- Intake questions -->
+    <string name="intake_questions_title">A few quick questions</string>
+    <string name="question_label_optional">%1$s (optional)</string>
+    <string name="question_select_hint">Choose one</string>
+    <string name="question_text_hint">Type your answer</string>
+    <string name="answer_yes">Yes</string>
+    <string name="answer_no">No</string>
+
+    <!-- Sending the request / unauthorized -->
+    <string name="location_sending">Sending…</string>
+    <string name="location_address_loading">Loading your address…</string>
+    <string name="load_error_unauthorized_title">You\'re signed out</string>
+    <string name="load_error_unauthorized_message">Sign in again, then try once more.</string>
+
+    <!-- Request status timeline -->
+    <string name="status_requested">Requested</string>
+    <string name="status_quoted">Quoted</string>
+    <string name="status_accepted">Accepted</string>
+    <string name="status_confirmed">Confirmed</string>
+    <string name="status_en_route">En route</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_timeline_description">Status: %1$s, step %2$d of %3$d</string>
 </resources>

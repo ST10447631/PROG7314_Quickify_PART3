@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One step of StatusTimelineView: a dot with a connector on each side, and the step's label below.
+     Everything is styled in code (ui/common/StatusTimelineView.kt). -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:importantForAccessibility="no"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/connectorLeft"
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_weight="1" />
+
+        <FrameLayout
+            android:layout_width="32dp"
+            android:layout_height="32dp">
+
+            <!-- Translucent ring, shown for the current step only -->
+            <View
+                android:id="@+id/stepRing"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_pulse_ring" />
+
+            <FrameLayout
+                android:id="@+id/stepCore"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center">
+
+                <!-- Checkmark for completed steps -->
+                <ImageView
+                    android:id="@+id/stepCheck"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_check" />
+
+                <!-- White centre for the current step -->
+                <View
+                    android:id="@+id/stepInner"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_step_inner_dot" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <View
+            android:id="@+id/connectorRight"
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/stepLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:autoSizeMaxTextSize="11sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeStepGranularity="0.5sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:maxLines="1" />
+</LinearLayout>

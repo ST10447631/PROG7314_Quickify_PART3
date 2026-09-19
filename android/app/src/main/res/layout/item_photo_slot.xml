@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One empty photo slot (camera placeholder) in the request intake screen. -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardPhotoSlot"
+    style="@style/Widget.Material3.CardView.Outlined"
+    android:layout_width="0dp"
+    android:layout_height="96dp"
+    android:layout_margin="6dp"
+    android:layout_weight="1"
+    android:clickable="true"
+    android:contentDescription="@string/home_add_photo"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/surface_card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/border_subtle"
+    app:strokeWidth="1.5dp">
+
+    <ImageView
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_camera"
+        app:tint="@color/ink_muted" />
+</com.google.android.material.card.MaterialCardView>
