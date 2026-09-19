@@ -1,14 +1,18 @@
 using Microsoft.EntityFrameworkCore;
 using Quickify.Api.Data;
+using Quickify.Api.Dtos;
 using Quickify.Api.Models;
 
 namespace Quickify.Api.Services;
 
 /// <summary>
-/// Creates and loads Quickify user accounts keyed by Firebase UID.
+/// Creates and manages Quickify user accounts keyed by Firebase UID:
+/// first-sign-in provisioning, one-time role selection and Settings updates.
 /// </summary>
 public class UserService : IUserService
 {
+    private const string NotRegisteredMessage = "User not found. Call POST /api/v1/auth/session first.";
+
     private readonly QuickifyDbContext _db;
     private readonly ILogger<UserService> _logger;
 
@@ -17,6 +21,8 @@ public class UserService : IUserService
         _db = db;
         _logger = logger;
     }
+
+    // ---------- Session ----------
 
     public async Task<(User User, bool IsNew)> EnsureUserAsync(
         string uid, string email, string displayName, CancellationToken ct = default)
@@ -62,4 +68,106 @@ public class UserService : IUserService
         _logger.LogInformation("Created new user {UserId} ({Email})", uid, email);
         return (user, true);
     }
+
+    // ---------- Profile / Settings ----------
+
+    public async Task<ServiceResult<UserProfileDto>> GetProfileAsync(string uid, CancellationToken ct = default)
+    {
+        var user = await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == uid, ct);
+        if (user is null)
+        {
+            _logger.LogWarning("Profile requested for unknown user {UserId}", uid);
+            return ServiceResult<UserProfileDto>.NotFound(NotRegisteredMessage);
+        }
+
+        return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
+    }
+
+    public async Task<ServiceResult<UserProfileDto>> SetRoleAsync(string uid, UserRole role, CancellationToken ct = default)
+    {
+        var user = await _db.Users
+            .Include(u => u.ProviderProfile)
+            .FirstOrDefaultAsync(u => u.Id == uid, ct);
+
+        if (user is null)
+        {
+            return ServiceResult<UserProfileDto>.NotFound(NotRegisteredMessage);
+        }
+
+        // Same role again = no-op (safe if the app retries the call)
+        if (user.Role == role)
+        {
+            return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
+        }
+
+        // Role is permanent once chosen (design doc: "This can't be changed later")
+        if (user.Role is not null)
+        {
+            _logger.LogWarning("User {UserId} tried to change role from {OldRole} to {NewRole}", uid, user.Role, role);
+            return ServiceResult<UserProfileDto>.Conflict($"Role is already set to {user.Role} and cannot be changed.");
+        }
+
+        user.Role = role;
+
+        // Providers get an empty business profile, completed later in provider onboarding
+        if (role == UserRole.Provider && user.ProviderProfile is null)
+        {
+            user.ProviderProfile = new ProviderProfile
+            {
+                UserId = user.Id,
+                BusinessName = user.DisplayName,
+                BusinessEmail = user.Email
+            };
+        }
+
+        await _db.SaveChangesAsync(ct);
+        _logger.LogInformation("User {UserId} selected role {Role}", uid, role);
+
+        return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
+    }
+
+    public async Task<ServiceResult<UserProfileDto>> UpdateProfileAsync(
+        string uid, UpdateProfileRequest request, CancellationToken ct = default)
+    {
+        var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == uid, ct);
+        if (user is null)
+        {
+            return ServiceResult<UserProfileDto>.NotFound(NotRegisteredMessage);
+        }
+
+        // Only apply fields the app actually sent
+        if (request.DisplayName is not null) user.DisplayName = request.DisplayName.Trim();
+        if (request.Phone is not null) user.Phone = NormalisePhone(request.Phone);
+        if (request.Language is not null) user.Language = request.Language;
+        if (request.JobAlertsEnabled is not null) user.JobAlertsEnabled = request.JobAlertsEnabled.Value;
+        if (request.MarketingNotificationsEnabled is not null) user.MarketingNotificationsEnabled = request.MarketingNotificationsEnabled.Value;
+        if (request.BiometricEnabled is not null) user.BiometricEnabled = request.BiometricEnabled.Value;
+
+        await _db.SaveChangesAsync(ct);
+        _logger.LogInformation("Settings updated for user {UserId}", uid);
+
+        return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
+    }
+
+    // ---------- Helpers ----------
+
+    /// <summary>Stores SA numbers in one format: 0821234567 -> +27821234567.</summary>
+    private static string NormalisePhone(string phone) =>
+        phone.StartsWith('0') ? "+27" + phone[1..] : phone;
+
+    private static UserProfileDto ToProfileDto(User user) => new(
+        user.Id,
+        user.Email,
+        user.DisplayName,
+        user.Role,
+        user.Phone,
+        user.Language,
+        user.JobAlertsEnabled,
+        user.MarketingNotificationsEnabled,
+        user.BiometricEnabled,
+        user.DefaultAddress is null
+            ? null
+            : new AddressDto(user.DefaultAddressLabel, user.DefaultAddress, user.DefaultSuburb,
+                user.DefaultLatitude, user.DefaultLongitude),
+        user.CreatedAt);
 }

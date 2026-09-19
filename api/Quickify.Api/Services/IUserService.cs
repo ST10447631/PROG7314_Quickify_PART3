@@ -1,8 +1,9 @@
+using Quickify.Api.Dtos;
 using Quickify.Api.Models;
 
 namespace Quickify.Api.Services;
 
-/// <summary>User account operations (grows with settings endpoints in the next step).</summary>
+/// <summary>User account operations: session provisioning, role selection and settings.</summary>
 public interface IUserService
 {
     /// <summary>
@@ -10,4 +11,13 @@ public interface IUserService
     /// IsNew is true when the account was just created.
     /// </summary>
     Task<(User User, bool IsNew)> EnsureUserAsync(string uid, string email, string displayName, CancellationToken ct = default);
+
+    /// <summary>Profile + settings for the signed-in user.</summary>
+    Task<ServiceResult<UserProfileDto>> GetProfileAsync(string uid, CancellationToken ct = default);
+
+    /// <summary>Sets the Customer/Provider role once. Providers also get an empty provider profile.</summary>
+    Task<ServiceResult<UserProfileDto>> SetRoleAsync(string uid, UserRole role, CancellationToken ct = default);
+
+    /// <summary>Applies Settings changes (only fields that are not null).</summary>
+    Task<ServiceResult<UserProfileDto>> UpdateProfileAsync(string uid, UpdateProfileRequest request, CancellationToken ct = default);
 }
