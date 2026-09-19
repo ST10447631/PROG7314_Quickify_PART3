@@ -83,6 +83,7 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProviderService, ProviderService>();
 builder.Services.AddScoped<IRequestService, RequestService>();
+builder.Services.AddScoped<IQuoteService, QuoteService>();
 
 
 
