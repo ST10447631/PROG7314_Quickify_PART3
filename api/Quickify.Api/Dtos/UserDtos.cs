@@ -60,3 +60,19 @@ public record UserProfileDto(
 
 /// <summary>Consistent error body for 404 / 409 / 400 responses.</summary>
 public record ErrorResponse(string Message);
+
+
+/// <summary>
+/// Body for PUT /api/v1/users/me/address. The API geocodes the address (Nominatim)
+/// to get coordinates and the suburb shown to providers before a job is confirmed.
+/// </summary>
+public class SetAddressRequest
+{
+    [Required(ErrorMessage = "Address is required.")]
+    [StringLength(250, MinimumLength = 5, ErrorMessage = "Address must be 5-250 characters.")]
+    public string Address { get; set; } = string.Empty;
+
+    /// <summary>"Home", "Work" or "Other".</summary>
+    [RegularExpression("^(Home|Work|Other)$", ErrorMessage = "Label must be Home, Work or Other.")]
+    public string Label { get; set; } = "Home";
+}
