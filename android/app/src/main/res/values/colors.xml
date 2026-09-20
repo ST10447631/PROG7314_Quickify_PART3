@@ -27,4 +27,14 @@
 
     <color name="on_brand_soft">#26FFFFFF</color>
     <color name="on_brand_faint">#14FFFFFF</color>
+
+    <color name="brand_coral_pulse">#26FF5A3C</color>    <!-- translucent rings of the request-sent pulse icon -->
+
+    <!-- Provider reliability tier badges (fill + text): gold, silver-grey, bronze -->
+    <color name="tier_gold_bg">#FFF1C2</color>
+    <color name="tier_gold_text">#7A5600</color>
+    <color name="tier_silver_bg">#E9EDF1</color>
+    <color name="tier_silver_text">#4A5560</color>
+    <color name="tier_bronze_bg">#F5DFCB</color>
+    <color name="tier_bronze_text">#83461C</color>
 </resources>
