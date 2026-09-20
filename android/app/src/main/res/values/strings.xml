@@ -211,4 +211,8 @@
     <string name="status_en_route">En route</string>
     <string name="status_completed">Completed</string>
     <string name="status_timeline_description">Status: %1$s, step %2$d of %3$d</string>
+
+    <!-- Sign-in session check -->
+    <string name="sign_in_session_check_failed">Couldn\'t check your account. Continuing to role selection.</string>
+    <string name="sign_in_checking_account">Checking your account…</string>
 </resources>
