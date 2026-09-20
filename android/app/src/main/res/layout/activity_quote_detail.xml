@@ -45,6 +45,7 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/ivDetailStar"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:importantForAccessibility="no"
@@ -201,6 +202,42 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Shown while the quote is being accepted -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressAccept"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/brand_coral"
+            app:trackColor="@color/progress_track"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="6dp" />
+
+        <!-- Error title, or nothing while accepting -->
+        <TextView
+            android:id="@+id/tvAcceptStatusTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/ink"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Error message, or the "still working" hint while accepting -->
+        <TextView
+            android:id="@+id/tvAcceptStatusMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:lineSpacingMultiplier="1.1"
+            android:textColor="@color/ink_muted"
+            android:textSize="15sp"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAcceptQuote"

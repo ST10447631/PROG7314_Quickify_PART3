@@ -1,13 +1,17 @@
 package com.quickify.app.network
 
+import com.quickify.app.network.dto.AcceptQuoteBody
+import com.quickify.app.network.dto.AcceptQuoteResponse
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.network.dto.CreateServiceRequestBody
+import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.ServiceRequestResponse
 import com.quickify.app.network.dto.SessionResponse
 import com.quickify.app.network.dto.UserProfileResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Path
 
 /**
  * Retrofit interface for the Quickify API. Paths are relative to [ApiConfig.BASE_URL].
@@ -28,6 +32,23 @@ interface QuickifyApiService {
      */
     @POST("api/v1/requests")
     suspend fun createRequest(@Body body: CreateServiceRequestBody): ServiceRequestResponse
+
+    /**
+     * Quotes on a request: the customer sees every pending / accepted quote, best tier then cheapest first.
+     * NOT in the live swagger.json yet (the route returns 404); built from the backend's QuotesController.
+     */
+    @GET("api/v1/requests/{requestId}/quotes")
+    suspend fun getQuotes(@Path("requestId") requestId: String): List<QuoteDto>
+
+    /**
+     * Accepts one quote on the customer's request (the others are rejected). 409 when the request is no
+     * longer open or the quote is no longer pending. NOT in the live swagger.json yet, see [getQuotes].
+     */
+    @POST("api/v1/requests/{requestId}/accept")
+    suspend fun acceptQuote(
+        @Path("requestId") requestId: String,
+        @Body body: AcceptQuoteBody
+    ): AcceptQuoteResponse
 
     /**
      * The signed-in customer's profile, for their default address. NOT in the live swagger.json yet

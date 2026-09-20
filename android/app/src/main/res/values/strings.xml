@@ -160,10 +160,6 @@
     <string name="debug_simulate_job_complete">Simulate job complete (debug)</string>
     <!-- TEMP-SIMULATE-JOB-COMPLETE END -->
 
-    <!-- TEMP-SAMPLE-QUOTES START: debug-only, delete before committing -->
-    <string name="debug_view_sample_quotes">View sample quotes (debug)</string>
-    <!-- TEMP-SAMPLE-QUOTES END -->
-
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_requests">Requests</string>
@@ -215,4 +211,18 @@
     <!-- Sign-in session check -->
     <string name="sign_in_session_check_failed">Couldn\'t check your account. Continuing to role selection.</string>
     <string name="sign_in_checking_account">Checking your account…</string>
+
+    <!-- Real quotes: loading, empty and accept states -->
+    <string name="quotes_heading">Quotes</string>
+    <string name="quotes_loading">Loading quotes…</string>
+    <string name="quotes_empty_title">No quotes yet</string>
+    <string name="quotes_empty_message">Pros haven\'t sent a quote for this request. Check back soon.</string>
+    <plurals name="quote_jobs_completed">
+        <item quantity="one">%d job completed</item>
+        <item quantity="other">%d jobs completed</item>
+    </plurals>
+    <string name="quote_detail_accepting">Accepting…</string>
+    <string name="quote_unavailable_title">This quote is no longer available</string>
+    <string name="quote_unavailable_message">The request may have closed, or the pro withdrew their quote. Go back to see the current quotes.</string>
+    <string name="sent_check_trouble">Having trouble checking for quotes. We\'ll keep trying.</string>
 </resources>

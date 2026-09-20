@@ -60,6 +60,7 @@
             android:orientation="horizontal">
 
             <ImageView
+                android:id="@+id/ivQuoteStar"
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:importantForAccessibility="no"
