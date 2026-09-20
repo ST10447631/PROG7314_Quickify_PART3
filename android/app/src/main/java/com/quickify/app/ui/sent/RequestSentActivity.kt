@@ -15,7 +15,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
+import com.quickify.app.data.QuoteRepository
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.network.dto.IntakeAnswerDto
 import com.quickify.app.ui.category.displayName
@@ -24,15 +28,23 @@ import com.quickify.app.ui.quotes.QuoteComparisonActivity
 import com.quickify.app.ui.request.Urgency
 import com.quickify.app.ui.request.getIntakeAnswersExtra
 import com.quickify.app.ui.request.putIntakeAnswersExtra
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
- * Request sent: confirms the broadcast and waits for quotes.
+ * Request sent: confirms the broadcast and waits for quotes, polling the API for them.
  * Opened from [com.quickify.app.ui.location.ConfirmLocationActivity] with everything collected so far
  * passed via intent extras (see [createIntent]).
  */
+@AndroidEntryPoint
 class RequestSentActivity : AppCompatActivity() {
 
     private val tag = "RequestSentActivity"
+
+    @Inject
+    lateinit var quoteRepository: QuoteRepository
 
     private var pulseAnimator: ObjectAnimator? = null
 
@@ -68,17 +80,41 @@ class RequestSentActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvSentNotifying).text = getString(R.string.sent_notifying, PLACEHOLDER_SUBURB)
         findViewById<TextView>(R.id.badgeSentUrgency).setText(urgency.labelRes)
 
-        // TODO: poll / listen for incoming quotes for [requestId] (GET /requests/{id}/quotes, push
-        //  notification) and move on to the quotes screen automatically.
-
-        // TEMP-SAMPLE-QUOTES START: debug-only shortcut, delete this block and the button in
-        // activity_request_sent.xml (plus the debug_view_sample_quotes string and the
-        // QuoteComparisonActivity import) before committing.
-        findViewById<View>(R.id.btnDebugSampleQuotes).setOnClickListener {
-            Log.d(tag, "DEBUG: View sample quotes tapped")
-            startActivity(QuoteComparisonActivity.createIntent(this, category, PLACEHOLDER_SUBURB))
+        // Poll for incoming quotes while this screen is visible, and move on to the comparison screen
+        // as soon as there is one. TODO: replace polling with a push notification once messaging exists.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                pollForQuotes(requestId, category)
+            }
         }
-        // TEMP-SAMPLE-QUOTES END
+    }
+
+    /**
+     * Checks for quotes every [POLL_INTERVAL_MS] until there is at least one, then opens the comparison
+     * screen and finishes this one (so back from the quotes lands on home and never re-triggers this).
+     * A failed check never blocks anything: it is retried on the next tick, and after
+     * [TROUBLE_AFTER_FAILURES] failures in a row a hint says checking is having trouble.
+     */
+    private suspend fun pollForQuotes(requestId: String, category: CategoryDto) {
+        val troubleHint = findViewById<View>(R.id.tvSentCheckTrouble)
+        var failures = 0
+        while (true) {
+            val result = quoteRepository.getQuotes(requestId)
+            result.onSuccess { quotes ->
+                failures = 0
+                troubleHint.visibility = View.GONE
+                if (quotes.isNotEmpty()) {
+                    Log.d(tag, "Got ${quotes.size} quote(s) for request $requestId, opening the comparison screen")
+                    startActivity(QuoteComparisonActivity.createIntent(this, category, PLACEHOLDER_SUBURB, requestId))
+                    finish()
+                    return
+                }
+            }.onFailure {
+                failures++
+                if (failures >= TROUBLE_AFTER_FAILURES) troubleHint.visibility = View.VISIBLE
+            }
+            delay(POLL_INTERVAL_MS)
+        }
     }
 
     override fun onStart() {
@@ -134,6 +170,9 @@ class RequestSentActivity : AppCompatActivity() {
 
         // TODO: placeholder only, see the suburb TODO in onCreate.
         private const val PLACEHOLDER_SUBURB = "Sandton"
+
+        private const val POLL_INTERVAL_MS = 10_000L
+        private const val TROUBLE_AFTER_FAILURES = 2
 
         /** [category] is the category chosen for this request; [requestId] is the id of the request the API created. */
         fun createIntent(

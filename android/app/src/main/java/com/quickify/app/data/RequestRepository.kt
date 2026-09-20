@@ -20,12 +20,12 @@ class RequestRepository @Inject constructor(
     /** Returns the id of the created request. */
     suspend fun createRequest(body: CreateServiceRequestBody): Result<String> {
         return try {
-            val id = api.createRequest(body).id?.takeIf { it.isNotBlank() }
+            val id = api.createRequest(body).requestId?.takeIf { it.isNotBlank() }
             if (id != null) {
                 Result.success(id)
             } else {
                 // The request may well have been created; surface it loudly rather than guess an id.
-                Log.e(tag, "POST /requests succeeded but the response had no \"id\"; check the response shape")
+                Log.e(tag, "POST /requests succeeded but the response had no \"requestId\"; check the response shape")
                 Result.failure(IllegalStateException("Created request has no id"))
             }
         } catch (e: CancellationException) {
