@@ -85,6 +85,7 @@ builder.Services.AddScoped<IProviderService, ProviderService>();
 builder.Services.AddScoped<IRequestService, RequestService>();
 builder.Services.AddScoped<IQuoteService, QuoteService>();
 builder.Services.AddScoped<IProviderFeedService, ProviderFeedService>();
+builder.Services.AddScoped<ILifecycleService, LifecycleService>();
 
 
 
