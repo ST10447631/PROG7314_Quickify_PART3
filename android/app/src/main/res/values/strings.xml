@@ -225,4 +225,9 @@
     <string name="quote_unavailable_title">This quote is no longer available</string>
     <string name="quote_unavailable_message">The request may have closed, or the pro withdrew their quote. Go back to see the current quotes.</string>
     <string name="sent_check_trouble">Having trouble checking for quotes. We\'ll keep trying.</string>
+
+    <!-- Real request status (shown in place of the timeline) -->
+    <string name="status_notice_cancelled">This request was cancelled.</string>
+    <string name="status_notice_expired">This request expired before it was booked.</string>
+    <string name="status_notice_unavailable">Couldn\'t load the latest status. Trying again…</string>
 </resources>

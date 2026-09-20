@@ -11,26 +11,39 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
+import com.quickify.app.data.RequestRepository
+import com.quickify.app.ui.common.RequestStatusWatcher
+import com.quickify.app.ui.common.StatusTimelineView
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.getQuoteExtra
 import com.quickify.app.ui.quotes.showRating
 import com.quickify.app.ui.quotes.styleAsTierBadge
 import com.quickify.app.ui.rating.RateJobActivity
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import javax.inject.Inject
 
 /**
  * Live tracking: the provider is on the way to a confirmed booking.
  * Opened from [com.quickify.app.ui.booking.BookingConfirmedActivity] with the accepted [Quote]
  * and the confirmed callout time passed via intent extras (see [createIntent]).
- * UI only for now: nothing here talks to the backend yet.
+ * The status timeline shows the request's real status; the rest is still UI only.
  */
+@AndroidEntryPoint
 class LiveTrackingActivity : AppCompatActivity() {
 
     private val tag = "LiveTrackingActivity"
+
+    @Inject
+    lateinit var requestRepository: RequestRepository
 
     // SAMPLE DATA — replace with the provider's live ETA once tracking updates exist
     // (push notification / polling / provider location feed).
@@ -55,6 +68,14 @@ class LiveTrackingActivity : AppCompatActivity() {
         }
 
         applyWindowInsets()
+
+        val statusWatcher = RequestStatusWatcher(
+            requestRepository, quote.requestId,
+            findViewById<StatusTimelineView>(R.id.statusTimeline), findViewById(R.id.tvStatusNotice)
+        )
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { statusWatcher.run() }
+        }
 
         findViewById<TextView>(R.id.badgeEta).text = getString(R.string.track_eta_badge, etaMinutes)
         findViewById<TextView>(R.id.tvTrackProvider).text = quote.businessName

@@ -29,13 +29,20 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
-            <!-- Request lifecycle: pinned at this screen's step (sample state, no polling yet) -->
+            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
+                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:timelineStep="enRoute" />
+
+            <include
+                layout="@layout/view_status_notice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" />
 
             <!-- TODO: replace this placeholder with a real map (MapLibre) showing the provider's live
                  position and the callout address; for now it is a plain shaded box with a pin,

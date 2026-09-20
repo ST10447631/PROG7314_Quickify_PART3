@@ -109,7 +109,8 @@
                 android:textColor="@color/ink_muted"
                 android:textSize="15sp" />
 
-            <!-- Request lifecycle: pinned at this screen's step (sample state, no polling yet) -->
+            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
+                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
@@ -117,6 +118,11 @@
                 android:layout_marginTop="32dp"
                 app:timelineStep="requested" />
 
+            <include
+                layout="@layout/view_status_notice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp" />
 
             <!-- Waiting indicator -->
             <com.google.android.material.progressindicator.LinearProgressIndicator
