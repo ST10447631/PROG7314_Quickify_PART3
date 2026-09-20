@@ -9,6 +9,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.quickify.app.data.LoadError
+import com.quickify.app.data.SessionRepository
+import com.quickify.app.data.apiMessage
+import com.quickify.app.data.toLoadError
+import com.quickify.app.network.dto.SessionResponse
+import com.quickify.app.ui.customer.CustomerHomeActivity
+import retrofit2.HttpException
 
 // EXPLICIT PLAY SERVICES IMPORTS
 import com.google.android.gms.auth.api.signin.GoogleSignIn
@@ -32,6 +39,15 @@ class SignInActivity : AppCompatActivity() {
 
     @Inject
     lateinit var authRepository: AuthRepository
+
+    @Inject
+    lateinit var sessionRepository: SessionRepository
+
+    private lateinit var signInButton: Button
+    private var signInLabel: CharSequence = ""   // original button text, restored after the loading state
+
+    /** True while a sign-in or session call runs, so a double tap can't start a second one. */
+    private var busy = false
 
     private lateinit var googleSignInClient: GoogleSignInClient
 
@@ -67,9 +83,17 @@ class SignInActivity : AppCompatActivity() {
             .build()
         googleSignInClient = GoogleSignIn.getClient(this, gso)
 
-        findViewById<Button>(R.id.btnGoogleSignIn).setOnClickListener {
-            Log.d(tag, "Google sign-in button clicked")
-            signInLauncher.launch(googleSignInClient.signInIntent)
+        signInButton = findViewById(R.id.btnGoogleSignIn)
+        signInLabel = signInButton.text
+        signInButton.setOnClickListener {
+            if (busy) return@setOnClickListener
+            if (authRepository.currentUser != null) {
+                // Firebase user exists but the session call failed earlier: retry that, don't redo Google sign-in.
+                startSession()
+            } else {
+                Log.d(tag, "Google sign-in button clicked")
+                signInLauncher.launch(googleSignInClient.signInIntent)
+            }
         }
     }
 
@@ -77,26 +101,80 @@ class SignInActivity : AppCompatActivity() {
         super.onStart()
         val existing = authRepository.currentUser
         if (existing != null) {
-            Log.d(tag, "Already signed in as ${existing.uid}, skipping sign-in screen")
-            goToNextScreen()
+            Log.d(tag, "Already signed in as ${existing.uid}, asking the API where to send them")
+            startSession()
         }
     }
 
     private fun firebaseAuthWithGoogle(idToken: String) {
+        if (busy) return
+        setBusy(true)
         lifecycleScope.launch {
-            val result = authRepository.signInWithGoogle(idToken)
-            result.onSuccess {
-                Toast.makeText(this@SignInActivity, "Signed in as ${it.email}", Toast.LENGTH_SHORT).show()
-                goToNextScreen()
-            }.onFailure {
-                Toast.makeText(this@SignInActivity, "Sign-in failed: ${it.message}", Toast.LENGTH_SHORT).show()
+            authRepository.signInWithGoogle(idToken)
+                .onSuccess { user ->
+                    Log.d(tag, "Firebase sign-in ok for ${user.email}, loading the API session")
+                    loadSession()
+                }
+                .onFailure {
+                    Toast.makeText(this@SignInActivity, "Sign-in failed: ${it.message}", Toast.LENGTH_SHORT).show()
+                    setBusy(false)
+                }
+        }
+    }
+
+    private fun startSession() {
+        if (busy) return
+        setBusy(true)
+        lifecycleScope.launch { loadSession() }
+    }
+
+    /** POST /auth/session, then route on the result. The API can cold-start (20-30 s), hence the busy state. */
+    private suspend fun loadSession() {
+        sessionRepository.createSession()
+            .onSuccess { route(it) }
+            .onFailure {
+                showSessionError(it)
+                setBusy(false)
+            }
+    }
+
+    private fun route(session: SessionResponse) {
+        when (val destination = destinationFor(session)) {
+            PostLoginDestination.ROLE_SELECTION -> goTo(RoleSelectionActivity::class.java)
+            PostLoginDestination.CUSTOMER_HOME -> goTo(CustomerHomeActivity::class.java)
+            PostLoginDestination.PROVIDER_UNAVAILABLE -> {
+                // TODO: route to the provider job feed once it exists (Final POE).
+                Log.d(tag, "Destination $destination: no provider screen in this version")
+                Toast.makeText(this, R.string.session_provider_unavailable, Toast.LENGTH_LONG).show()
+                setBusy(false)
             }
         }
     }
 
-    private fun goToNextScreen() {
-        Log.d(tag, "Navigating past sign-in to role selection")
-        startActivity(Intent(this, RoleSelectionActivity::class.java))
+    private fun goTo(target: Class<*>) {
+        Log.d(tag, "Navigating to ${target.simpleName}")
+        startActivity(Intent(this, target))
         finish()
+    }
+
+    private fun showSessionError(e: Throwable) {
+        Log.e(tag, "Session call failed", e)
+        val message = when (e.toLoadError()) {
+            LoadError.NO_INTERNET -> getString(R.string.session_error_no_internet)
+            LoadError.UNAUTHORIZED -> {
+                // API rejected our token: sign out fully so the next tap starts a fresh Google sign-in.
+                authRepository.signOut()
+                googleSignInClient.signOut()
+                getString(R.string.session_error_unauthorized)
+            }
+            LoadError.SERVER -> (e as? HttpException)?.apiMessage() ?: getString(R.string.session_error_server)
+        }
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    }
+
+    private fun setBusy(value: Boolean) {
+        busy = value
+        signInButton.isEnabled = !value
+        signInButton.text = if (value) getString(R.string.sign_in_loading) else signInLabel
     }
 }
