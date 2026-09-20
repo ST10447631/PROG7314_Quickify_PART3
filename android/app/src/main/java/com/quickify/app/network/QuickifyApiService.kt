@@ -10,6 +10,8 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import com.quickify.app.network.dto.SetRoleRequest
 import retrofit2.http.PUT
+import com.quickify.app.network.dto.SetAddressRequest
+import com.quickify.app.network.dto.UpdateProfileRequest
 
 /**
  * Retrofit interface for the Quickify API. Paths are relative to [ApiConfig.BASE_URL].
@@ -41,4 +43,17 @@ interface QuickifyApiService {
     /** Saves the role choice. Can only be set once: a second call returns 409 Conflict. */
     @PUT("api/v1/users/me/role")
     suspend fun setRole(@Body body: SetRoleRequest): UserProfileResponse
+
+
+
+    /** Saves Settings changes. Only non-null fields are applied by the API. */
+    @PUT("api/v1/users/me")
+    suspend fun updateProfile(@Body body: UpdateProfileRequest): UserProfileResponse
+
+    /** Saves the default address; the API geocodes it to a suburb + coordinates. */
+    @PUT("api/v1/users/me/address")
+    suspend fun setAddress(@Body body: SetAddressRequest): UserProfileResponse
+
+
+
 }
