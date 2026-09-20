@@ -17,6 +17,7 @@ import com.quickify.app.ui.common.setupBottomNav
 import com.quickify.app.ui.signin.SignInActivity
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import com.quickify.app.ui.settings.SettingsActivity
 
 /**
  * Account: the signed-in user's identity (avatar initials, name, email) and Sign out.
@@ -36,6 +37,12 @@ class AccountActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_account)
         Log.d(tag, "onCreate")
+
+
+        findViewById<View>(R.id.btnSettings).setOnClickListener {
+            Log.d(tag, "Settings tapped")
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
 
         applyWindowInsets()
         setupBottomNav(NavTab.ACCOUNT)
