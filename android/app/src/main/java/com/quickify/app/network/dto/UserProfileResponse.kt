@@ -10,8 +10,28 @@ import kotlinx.serialization.Serializable
  * them differently these stay null and the app falls back to its placeholder address rather than
  * showing wrong data.
  */
+/** Schema: AddressDto. The API geocodes server-side, so suburb/lat/lng are read-only. */
+@Serializable
+data class AddressDto(
+    val label: String? = null,
+    val address: String? = null,
+    val suburb: String? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null
+)
+
+/** Schema: UserProfileDto (GET/PUT /api/v1/users/me, and the role/address endpoints). */
 @Serializable
 data class UserProfileResponse(
-    val defaultAddressLabel: String? = null,
-    val defaultAddress: String? = null
+    val id: String? = null,
+    val email: String? = null,
+    val displayName: String? = null,
+    val role: UserRole? = null,
+    val phone: String? = null,
+    val language: String? = null,
+    val jobAlertsEnabled: Boolean = false,
+    val marketingNotificationsEnabled: Boolean = false,
+    val biometricEnabled: Boolean = false,
+    val defaultAddress: AddressDto? = null,
+    val createdAt: String? = null
 )
