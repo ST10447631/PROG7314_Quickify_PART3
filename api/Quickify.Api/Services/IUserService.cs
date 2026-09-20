@@ -1,9 +1,9 @@
-using Quickify.Api.Dtos;
+﻿using Quickify.Api.Dtos;
 using Quickify.Api.Models;
 
 namespace Quickify.Api.Services;
 
-/// <summary>User account operations: session provisioning, role selection and settings.</summary>
+/// <summary>User account operations: session provisioning, role selection, settings and address.</summary>
 public interface IUserService
 {
     /// <summary>
@@ -20,4 +20,7 @@ public interface IUserService
 
     /// <summary>Applies Settings changes (only fields that are not null).</summary>
     Task<ServiceResult<UserProfileDto>> UpdateProfileAsync(string uid, UpdateProfileRequest request, CancellationToken ct = default);
+
+    /// <summary>Geocodes and saves the customer's default address.</summary>
+    Task<ServiceResult<UserProfileDto>> SetAddressAsync(string uid, SetAddressRequest request, CancellationToken ct = default);
 }
