@@ -8,10 +8,12 @@ import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.ServiceRequestDetailResponse
 import com.quickify.app.network.dto.ServiceRequestResponse
 import com.quickify.app.network.dto.SessionResponse
+import com.quickify.app.network.dto.SetRoleRequest
 import com.quickify.app.network.dto.UserProfileResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 
 /**
@@ -61,4 +63,8 @@ interface QuickifyApiService {
      */
     @GET("api/v1/users/me")
     suspend fun getCurrentUser(): UserProfileResponse
+
+    /** Saves the role choice. Can only be set once: a second call returns 409 Conflict. */
+    @PUT("api/v1/users/me/role")
+    suspend fun setRole(@Body body: SetRoleRequest): UserProfileResponse
 }

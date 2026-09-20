@@ -9,7 +9,7 @@ data class SessionResponse(
     val userId: String? = null,
     val email: String? = null,
     val displayName: String? = null,
-    val role: UserRole,
+    val role: UserRole? = null,
     val isNewUser: Boolean = false,
     val roleSelected: Boolean = false
 )

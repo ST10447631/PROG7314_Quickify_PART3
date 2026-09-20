@@ -24,8 +24,8 @@ class UserRepository @Inject constructor(
     suspend fun getDefaultAddress(): DefaultAddress? {
         return try {
             val me = api.getCurrentUser()
-            val label = me.defaultAddressLabel?.trim().orEmpty()
-            val address = me.defaultAddress?.trim().orEmpty()
+            val label = me.defaultAddress?.label?.trim().orEmpty()
+            val address = me.defaultAddress?.address?.trim().orEmpty()
             if (label.isNotEmpty() && address.isNotEmpty()) DefaultAddress(label, address) else null
         } catch (e: CancellationException) {
             throw e
