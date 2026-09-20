@@ -16,6 +16,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
 import com.quickify.app.data.RequestRepository
+import com.quickify.app.ui.common.RequestProgress
+import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.common.RequestStatusWatcher
 import com.quickify.app.ui.common.StatusTimelineView
 import com.quickify.app.ui.location.ConfirmLocationActivity
@@ -45,6 +47,9 @@ class BookingConfirmedActivity : AppCompatActivity() {
     @Inject
     lateinit var requestRepository: RequestRepository
 
+    // True once live tracking has been opened automatically for an en-route request.
+    private var openedTracking = false
+
     // SAMPLE DATA — replace with the provider's real phone number once the API returns it
     // (it is only released after confirmation).
     private val providerPhone = "+27 82 555 0142"
@@ -69,10 +74,19 @@ class BookingConfirmedActivity : AppCompatActivity() {
 
         applyWindowInsets()
 
+        openedTracking = savedInstanceState?.getBoolean(STATE_OPENED_TRACKING) ?: false
+        // When the provider goes en route, move on to live tracking. Back from tracking returns here,
+        // so this happens once per visit rather than every time the status is re-read.
         val statusWatcher = RequestStatusWatcher(
             requestRepository, quote.requestId,
             findViewById<StatusTimelineView>(R.id.statusTimeline), findViewById(R.id.tvStatusNotice)
-        )
+        ) { progress ->
+            if (progress == RequestProgress.Step(RequestStatus.EN_ROUTE) && !openedTracking) {
+                Log.d(tag, "Request ${quote.requestId} is en route, opening live tracking")
+                openedTracking = true
+                startActivity(LiveTrackingActivity.createIntent(this, quote, confirmedAt))
+            }
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { statusWatcher.run() }
         }
@@ -97,9 +111,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
             // TODO: cancellation flow (confirmation, API call) is out of scope for now.
         }
 
-        // TODO: open the live tracking screen when the provider goes en route (needs push
-        //  notifications / status updates from the API).
-
         // TEMP-SIMULATE-EN-ROUTE START: debug-only shortcut, delete this block and the button in
         // activity_booking_confirmed.xml (plus the debug_simulate_en_route string and the
         // LiveTrackingActivity import) before committing.
@@ -108,6 +119,11 @@ class BookingConfirmedActivity : AppCompatActivity() {
             startActivity(LiveTrackingActivity.createIntent(this, quote, confirmedAt))
         }
         // TEMP-SIMULATE-EN-ROUTE END
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_OPENED_TRACKING, openedTracking)
     }
 
     /** Keeps the content clear of the status bar and the action clear of the nav bar. */
@@ -138,6 +154,7 @@ class BookingConfirmedActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_QUOTE = "extra_quote"
         private const val EXTRA_CONFIRMED_AT = "extra_confirmed_at"
+        private const val STATE_OPENED_TRACKING = "state_opened_tracking"
 
         /** [quote] is the accepted quote; [confirmedAt] the agreed callout time. */
         fun createIntent(context: Context, quote: Quote, confirmedAt: LocalDateTime): Intent =
