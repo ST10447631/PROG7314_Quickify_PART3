@@ -2,23 +2,26 @@ using Microsoft.EntityFrameworkCore;
 using Quickify.Api.Data;
 using Quickify.Api.Dtos;
 using Quickify.Api.Models;
+using Quickify.Api.Services.Geocoding;
 
 namespace Quickify.Api.Services;
 
 /// <summary>
 /// Creates and manages Quickify user accounts keyed by Firebase UID:
-/// first-sign-in provisioning, one-time role selection and Settings updates.
+/// first-sign-in provisioning, one-time role selection, Settings and the default address.
 /// </summary>
 public class UserService : IUserService
 {
     private const string NotRegisteredMessage = "User not found. Call POST /api/v1/auth/session first.";
 
     private readonly QuickifyDbContext _db;
+    private readonly IGeocodingService _geocoder;
     private readonly ILogger<UserService> _logger;
 
-    public UserService(QuickifyDbContext db, ILogger<UserService> logger)
+    public UserService(QuickifyDbContext db, IGeocodingService geocoder, ILogger<UserService> logger)
     {
         _db = db;
+        _geocoder = geocoder;
         _logger = logger;
     }
 
@@ -145,6 +148,38 @@ public class UserService : IUserService
 
         await _db.SaveChangesAsync(ct);
         _logger.LogInformation("Settings updated for user {UserId}", uid);
+
+        return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
+    }
+
+    // ---------- Address ----------
+
+    public async Task<ServiceResult<UserProfileDto>> SetAddressAsync(
+        string uid, SetAddressRequest request, CancellationToken ct = default)
+    {
+        var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == uid, ct);
+        if (user is null)
+        {
+            return ServiceResult<UserProfileDto>.NotFound(NotRegisteredMessage);
+        }
+
+        var geo = await _geocoder.GeocodeAsync(request.Address.Trim(), ct);
+        if (geo is null)
+        {
+            return ServiceResult<UserProfileDto>.Validation(
+                "We couldn't find that address. Try adding the suburb and city, e.g. '14 Main Road, Claremont, Cape Town'.");
+        }
+
+        user.DefaultAddressLabel = request.Label;
+        user.DefaultAddress = request.Address.Trim();   // exact address - only released after a job is confirmed
+        user.DefaultSuburb = geo.Suburb;                // shown to providers before confirmation
+        user.DefaultLatitude = geo.Latitude;
+        user.DefaultLongitude = geo.Longitude;
+
+        await _db.SaveChangesAsync(ct);
+
+        // Privacy: log the suburb only, never the full street address
+        _logger.LogInformation("Default address saved for user {UserId} in {Suburb}", uid, geo.Suburb);
 
         return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
     }
