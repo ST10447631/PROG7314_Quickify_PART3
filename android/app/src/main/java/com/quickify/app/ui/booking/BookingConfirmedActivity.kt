@@ -11,26 +11,39 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
+import com.quickify.app.data.RequestRepository
+import com.quickify.app.ui.common.RequestStatusWatcher
+import com.quickify.app.ui.common.StatusTimelineView
 import com.quickify.app.ui.location.ConfirmLocationActivity
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.getQuoteExtra
 import com.quickify.app.ui.tracking.LiveTrackingActivity
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import javax.inject.Inject
 
 /**
  * Booking confirmed: the callout time is agreed, so the provider's contact details and the full
  * address are now revealed.
  * Opened from [com.quickify.app.ui.quotes.ConfirmCalloutTimeActivity] with the accepted [Quote]
  * and the confirmed time passed via intent extras (see [createIntent]).
- * UI only for now: nothing here talks to the backend yet.
+ * The status timeline shows the request's real status; the rest is still UI only.
  */
+@AndroidEntryPoint
 class BookingConfirmedActivity : AppCompatActivity() {
 
     private val tag = "BookingConfirmedActivity"
+
+    @Inject
+    lateinit var requestRepository: RequestRepository
 
     // SAMPLE DATA — replace with the provider's real phone number once the API returns it
     // (it is only released after confirmation).
@@ -55,6 +68,14 @@ class BookingConfirmedActivity : AppCompatActivity() {
         }
 
         applyWindowInsets()
+
+        val statusWatcher = RequestStatusWatcher(
+            requestRepository, quote.requestId,
+            findViewById<StatusTimelineView>(R.id.statusTimeline), findViewById(R.id.tvStatusNotice)
+        )
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { statusWatcher.run() }
+        }
 
         findViewById<TextView>(R.id.tvBookedHeading).text = getString(
             R.string.booked_heading,

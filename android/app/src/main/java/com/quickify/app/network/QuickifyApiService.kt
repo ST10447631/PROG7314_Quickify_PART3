@@ -5,6 +5,7 @@ import com.quickify.app.network.dto.AcceptQuoteResponse
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.network.dto.CreateServiceRequestBody
 import com.quickify.app.network.dto.QuoteDto
+import com.quickify.app.network.dto.ServiceRequestDetailResponse
 import com.quickify.app.network.dto.ServiceRequestResponse
 import com.quickify.app.network.dto.SessionResponse
 import com.quickify.app.network.dto.UserProfileResponse
@@ -32,6 +33,10 @@ interface QuickifyApiService {
      */
     @POST("api/v1/requests")
     suspend fun createRequest(@Body body: CreateServiceRequestBody): ServiceRequestResponse
+
+    /** One of the caller's requests, with its lifecycle status. 404 when it isn't theirs / doesn't exist. */
+    @GET("api/v1/requests/{id}")
+    suspend fun getRequest(@Path("id") id: String): ServiceRequestDetailResponse
 
     /**
      * Quotes on a request: the customer sees every pending / accepted quote, best tier then cheapest first.

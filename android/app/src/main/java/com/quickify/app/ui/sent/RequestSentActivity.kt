@@ -20,10 +20,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
 import com.quickify.app.data.QuoteRepository
+import com.quickify.app.data.RequestRepository
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.network.dto.IntakeAnswerDto
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
+import com.quickify.app.ui.common.RequestProgress
+import com.quickify.app.ui.common.RequestStatusWatcher
+import com.quickify.app.ui.common.StatusTimelineView
 import com.quickify.app.ui.quotes.QuoteComparisonActivity
 import com.quickify.app.ui.request.Urgency
 import com.quickify.app.ui.request.getIntakeAnswersExtra
@@ -45,6 +49,12 @@ class RequestSentActivity : AppCompatActivity() {
 
     @Inject
     lateinit var quoteRepository: QuoteRepository
+
+    @Inject
+    lateinit var requestRepository: RequestRepository
+
+    // Set once the request is cancelled or expired, which ends the wait for quotes.
+    private var requestClosed = false
 
     private var pulseAnimator: ObjectAnimator? = null
 
@@ -82,8 +92,22 @@ class RequestSentActivity : AppCompatActivity() {
 
         // Poll for incoming quotes while this screen is visible, and move on to the comparison screen
         // as soon as there is one. TODO: replace polling with a push notification once messaging exists.
+        // The timeline follows the request's real status. If the request was cancelled or has expired
+        // there is nothing left to wait for, so the waiting indicator goes and the quote polling stops.
+        val statusWatcher = RequestStatusWatcher(
+            requestRepository, requestId,
+            findViewById<StatusTimelineView>(R.id.statusTimeline), findViewById(R.id.tvStatusNotice)
+        ) { progress ->
+            if (progress == RequestProgress.Cancelled || progress == RequestProgress.Expired) {
+                requestClosed = true
+                findViewById<View>(R.id.progressWaiting).visibility = View.GONE
+                findViewById<View>(R.id.tvSentWaiting).visibility = View.GONE
+                findViewById<View>(R.id.tvSentCheckTrouble).visibility = View.GONE
+            }
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { statusWatcher.run() }
                 pollForQuotes(requestId, category)
             }
         }
@@ -98,7 +122,7 @@ class RequestSentActivity : AppCompatActivity() {
     private suspend fun pollForQuotes(requestId: String, category: CategoryDto) {
         val troubleHint = findViewById<View>(R.id.tvSentCheckTrouble)
         var failures = 0
-        while (true) {
+        while (!requestClosed) {
             val result = quoteRepository.getQuotes(requestId)
             result.onSuccess { quotes ->
                 failures = 0
