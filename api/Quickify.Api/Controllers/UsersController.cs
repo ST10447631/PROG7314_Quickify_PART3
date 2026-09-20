@@ -7,7 +7,7 @@ using Quickify.Api.Services;
 namespace Quickify.Api.Controllers;
 
 /// <summary>
-/// The signed-in user's own account: role selection and Settings.
+/// The signed-in user's own account: role selection, Settings and default address.
 /// "me" always means the user identified by the Firebase token - users can't read or edit each other.
 /// </summary>
 [Route("api/v1/users")]
@@ -56,5 +56,20 @@ public class UsersController : ApiControllerBase
         var uid = User.GetFirebaseUid();
         _logger.LogInformation("PUT /users/me/role ({Role}) for {UserId}", request.Role, uid);
         return ToActionResult(await _userService.SetRoleAsync(uid, request.Role!.Value, ct));
+    }
+
+    /// <summary>
+    /// PUT /api/v1/users/me/address - save the default address (onboarding "Where are you?" + Settings).
+    /// The API geocodes it; providers only ever see the suburb until a job is confirmed.
+    /// </summary>
+    [HttpPut("me/address")]
+    [ProducesResponseType(typeof(UserProfileDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> SetAddress([FromBody] SetAddressRequest request, CancellationToken ct)
+    {
+        var uid = User.GetFirebaseUid();
+        _logger.LogInformation("PUT /users/me/address for {UserId}", uid);
+        return ToActionResult(await _userService.SetAddressAsync(uid, request, ct));
     }
 }
