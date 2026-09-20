@@ -1,0 +1,221 @@
+package com.quickify.app.ui.settings
+
+import android.os.Bundle
+import android.util.Log
+import android.view.View
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.chip.ChipGroup
+import com.google.android.material.switchmaterial.SwitchMaterial
+import com.google.android.material.textfield.TextInputEditText
+import com.quickify.app.R
+import com.quickify.app.network.dto.UserProfileResponse
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+import android.widget.RadioGroup
+
+/**
+ * Settings: profile (name, phone), language, notification preferences and the default address.
+ * Loads from GET /api/v1/users/me; saves via PUT /users/me and PUT /users/me/address.
+ * The address is geocoded server-side, so only the suburb is shown back to the user.
+ */
+@AndroidEntryPoint
+class SettingsActivity : AppCompatActivity() {
+
+    private val tag = "SettingsActivity"
+    private val viewModel: SettingsViewModel by viewModels()
+
+    private lateinit var etDisplayName: TextInputEditText
+    private lateinit var etPhone: TextInputEditText
+    private lateinit var etAddress: TextInputEditText
+    private lateinit var tvEmail: TextView
+    private lateinit var tvSuburb: TextView
+    private lateinit var rgLanguage: RadioGroup
+    private lateinit var swJobAlerts: SwitchMaterial
+    private lateinit var swMarketing: SwitchMaterial
+    private lateinit var cgAddressLabel: ChipGroup
+    private lateinit var loadingOverlay: View
+
+    /** True while the screen is being populated, so programmatic changes don't fire save calls. */
+    private var binding = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_settings)
+        Log.d(tag, "onCreate")
+
+        bindViews()
+        applyWindowInsets()
+        setupListeners()
+        observeViewModel()
+    }
+
+    private fun bindViews() {
+        etDisplayName = findViewById(R.id.etDisplayName)
+        etPhone = findViewById(R.id.etPhone)
+        etAddress = findViewById(R.id.etAddress)
+        tvEmail = findViewById(R.id.tvEmail)
+        tvSuburb = findViewById(R.id.tvSuburb)
+        rgLanguage = findViewById(R.id.rgLanguage)
+        swJobAlerts = findViewById(R.id.swJobAlerts)
+        swMarketing = findViewById(R.id.swMarketing)
+        cgAddressLabel = findViewById(R.id.cgAddressLabel)
+        loadingOverlay = findViewById(R.id.loadingOverlay)
+    }
+
+    /** Keeps the form clear of the status and navigation bars. */
+    private fun applyWindowInsets() {
+        val scroll = findViewById<View>(R.id.settingsScroll)
+        val top = scroll.paddingTop
+        val bottom = scroll.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.settingsRoot)) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            scroll.updatePadding(top = top + bars.top, bottom = bottom + bars.bottom)
+            insets
+        }
+    }
+
+    private fun setupListeners() {
+        findViewById<MaterialButton>(R.id.btnSaveProfile).setOnClickListener { saveProfile() }
+        findViewById<MaterialButton>(R.id.btnSaveAddress).setOnClickListener { saveAddress() }
+
+        // Toggles save immediately so they feel instant
+        swJobAlerts.setOnCheckedChangeListener { _, checked ->
+            if (!binding) viewModel.saveToggle(jobAlerts = checked)
+        }
+        swMarketing.setOnCheckedChangeListener { _, checked ->
+            if (!binding) viewModel.saveToggle(marketing = checked)
+        }
+    }
+
+    private fun saveProfile() {
+        val name = etDisplayName.text?.toString()?.trim().orEmpty()
+        if (name.length < 2) {
+            etDisplayName.error = "Enter your name"
+            return
+        }
+
+        val phone = etPhone.text?.toString()?.trim()
+        if (!phone.isNullOrBlank() && !phone.matches(Regex("^(\\+27|0)[6-8]\\d{8}$"))) {
+            etPhone.error = "Enter a valid SA mobile number, e.g. 0821234567"
+            return
+        }
+
+        Log.d(tag, "Saving profile")
+        viewModel.saveProfile(name, phone, selectedLanguage())
+    }
+
+    private fun saveAddress() {
+        val address = etAddress.text?.toString()?.trim().orEmpty()
+        if (address.length < 5) {
+            etAddress.error = "Enter a street address, suburb and city"
+            return
+        }
+
+        Log.d(tag, "Saving address")
+        viewModel.saveAddress(address, selectedLabel())
+    }
+
+    private fun selectedLanguage(): String = when (rgLanguage.checkedRadioButtonId) {
+        R.id.rbZulu -> "zu"
+        R.id.rbAfrikaans -> "af"
+        else -> "en"
+    }
+
+    private fun selectedLabel(): String = when (cgAddressLabel.checkedChipId) {
+        R.id.chipWork -> "Work"
+        R.id.chipOther -> "Other"
+        else -> "Home"
+    }
+
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.state.collect { state ->
+                        when (state) {
+                            is SettingsUiState.Loading -> loadingOverlay.visibility = View.VISIBLE
+                            is SettingsUiState.Ready -> {
+                                loadingOverlay.visibility = View.GONE
+                                showProfile(state.profile)
+                            }
+                            is SettingsUiState.Error -> {
+                                loadingOverlay.visibility = View.GONE
+                                Toast.makeText(this@SettingsActivity, state.message, Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }
+                }
+
+                launch {
+                    viewModel.saving.collect { saving ->
+                        if (saving) loadingOverlay.visibility = View.VISIBLE
+                    }
+                }
+
+                launch {
+                    viewModel.events.collect { event ->
+                        when (event) {
+                            is SettingsEvent.Saved ->
+                                Toast.makeText(this@SettingsActivity, event.message, Toast.LENGTH_SHORT).show()
+                            is SettingsEvent.SaveFailed ->
+                                Toast.makeText(this@SettingsActivity, event.message, Toast.LENGTH_LONG).show()
+                            null -> return@collect
+                        }
+                        viewModel.consumeEvent()
+                    }
+                }
+            }
+        }
+    }
+
+    /** Fills the form from the API response without triggering the save listeners. */
+    private fun showProfile(profile: UserProfileResponse) {
+        binding = true
+
+        etDisplayName.setText(profile.displayName.orEmpty())
+        etPhone.setText(profile.phone.orEmpty())
+        tvEmail.text = profile.email?.let { "Signed in as $it" }.orEmpty()
+
+        when (profile.language) {
+            "zu" -> rgLanguage.check(R.id.rbZulu)
+            "af" -> rgLanguage.check(R.id.rbAfrikaans)
+            else -> rgLanguage.check(R.id.rbEnglish)
+        }
+
+        swJobAlerts.isChecked = profile.jobAlertsEnabled
+        swMarketing.isChecked = profile.marketingNotificationsEnabled
+
+        val address = profile.defaultAddress
+        etAddress.setText(address?.address.orEmpty())
+
+        when (address?.label) {
+            "Work" -> cgAddressLabel.check(R.id.chipWork)
+            "Other" -> cgAddressLabel.check(R.id.chipOther)
+            else -> cgAddressLabel.check(R.id.chipHome)
+        }
+
+        // Reassures the user that only the suburb is shared before a job is confirmed
+        val suburb = address?.suburb
+        if (suburb.isNullOrBlank()) {
+            tvSuburb.visibility = View.GONE
+        } else {
+            tvSuburb.text = "Providers will see: $suburb"
+            tvSuburb.visibility = View.VISIBLE
+        }
+
+        binding = false
+    }
+}

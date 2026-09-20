@@ -27,6 +27,10 @@
         <activity android:name=".ui.account.AccountActivity" android:exported="false" />
         <activity android:name=".ui.notifications.NotificationsActivity" android:exported="false" />
         <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false"
+            android:label="Settings" />
+        <activity
             android:name=".ui.signin.SignInActivity"
             android:exported="true">
             <intent-filter>
