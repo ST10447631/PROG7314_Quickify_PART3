@@ -1,4 +1,4 @@
-package com.quickify.app.ui.signin
+﻿package com.quickify.app.ui.signin
 
 import android.content.Intent
 import android.os.Bundle
@@ -33,6 +33,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.quickify.app.ui.provider.ProviderFeedActivity
 import com.quickify.app.ui.role.RoleSelectionActivity
 
 @AndroidEntryPoint
@@ -152,18 +153,15 @@ class SignInActivity : AppCompatActivity() {
             }
     }
 
+    /** Sends the user to the right home for their role. Providers land on their job feed (UD2). */
     private fun route(session: SessionResponse) {
-        when (val destination = destinationFor(session)) {
+        when (destinationFor(session)) {
             PostLoginDestination.ROLE_SELECTION -> goTo(RoleSelectionActivity::class.java)
             PostLoginDestination.CUSTOMER_HOME -> openCustomerEntry()
-            PostLoginDestination.PROVIDER_UNAVAILABLE -> {
-                // TODO: route to the provider job feed once it exists (Final POE).
-                Log.d(tag, "Destination $destination: no provider screen in this version")
-                Toast.makeText(this, R.string.session_provider_unavailable, Toast.LENGTH_LONG).show()
-                setBusy(false)
-            }
+            PostLoginDestination.PROVIDER_HOME -> goTo(ProviderFeedActivity::class.java)
         }
     }
+
     /** Customer with a saved role: resume onboarding at the missing step, or go Home. A failure stays here with a retry. */
     private fun openCustomerEntry() {
         lifecycleScope.launch {
