@@ -10,4 +10,15 @@
     <string name="onboarding_phone_invalid">Enter a valid South African mobile number, e.g. 082 123 4567</string>
     <string name="onboarding_continue">Continue</string>
     <string name="onboarding_saving">Saving…</string>
+    <string name="onboarding_address_title">Where are you?</string>
+    <string name="onboarding_address_subtitle">Save an address so requests are faster next time</string>
+    <string name="onboarding_address_hint">Street address, suburb</string>
+    <string name="onboarding_address_label">Label this address</string>
+    <string name="onboarding_label_home">Home</string>
+    <string name="onboarding_label_work">Work</string>
+    <string name="onboarding_label_other">Other</string>
+    <string name="onboarding_address_privacy">Providers only see your suburb until you confirm a booking</string>
+    <string name="onboarding_address_too_short">Enter your street address and suburb</string>
+    <string name="onboarding_address_too_long">That address is too long (250 characters max)</string>
+    <string name="onboarding_save_finish">Save and finish</string>
 </resources>
