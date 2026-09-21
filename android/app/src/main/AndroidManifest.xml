@@ -26,6 +26,8 @@
         <activity android:name=".ui.rating.RateJobActivity" android:exported="false" />
         <activity android:name=".ui.account.AccountActivity" android:exported="false" />
         <activity android:name=".ui.notifications.NotificationsActivity" android:exported="false" />
+        <activity android:name=".ui.onboarding.PhoneNumberActivity" android:exported="false" />
+        <activity android:name=".ui.onboarding.AddressActivity" android:exported="false" />
         <activity
             android:name=".ui.settings.SettingsActivity"
             android:exported="false"
