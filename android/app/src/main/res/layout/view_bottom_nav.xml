@@ -51,7 +51,7 @@
             android:layout_weight="1"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:contentDescription="@string/nav_requests_description"
+            android:contentDescription="@string/nav_requests_open_description"
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
@@ -63,35 +63,14 @@
                 android:src="@drawable/ic_list"
                 app:tint="@color/nav_item_tint" />
 
-            <LinearLayout
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:gravity="center_vertical"
                 android:importantForAccessibility="no"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/nav_requests"
-                    android:textColor="@color/nav_item_tint"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bg_badge_soft"
-                    android:paddingStart="6dp"
-                    android:paddingTop="1dp"
-                    android:paddingEnd="6dp"
-                    android:paddingBottom="1dp"
-                    android:text="@string/nav_coming_soon"
-                    android:textColor="@color/brand_coral"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:text="@string/nav_requests"
+                android:textColor="@color/nav_item_tint"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout

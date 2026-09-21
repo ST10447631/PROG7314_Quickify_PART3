@@ -12,6 +12,7 @@ import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.QuoteResponse
 import com.quickify.app.network.dto.ServiceRequestDetailResponse
 import com.quickify.app.network.dto.ServiceRequestResponse
+import com.quickify.app.network.dto.ServiceRequestSummaryResponse
 import com.quickify.app.network.dto.SessionResponse
 import com.quickify.app.network.dto.SetAddressRequest
 import com.quickify.app.network.dto.SetRoleRequest
@@ -49,6 +50,9 @@ interface QuickifyApiService {
 
     @GET("api/v1/requests/{id}")
     suspend fun getRequest(@Path("id") id: String): ServiceRequestDetailResponse
+
+    @GET("api/v1/requests/mine")
+    suspend fun getMyRequests(): List<ServiceRequestSummaryResponse>
 
     @GET("api/v1/requests/{requestId}/quotes")
     suspend fun getQuotes(@Path("requestId") requestId: String): List<QuoteDto>

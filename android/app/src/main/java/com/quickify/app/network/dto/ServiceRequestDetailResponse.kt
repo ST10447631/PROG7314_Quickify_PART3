@@ -6,8 +6,27 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ServiceRequestDetailResponse(
     val id: String? = null,
+    val categoryId: String? = null,
+    val categoryName: String? = null,
+    val description: String? = null,
+    val urgency: UrgencyDto? = null,
     val status: RequestStatusDto? = null,
+    val suburb: String? = null,
+    val distanceKm: Double? = null,
+    val intakeAnswers: List<RequestIntakeAnswerResponse>? = null,
+    val quoteCount: Int = 0,
+    val createdAt: String? = null,
+    val expiresAt: String? = null,
+    val confirmedCalloutTime: String? = null,
+    val detailsDisclosed: Boolean = false,
     val preciseAddress: String? = null
+)
+
+@Serializable
+data class RequestIntakeAnswerResponse(
+    val questionKey: String? = null,
+    val label: String? = null,
+    val answerValue: String? = null
 )
 
 @Serializable
