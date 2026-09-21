@@ -5,10 +5,8 @@ import kotlinx.serialization.Serializable
 
 /**
  * A quote on a request, as returned by GET /api/v1/requests/{requestId}/quotes (a JSON array of these).
- * NOTE: the quote routes are NOT in the live swagger.json yet (they return 404), so this shape comes
- * from QuoteDto in the backend's feature/api-backend branch (Dtos/QuoteDtos.cs). Re-check it against
- * swagger.json once the quote endpoints are deployed. There is no review count or document URL on it:
- * the provider trust signals are ratingMean and completedJobCount.
+ * Checked field by field against the live swagger.json (schema QuoteDto). There is no review count or
+ * document URL on it: the provider trust signals are ratingMean and completedJobCount.
  */
 @Serializable
 data class QuoteDto(

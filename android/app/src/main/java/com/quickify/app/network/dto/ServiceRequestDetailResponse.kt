@@ -4,14 +4,16 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Response of GET /api/v1/requests/{id} (schema: ServiceRequestDetailDto). Only the lifecycle status is
- * read for now; every other field on it is ignored.
+ * Response of GET /api/v1/requests/{id} (schema: ServiceRequestDetailDto). Only the lifecycle status and
+ * the disclosed address are read; every other field on it is ignored.
  */
 @Serializable
 data class ServiceRequestDetailResponse(
     val id: String? = null,
     /** Null when the API sends a status this app doesn't know, so it can't be shown as a step. */
-    val status: RequestStatusDto? = null
+    val status: RequestStatusDto? = null,
+    /** Null until the request is Confirmed (staged disclosure). */
+    val preciseAddress: String? = null
 )
 
 /**

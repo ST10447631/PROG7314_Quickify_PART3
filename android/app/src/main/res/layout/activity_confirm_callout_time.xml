@@ -193,6 +193,42 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
+        <!-- Shown while the time is being confirmed -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/brand_coral"
+            app:trackColor="@color/progress_track"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="6dp" />
+
+        <!-- Error title, or nothing while confirming -->
+        <TextView
+            android:id="@+id/tvConfirmStatusTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/ink"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Error message, or the "still working" hint while confirming -->
+        <TextView
+            android:id="@+id/tvConfirmStatusMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:lineSpacingMultiplier="1.1"
+            android:textColor="@color/ink_muted"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
         <!-- Text is set in code ("Confirm Today, 15:30") -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirmTime"
