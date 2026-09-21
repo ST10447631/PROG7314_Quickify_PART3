@@ -7,7 +7,6 @@ import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.quickify.app.R
-import com.quickify.app.ui.customer.CustomerHomeActivity
 import dagger.hilt.android.AndroidEntryPoint
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
@@ -20,6 +19,10 @@ import com.quickify.app.ui.signin.destinationFor
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import javax.inject.Inject
+import com.quickify.app.data.OnboardingRepository
+import com.quickify.app.ui.onboarding.customerEntryTarget
+
+
 
 @AndroidEntryPoint
 class RoleSelectionActivity : AppCompatActivity() {
@@ -28,6 +31,8 @@ class RoleSelectionActivity : AppCompatActivity() {
 
     @Inject
     lateinit var sessionRepository: SessionRepository
+
+    @Inject lateinit var onboardingRepository: OnboardingRepository
 
     private lateinit var needHelpCard: View
     private var saving = false   // blocks double taps while the PUT is in flight
@@ -53,7 +58,7 @@ class RoleSelectionActivity : AppCompatActivity() {
         setSaving(true)
         lifecycleScope.launch {
             sessionRepository.chooseRole(UserRole.CUSTOMER)
-                .onSuccess { goToCustomerHome() }
+                .onSuccess { openCustomerEntry() }
                 .onFailure { e ->
                     if (e.httpCode() == 409) {
                         // Role is write-once server-side: a 409 means one is already saved. Check which.
@@ -71,7 +76,7 @@ class RoleSelectionActivity : AppCompatActivity() {
         sessionRepository.createSession()
             .onSuccess { session ->
                 if (destinationFor(session) == PostLoginDestination.CUSTOMER_HOME) {
-                    goToCustomerHome()
+                    openCustomerEntry()
                 } else {
                     Toast.makeText(this, R.string.role_error_already_set, Toast.LENGTH_LONG).show()
                     setSaving(false)
@@ -80,9 +85,14 @@ class RoleSelectionActivity : AppCompatActivity() {
             .onFailure { showError(it); setSaving(false) }
     }
 
-    private fun goToCustomerHome() {
-        startActivity(Intent(this, CustomerHomeActivity::class.java))
-        finish()
+    /** Role is saved: go to the next missing onboarding step (a new user has no phone or address yet). */
+    private suspend fun openCustomerEntry() {
+        onboardingRepository.customerEntryTarget()
+            .onSuccess {
+                startActivity(Intent(this, it))
+                finish()
+            }
+            .onFailure { showError(it); setSaving(false) }
     }
 
     private fun showError(e: Throwable) {
