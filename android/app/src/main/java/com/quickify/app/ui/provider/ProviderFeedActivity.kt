@@ -1,0 +1,131 @@
+﻿package com.quickify.app.ui.provider
+
+import android.os.Bundle
+import android.util.Log
+import android.view.View
+import android.widget.ProgressBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.button.MaterialButton
+import com.quickify.app.R
+import com.quickify.app.network.dto.FeedItemResponse
+import com.quickify.app.ui.quote.SendQuoteActivity
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+
+/**
+ * Provider home: nearby open jobs (GET /api/v1/provider/feed), emergencies first.
+ * Tapping a job opens Send Quote (UD2). The feed reloads on return so a sent
+ * quote shows as "You quoted".
+ */
+@AndroidEntryPoint
+class ProviderFeedActivity : AppCompatActivity() {
+
+    private val tag = "ProviderFeedActivity"
+    private val viewModel: ProviderFeedViewModel by viewModels()
+    private val adapter = FeedAdapter(::onJobClicked)
+
+    private lateinit var tvEmpty: TextView
+    private lateinit var progress: ProgressBar
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_provider_feed)
+        Log.d(tag, "onCreate")
+
+        tvEmpty = findViewById(R.id.tvFeedEmpty)
+        progress = findViewById(R.id.feedProgress)
+
+        findViewById<RecyclerView>(R.id.rvFeed).apply {
+            layoutManager = LinearLayoutManager(this@ProviderFeedActivity)
+            adapter = this@ProviderFeedActivity.adapter
+        }
+
+        findViewById<MaterialButton>(R.id.btnRefreshFeed).setOnClickListener {
+            Log.d(tag, "Refresh tapped")
+            viewModel.load()
+        }
+
+        applyWindowInsets()
+        observeViewModel()
+    }
+
+    /** Reload every time the screen is shown, e.g. after sending a quote. */
+    override fun onResume() {
+        super.onResume()
+        viewModel.load()
+    }
+
+    private fun applyWindowInsets() {
+        val content = findViewById<View>(R.id.feedContent)
+        val top = content.paddingTop
+        val bottom = content.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.feedRoot)) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            content.updatePadding(top = top + bars.top, bottom = bottom + bars.bottom)
+            insets
+        }
+    }
+
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.collect { state ->
+                    progress.visibility = if (state is FeedUiState.Loading) View.VISIBLE else View.GONE
+
+                    when (state) {
+                        is FeedUiState.Loading -> tvEmpty.visibility = View.GONE
+                        is FeedUiState.Loaded -> {
+                            tvEmpty.visibility = View.GONE
+                            adapter.submitList(state.jobs)
+                            Log.d(tag, "Showing ${state.jobs.size} nearby jobs")
+                        }
+                        is FeedUiState.Empty -> showMessage(state.message)
+                        is FeedUiState.Error -> showMessage(state.message)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun showMessage(message: String) {
+        adapter.submitList(emptyList())
+        tvEmpty.text = message
+        tvEmpty.visibility = View.VISIBLE
+    }
+
+    private fun onJobClicked(job: FeedItemResponse) {
+        when {
+            job.myQuoteStatus == "Pending" ->
+                Toast.makeText(this, "You've already quoted on this job.", Toast.LENGTH_SHORT).show()
+            job.quoteSlotsFull ->
+                Toast.makeText(this, "This job already has the maximum of 5 quotes.", Toast.LENGTH_SHORT).show()
+            else -> {
+                Log.d(tag, "Opening Send Quote for request ${job.requestId}")
+                startActivity(
+                    SendQuoteActivity.intent(
+                        this,
+                        requestId = job.requestId,
+                        categoryName = job.categoryName,
+                        suburb = job.suburb,
+                        distanceKm = job.distanceKm,
+                        slotsUsed = job.activeQuoteCount
+                    )
+                )
+            }
+        }
+    }
+}

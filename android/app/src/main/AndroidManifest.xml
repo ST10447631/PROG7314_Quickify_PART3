@@ -43,6 +43,12 @@
 
 
         <activity
+            android:name=".ui.provider.ProviderFeedActivity"
+            android:exported="false"
+            android:label="Nearby jobs" />
+
+
+        <activity
             android:name=".ui.quote.SendQuoteActivity"
             android:exported="false"
             android:label="Send quote" />
