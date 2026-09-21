@@ -21,6 +21,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import com.quickify.app.R
 import com.quickify.app.network.dto.IntakeAnswerDto
 import com.quickify.app.network.dto.IntakeQuestionDto
@@ -60,6 +61,7 @@ class RequestIntakeActivity : AppCompatActivity() {
     private val renderedQuestions = mutableListOf<IntakeQuestionDto>()
     private val answers = LinkedHashMap<String, String>()
     private lateinit var btnContinue: MaterialButton
+    private lateinit var etDescription: TextInputEditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -85,11 +87,16 @@ class RequestIntakeActivity : AppCompatActivity() {
         populateUrgencyCards()
 
         btnContinue = findViewById(R.id.btnIntakeContinue)
+        etDescription = findViewById(R.id.etDescription)
+        findViewById<TextInputLayout>(R.id.layoutDescription).helperText =
+            getString(R.string.intake_description_helper, MIN_DESCRIPTION_LENGTH)
+        etDescription.doAfterTextChanged { updateContinueEnabled() }
         populateQuestions(category.intakeQuestions.orEmpty(), restoredAnswers)
         updateContinueEnabled()
         btnContinue.setOnClickListener {
             val urgency = selectedUrgency ?: return@setOnClickListener
-            val description = findViewById<TextInputEditText>(R.id.etDescription).text?.toString()?.trim().orEmpty()
+            if (!isValidDescription(etDescription.text)) return@setOnClickListener
+            val description = etDescription.text?.toString()?.trim().orEmpty()
             val intakeAnswers = buildIntakeAnswers()
             Log.d(
                 tag,
@@ -165,7 +172,8 @@ class RequestIntakeActivity : AppCompatActivity() {
         val requiredAnswered = renderedQuestions
             .filter { it.required }
             .all { !answers[it.key.orEmpty()].isNullOrBlank() }
-        btnContinue.isEnabled = selectedUrgency != null && requiredAnswered
+        btnContinue.isEnabled =
+            selectedUrgency != null && requiredAnswered && isValidDescription(etDescription.text)
     }
 
     private fun populateQuestions(questions: List<IntakeQuestionDto>, restored: Map<String, String>) {

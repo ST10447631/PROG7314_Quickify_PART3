@@ -42,7 +42,6 @@ data class RequestDetail(
 }
 
 enum class RequestRoute(@StringRes val actionLabelRes: Int) {
-    AWAITING_QUOTES(R.string.request_action_awaiting_quotes),
     VIEW_QUOTES(R.string.request_action_view_quotes),
     CONFIRM_TIME(R.string.request_action_confirm_time),
     BOOKING(R.string.request_action_booking),
@@ -54,7 +53,7 @@ enum class RequestRoute(@StringRes val actionLabelRes: Int) {
 
 fun RequestProgress?.route(): RequestRoute? = when (this) {
     is RequestProgress.Step -> when (status) {
-        RequestStatus.REQUESTED -> RequestRoute.AWAITING_QUOTES
+        RequestStatus.REQUESTED -> null
         RequestStatus.QUOTED -> RequestRoute.VIEW_QUOTES
         RequestStatus.ACCEPTED -> RequestRoute.CONFIRM_TIME
         RequestStatus.CONFIRMED -> RequestRoute.BOOKING
@@ -65,7 +64,7 @@ fun RequestProgress?.route(): RequestRoute? = when (this) {
 }
 
 val RequestProgress?.isActive: Boolean
-    get() = route() != null
+    get() = this is RequestProgress.Step && status != RequestStatus.COMPLETED
 
 @StringRes
 fun RequestProgress?.labelRes(): Int = when (this) {
