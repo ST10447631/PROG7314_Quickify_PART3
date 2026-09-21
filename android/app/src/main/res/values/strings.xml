@@ -273,8 +273,7 @@
     <string name="request_action_tracking">Track provider</string>
     <string name="request_action_opening">Opening…</string>
     <string name="request_action_no_quote">We couldn\'t find the accepted quote for this request. Try again in a moment.</string>
+    <string name="intake_description_helper">At least %1$d characters</string>
+    <string name="sent_message">We\'ll notify you when a pro responds</string>
 
-    <!-- TEMP-SKIP-SIGN-IN START: debug-only, delete before committing -->
-    <string name="debug_skip_sign_in">Skip sign-in (debug)</string>
-    <!-- TEMP-SKIP-SIGN-IN END -->
 </resources>

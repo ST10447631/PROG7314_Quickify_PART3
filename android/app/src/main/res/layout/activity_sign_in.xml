@@ -245,20 +245,6 @@
             android:text="@string/sign_in_terms"
             android:textColor="@color/ink_faint"
             android:textSize="13sp" />
-
-        <!-- TEMP-SKIP-SIGN-IN START: debug-only shortcut to Customer Home (hidden unless the app is debuggable), delete before committing -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDebugSkipSignIn"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp"
-            android:text="@string/debug_skip_sign_in"
-            android:textColor="@color/ink_faint"
-            android:textSize="13sp"
-            android:visibility="gone" />
-        <!-- TEMP-SKIP-SIGN-IN END -->
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

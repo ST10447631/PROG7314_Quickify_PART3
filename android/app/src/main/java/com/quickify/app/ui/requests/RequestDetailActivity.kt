@@ -28,8 +28,6 @@ import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.quotes.ConfirmCalloutTimeActivity
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.QuoteComparisonActivity
-import com.quickify.app.ui.request.Urgency
-import com.quickify.app.ui.sent.RequestSentActivity
 import com.quickify.app.ui.tracking.LiveTrackingActivity
 import com.quickify.app.ui.common.StatusTimelineView
 import dagger.hilt.android.AndroidEntryPoint
@@ -216,10 +214,6 @@ class RequestDetailActivity : AppCompatActivity() {
     }
 
     private fun intentFor(detail: RequestDetail, route: RequestRoute, quote: Quote?): Intent? = when (route) {
-        RequestRoute.AWAITING_QUOTES -> RequestSentActivity.createIntent(
-            this, detail.category, detail.id, detail.description, 0,
-            detail.urgency ?: Urgency.FLEXIBLE, detail.intakeAnswers
-        )
         RequestRoute.VIEW_QUOTES ->
             QuoteComparisonActivity.createIntent(this, detail.category, detail.suburb, detail.id)
         RequestRoute.CONFIRM_TIME -> quote?.let { ConfirmCalloutTimeActivity.createIntent(this, it) }

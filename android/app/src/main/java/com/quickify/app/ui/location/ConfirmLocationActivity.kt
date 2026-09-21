@@ -108,10 +108,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
                                     arrayOf(
                                         Intent(this@ConfirmLocationActivity, CustomerHomeActivity::class.java)
                                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
-                                        RequestSentActivity.createIntent(
-                                            this@ConfirmLocationActivity, category, state.requestId,
-                                            description, photoCount, urgency, intakeAnswers
-                                        )
+                                        RequestSentActivity.createIntent(this@ConfirmLocationActivity, urgency)
                                     )
                                 )
                             }
