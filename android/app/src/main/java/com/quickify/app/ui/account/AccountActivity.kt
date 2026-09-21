@@ -19,11 +19,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import com.quickify.app.ui.settings.SettingsActivity
 
-/**
- * Account: the signed-in user's identity (avatar initials, name, email) and Sign out.
- * Read-only apart from signing out. Language, notification, biometric and saved-address
- * settings belong to the separate Settings feature and are deliberately not built here.
- */
 @AndroidEntryPoint
 class AccountActivity : AppCompatActivity() {
 
@@ -51,7 +46,6 @@ class AccountActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnSignOut).setOnClickListener { signOut() }
     }
 
-    /** Keeps the content below the status bar; the bottom navigation looks after the nav bar itself. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.accountScroll)
         val scrollTop = scroll.paddingTop
@@ -80,7 +74,6 @@ class AccountActivity : AppCompatActivity() {
         }
     }
 
-    /** First letters of the first and last name; falls back to the email's first letter, then "Q". */
     private fun initialsOf(displayName: String?, email: String?): String {
         val words = displayName?.split(Regex("\\s+"))?.filter { it.isNotEmpty() }.orEmpty()
         val initials = when {
@@ -95,7 +88,6 @@ class AccountActivity : AppCompatActivity() {
     private fun signOut() {
         Log.d(tag, "Sign out tapped")
         authRepository.signOut()
-        // Restart the task at the sign-in screen so back can't return into the signed-out session.
         startActivity(
             Intent(this, SignInActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

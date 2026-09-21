@@ -9,7 +9,6 @@
     android:background="@color/white"
     tools:context=".ui.customer.CustomerHomeActivity">
 
-    <!-- Header: brand gradient, logo + wordmark, greeting and headline -->
     <LinearLayout
         android:id="@+id/homeHeader"
         android:layout_width="0dp"
@@ -50,7 +49,6 @@
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
-            <!-- Opens the notification history -->
             <ImageView
                 android:id="@+id/btnNotifications"
                 android:layout_width="48dp"
@@ -84,7 +82,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- White sheet overlapping the header, same rounded-top style as the sign-in sheet -->
     <ScrollView
         android:id="@+id/homeScroll"
         android:layout_width="0dp"
@@ -108,7 +105,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
-            <!-- Problem description (non-functional for now) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutProblem"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -146,7 +142,6 @@
                 android:layout_marginTop="12dp"
                 android:text="@string/home_add_photo" />
 
-            <!-- Category shortcuts -->
             <TextView
                 android:id="@+id/tvCategoriesTitle"
                 android:layout_width="wrap_content"
@@ -157,7 +152,6 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- Bleeds to the screen edges so chips scroll under the sheet padding -->
             <HorizontalScrollView
                 android:id="@+id/scrollCategories"
                 android:layout_width="match_parent"
@@ -180,7 +174,6 @@
                     app:singleLine="true" />
             </HorizontalScrollView>
 
-            <!-- Loading / error state for the category chips -->
             <include
                 android:id="@+id/categoriesLoadState"
                 layout="@layout/view_load_state"
@@ -188,7 +181,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp" />
 
-            <!-- Active request (empty state until the API provides request data) -->
             <TextView
                 android:id="@+id/tvActiveTitle"
                 android:layout_width="wrap_content"

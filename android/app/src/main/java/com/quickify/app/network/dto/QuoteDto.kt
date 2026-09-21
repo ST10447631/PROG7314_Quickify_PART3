@@ -3,11 +3,6 @@ package com.quickify.app.network.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/**
- * A quote on a request, as returned by GET /api/v1/requests/{requestId}/quotes (a JSON array of these).
- * Checked field by field against the live swagger.json (schema QuoteDto). There is no review count or
- * document URL on it: the provider trust signals are ratingMean and completedJobCount.
- */
 @Serializable
 data class QuoteDto(
     val id: String? = null,
@@ -19,7 +14,6 @@ data class QuoteDto(
     val completedJobCount: Int = 0,
     val distanceKm: Double? = null,
     val badges: List<String>? = null,
-    /** Authoritative price in Rand (a decimal on the server). */
     val amount: Double = 0.0,
     val arrivalWindow: ArrivalWindowDto = ArrivalWindowDto.TODAY,
     val note: String? = null,
@@ -27,7 +21,6 @@ data class QuoteDto(
     val submittedAt: String? = null
 )
 
-/** Schema: ReliabilityTier, serialized by name. */
 @Serializable
 enum class ReliabilityTierDto {
     @SerialName("Bronze")
@@ -40,7 +33,6 @@ enum class ReliabilityTierDto {
     GOLD
 }
 
-/** Schema: ArrivalWindow, serialized by name. */
 @Serializable
 enum class ArrivalWindowDto {
     @SerialName("Within1Hour")
@@ -56,7 +48,6 @@ enum class ArrivalWindowDto {
     TOMORROW
 }
 
-/** Schema: QuoteStatus, serialized by name. */
 @Serializable
 enum class QuoteStatusDto {
     @SerialName("Pending")
@@ -72,13 +63,11 @@ enum class QuoteStatusDto {
     WITHDRAWN
 }
 
-/** Body of POST /api/v1/requests/{requestId}/accept. */
 @Serializable
 data class AcceptQuoteBody(
     val quoteId: String
 )
 
-/** Response of POST /api/v1/requests/{requestId}/accept. Only read for success; nothing in it is needed yet. */
 @Serializable
 data class AcceptQuoteResponse(
     val requestId: String? = null,

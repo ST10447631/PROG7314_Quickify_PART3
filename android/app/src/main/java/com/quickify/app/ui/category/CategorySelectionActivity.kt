@@ -32,11 +32,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * New request, step 1 of 4: pick the service category.
- * The categories come from [CategoryRepository] (GET /api/v1/categories). Opened from customer home,
- * optionally with a category pre-selected via [EXTRA_CATEGORY].
- */
 @AndroidEntryPoint
 class CategorySelectionActivity : AppCompatActivity() {
 
@@ -99,7 +94,6 @@ class CategorySelectionActivity : AppCompatActivity() {
 
     private fun showCategories(loaded: List<CategoryDto>) {
         categories = loaded
-        // A pre-selected category that isn't in the list can't be honoured.
         if (categories.none { it.id == selectedId }) selectedId = null
         btnContinue.isEnabled = selectedId != null
         adapter.notifyDataSetChanged()
@@ -111,7 +105,6 @@ class CategorySelectionActivity : AppCompatActivity() {
         loadState.showError(error)
     }
 
-    /** Keeps the header below the status bar and the Continue button clear of the nav bar. */
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.categoryHeader)
         val footer = findViewById<View>(R.id.categoryFooter)
@@ -174,7 +167,6 @@ class CategorySelectionActivity : AppCompatActivity() {
         private const val EXTRA_CATEGORY = "extra_category"
         private const val STATE_SELECTED = "state_selected_category"
 
-        /** Pass [preselected] to open with that category selected, or null for none. */
         fun createIntent(context: Context, preselected: CategoryDto? = null): Intent =
             Intent(context, CategorySelectionActivity::class.java).apply {
                 preselected?.let { putExtra(EXTRA_CATEGORY, it) }

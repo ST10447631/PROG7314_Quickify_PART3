@@ -18,12 +18,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
 import com.quickify.app.data.RequestRepository
+import com.quickify.app.data.UserRepository
 import com.quickify.app.ui.booking.BookingDetails
 import com.quickify.app.ui.booking.getBookingDetailsExtra
 import com.quickify.app.ui.common.RequestProgress
 import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.common.RequestStatusWatcher
 import com.quickify.app.ui.common.StatusTimelineView
+import com.quickify.app.ui.map.LocationMapView
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.getQuoteExtra
 import com.quickify.app.ui.quotes.showRating
@@ -37,14 +39,6 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import javax.inject.Inject
 
-/**
- * Live tracking: the provider is on the way to a confirmed booking.
- * Opened from [com.quickify.app.ui.booking.BookingConfirmedActivity] with the accepted [Quote], the
- * confirmed callout time and what the API disclosed on confirming ([BookingDetails]) passed via intent
- * extras (see [createIntent]). The provider's phone can be missing (staged disclosure); Call then stays
- * off and a note says why. The status timeline shows the request's real status, and the rating screen
- * opens once the provider marks the job complete (that call is provider-only, so it's seen by polling).
- */
 @AndroidEntryPoint
 class LiveTrackingActivity : AppCompatActivity() {
 
@@ -53,11 +47,11 @@ class LiveTrackingActivity : AppCompatActivity() {
     @Inject
     lateinit var requestRepository: RequestRepository
 
-    // True once the rating screen has been opened for a completed job.
+    @Inject
+    lateinit var userRepository: UserRepository
+
     private var openedRating = false
 
-    // SAMPLE DATA — replace with the provider's live ETA once tracking updates exist
-    // (push notification / polling / provider location feed).
     private val etaMinutes = 12
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,8 +77,6 @@ class LiveTrackingActivity : AppCompatActivity() {
         applyWindowInsets()
 
         openedRating = savedInstanceState?.getBoolean(STATE_OPENED_RATING) ?: false
-        // When the provider marks the job complete, move on to rating. Back returns here, so this
-        // happens once per visit rather than every time the status is re-read.
         val statusWatcher = RequestStatusWatcher(
             requestRepository, quote.requestId,
             findViewById<StatusTimelineView>(R.id.statusTimeline), findViewById(R.id.tvStatusNotice)
@@ -97,6 +89,15 @@ class LiveTrackingActivity : AppCompatActivity() {
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { statusWatcher.run() }
+        }
+
+        // There is no endpoint for the provider's live position, so the map only pins the callout
+        // address: the customer's saved address, which is where the request was created.
+        val destinationMap = findViewById<LocationMapView>(R.id.mapDestination)
+        lifecycleScope.launch {
+            val destination = userRepository.getDefaultAddress()?.location
+            if (destination != null) destinationMap.showLocation(destination, precisionRing = false)
+            else destinationMap.showUnavailable()
         }
 
         findViewById<TextView>(R.id.badgeEta).text = getString(R.string.track_eta_badge, etaMinutes)
@@ -115,7 +116,6 @@ class LiveTrackingActivity : AppCompatActivity() {
         )
         findViewById<TextView>(R.id.tvStatusEnRoute).text = getString(R.string.track_status_en_route, etaMinutes)
 
-        // Staged disclosure: no number until the API releases it, so Call stays off rather than dialling nothing.
         val phone = details.providerPhone
         val btnCall = findViewById<View>(R.id.btnCall)
         btnCall.isEnabled = phone != null
@@ -144,7 +144,6 @@ class LiveTrackingActivity : AppCompatActivity() {
         outState.putBoolean(STATE_OPENED_RATING, openedRating)
     }
 
-    /** Opens the dialler with [phone] filled in; the customer still has to press call. */
     private fun dial(phone: String) {
         try {
             startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)))
@@ -153,7 +152,6 @@ class LiveTrackingActivity : AppCompatActivity() {
         }
     }
 
-    /** Keeps the content clear of the status bar and the nav bar. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.trackScroll)
         val scrollTop = scroll.paddingTop
@@ -172,10 +170,6 @@ class LiveTrackingActivity : AppCompatActivity() {
         private const val EXTRA_DETAILS = "extra_details"
         private const val STATE_OPENED_RATING = "state_opened_rating"
 
-        /**
-         * [quote] is the accepted quote; [confirmedAt] the agreed callout time; [details] what the API
-         * disclosed on confirming (nothing, when it isn't known).
-         */
         fun createIntent(
             context: Context,
             quote: Quote,

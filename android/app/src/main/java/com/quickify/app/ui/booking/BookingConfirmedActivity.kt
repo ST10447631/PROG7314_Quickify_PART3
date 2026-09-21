@@ -40,15 +40,6 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import javax.inject.Inject
 
-/**
- * Booking confirmed: the callout time is agreed, so the provider's contact details and the full
- * address are now revealed.
- * Opened from [com.quickify.app.ui.quotes.ConfirmCalloutTimeActivity] with the accepted [Quote], the
- * confirmed time and what the API disclosed with it ([BookingDetails]) passed via intent extras (see
- * [createIntent]). The address and phone can be missing (staged disclosure), and the screen says so
- * instead of showing a blank or "null". The status timeline shows the request's real status, and
- * "Cancel booking" cancels the request through [BookingViewModel].
- */
 @AndroidEntryPoint
 class BookingConfirmedActivity : AppCompatActivity() {
 
@@ -64,13 +55,10 @@ class BookingConfirmedActivity : AppCompatActivity() {
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
 
-    // True once live tracking has been opened automatically for an en-route request.
     private var openedTracking = false
 
-    // True once the rating screen has been opened for a completed job.
     private var openedRating = false
 
-    // After a few seconds of waiting, explain that the server may be cold-starting.
     private val revealSlowHint = Runnable {
         statusMessage.setText(R.string.load_slow_hint)
         statusMessage.visibility = View.VISIBLE
@@ -100,10 +88,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
 
         openedTracking = savedInstanceState?.getBoolean(STATE_OPENED_TRACKING) ?: false
         openedRating = savedInstanceState?.getBoolean(STATE_OPENED_RATING) ?: false
-        // The provider marks the job en route / complete (those calls are provider-only), so the customer
-        // sees it by polling. En route moves on to live tracking; a job completed straight from Confirmed
-        // moves on to rating. Back returns here, so each happens once per visit rather than every time the
-        // status is re-read.
         val statusWatcher = RequestStatusWatcher(
             requestRepository, quote.requestId,
             findViewById<StatusTimelineView>(R.id.statusTimeline), findViewById(R.id.tvStatusNotice)
@@ -129,7 +113,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
             confirmedAt.format(DateTimeFormatter.ofPattern("HH:mm"))
         )
         findViewById<TextView>(R.id.tvBookedProvider).text = quote.businessName
-        // Staged disclosure: the number and address are null until the API releases them.
         findViewById<TextView>(R.id.tvBookedPhone).text =
             details.providerPhone ?: getString(R.string.booked_phone_unavailable)
         findViewById<TextView>(R.id.tvBookedPrice).text =
@@ -147,7 +130,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
             Log.d(tag, "Cancel booking tapped: ${quote.businessName} (${quote.id})")
             val retryReason = viewModel.lastReason
             if (viewModel.cancelState.value is CancelState.Failed && retryReason != null) {
-                // A failed attempt is retried straight away with the reason already chosen.
                 viewModel.cancel(quote.requestId, retryReason)
             } else {
                 askCancelReason { reason -> viewModel.cancel(quote.requestId, reason) }
@@ -165,7 +147,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
                         CancelState.Cancelled -> {
                             Log.d(tag, "Request ${quote.requestId} cancelled")
                             Toast.makeText(this@BookingConfirmedActivity, R.string.booked_cancelled_toast, Toast.LENGTH_LONG).show()
-                            // Restart the task at customer home so back never returns to a cancelled booking.
                             startActivity(
                                 Intent(this@BookingConfirmedActivity, CustomerHomeActivity::class.java)
                                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -197,7 +178,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    /** Asks why the customer is cancelling (the API requires a reason) and hands it to [onConfirmed]. */
     private fun askCancelReason(onConfirmed: (String) -> Unit) {
         val reasons = resources.getStringArray(R.array.booked_cancel_reasons)
         var selected = 0
@@ -235,7 +215,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
         btnCancel.setText(R.string.load_retry)
     }
 
-    /** The API refused the cancel (e.g. the job is already done): retrying can't help, so the button stays off. */
     private fun renderCancelRejected(message: String?) {
         renderCancelIdle()
         statusTitle.setText(R.string.lifecycle_rejected_title)
@@ -245,7 +224,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
         btnCancel.isEnabled = false
     }
 
-    /** Keeps the content clear of the status bar and the action clear of the nav bar. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.bookedScroll)
         val footer = findViewById<View>(R.id.bookedFooter)
@@ -260,7 +238,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
         }
     }
 
-    /** "today" / "tomorrow" / "on Sat 12 Oct", for use mid-sentence. */
     private fun dayPhrase(time: LocalDateTime): String {
         val today = LocalDateTime.now().toLocalDate()
         return when (time.toLocalDate()) {
@@ -278,10 +255,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
         private const val STATE_OPENED_RATING = "state_opened_rating"
         private const val SLOW_HINT_DELAY_MS = 6_000L
 
-        /**
-         * [quote] is the accepted quote; [confirmedAt] the agreed callout time; [details] what the API
-         * disclosed on confirming (nothing, when it isn't known).
-         */
         fun createIntent(
             context: Context,
             quote: Quote,

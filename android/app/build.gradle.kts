@@ -74,5 +74,7 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.play.services.auth)
 
+    // Maps (MapLibre GL + OpenStreetMap raster tiles)
+    implementation(libs.maplibre.android)
 
 }

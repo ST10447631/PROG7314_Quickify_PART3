@@ -14,23 +14,16 @@ import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 import javax.inject.Inject
 
-/** Where confirming the callout time has got to. */
 sealed interface ConfirmState {
     data object Idle : ConfirmState
     data object Confirming : ConfirmState
     data class Failed(val error: LoadError) : ConfirmState
 
-    /** The API refused the time (in the past, wrong request status, not the caller's request). */
     data class Rejected(val message: String?) : ConfirmState
 
-    /** Confirmed: [details] is what the API disclosed with it (address and provider phone, when sent). */
     data class Confirmed(val details: BookingDetails) : ConfirmState
 }
 
-/**
- * Holds the in-flight confirm-time call across configuration changes, so a rotation can't cancel a
- * confirmation that already reached the server or make the user send it twice.
- */
 @HiltViewModel
 class ConfirmCalloutTimeViewModel @Inject constructor(
     private val lifecycleRepository: LifecycleRepository
@@ -39,7 +32,6 @@ class ConfirmCalloutTimeViewModel @Inject constructor(
     private val _state = MutableStateFlow<ConfirmState>(ConfirmState.Idle)
     val state: StateFlow<ConfirmState> = _state.asStateFlow()
 
-    /** Confirms [calloutTime]; ignored while a confirmation is in flight or already succeeded. */
     fun confirm(requestId: String, calloutTime: LocalDateTime) {
         if (_state.value is ConfirmState.Confirming || _state.value is ConfirmState.Confirmed) return
         _state.value = ConfirmState.Confirming

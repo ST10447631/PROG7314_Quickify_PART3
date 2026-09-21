@@ -14,18 +14,12 @@ import retrofit2.HttpException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * The one place the app fetches service categories (GET /api/v1/categories). Home and the category
- * selection screen both read from here: the result is cached for the life of the process and
- * overlapping requests share a single network call.
- */
 @Singleton
 class CategoryRepository @Inject constructor(
     private val api: QuickifyApiService
 ) {
     private val tag = "CategoryRepository"
 
-    // App-scoped so an in-flight cold-start request isn't cancelled when a screen goes away.
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     @Volatile
@@ -52,7 +46,6 @@ class CategoryRepository @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                // The API can answer 5xx on the very first call while it cold-starts, so retry once.
                 val serverError = e is HttpException && e.code() in 500..599
                 if (serverError && attempt < MAX_ATTEMPTS) {
                     Log.w(tag, "Categories request failed with a server error, retrying", e)

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One provider quote in the quote comparison list. All text is set in code. -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -23,7 +22,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Business name and price -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -51,7 +49,6 @@
                 tools:text="R850" />
         </LinearLayout>
 
-        <!-- Rating, tier and distance -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -103,7 +100,6 @@
                 tools:text="2.3 km away" />
         </LinearLayout>
 
-        <!-- Arrival estimate -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

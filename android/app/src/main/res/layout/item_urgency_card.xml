@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One selectable urgency option. The badge is only shown for Emergency (set in code);
-     selected styling is applied in code. -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -40,7 +38,6 @@
             android:textColor="@color/ink_muted"
             android:textSize="15sp" />
 
-        <!-- Emergency only: flags that pros are notified immediately -->
         <TextView
             android:id="@+id/badgeUrgency"
             android:layout_width="wrap_content"
