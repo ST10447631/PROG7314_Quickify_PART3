@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Quickify.Api.Data;
 using Quickify.Api.Dtos;
 using Quickify.Api.Helpers;
@@ -7,10 +7,11 @@ using Quickify.Api.Models;
 namespace Quickify.Api.Services;
 
 /// <summary>
-/// Builds the provider's "Nearby requests" feed (proximity broadcasting, read side).
-/// Filters by: open status, not expired, provider's verified categories, not their own request,
-/// and haversine distance within the provider's travel radius.
-/// Exact addresses are never included - only the suburb and a location rounded to ~1 km.
+/// Provider job views:
+///  - Feed: open requests in the provider's verified categories and travel radius (haversine),
+///    suburb + approximate location only.
+///  - My jobs: requests where the provider's quote was accepted, with the exact address and
+///    customer phone released only once the customer has confirmed the callout time.
 /// </summary>
 public class ProviderFeedService : IProviderFeedService
 {
@@ -24,6 +25,8 @@ public class ProviderFeedService : IProviderFeedService
         _db = db;
         _logger = logger;
     }
+
+    // ---------- Feed ----------
 
     public async Task<ServiceResult<List<FeedItemDto>>> GetFeedAsync(string uid, CancellationToken ct = default)
     {
@@ -89,6 +92,81 @@ public class ProviderFeedService : IProviderFeedService
         return ServiceResult<List<FeedItemDto>>.Ok(feed);
     }
 
+    // ---------- My jobs ----------
+
+    public async Task<ServiceResult<List<ProviderJobDto>>> GetMyJobsAsync(string uid, CancellationToken ct = default)
+    {
+        var provider = await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == uid, ct);
+
+        if (provider is null)
+        {
+            return ServiceResult<List<ProviderJobDto>>.NotFound("User not found. Call POST /api/v1/auth/session first.");
+        }
+
+        if (provider.Role != UserRole.Provider)
+        {
+            return ServiceResult<List<ProviderJobDto>>.Forbidden("Only provider accounts have jobs.");
+        }
+
+        // Every quote this provider won, with its request, category and customer
+        var wonQuotes = await _db.Quotes
+            .AsNoTracking()
+            .Include(q => q.Request)
+                .ThenInclude(r => r.Category)
+            .Include(q => q.Request)
+                .ThenInclude(r => r.Customer)
+            .Where(q => q.ProviderId == uid && q.Status == QuoteStatus.Accepted)
+            .ToListAsync(ct);
+
+        var jobs = wonQuotes
+            .OrderBy(q => StatusRank(q.Request.Status))                        // active jobs first
+            .ThenBy(q => q.Request.ConfirmedCalloutTime ?? q.Request.CreatedAt) // soonest callout first
+            .Select(ToProviderJob)
+            .ToList();
+
+        _logger.LogInformation("Returned {Count} won jobs for provider {UserId}", jobs.Count, uid);
+        return ServiceResult<List<ProviderJobDto>>.Ok(jobs);
+    }
+
+    // ---------- Helpers ----------
+
+    /// <summary>Orders jobs so the one needing action now is at the top.</summary>
+    private static int StatusRank(RequestStatus status) => status switch
+    {
+        RequestStatus.EnRoute => 0,
+        RequestStatus.Confirmed => 1,
+        RequestStatus.Accepted => 2,
+        RequestStatus.Completed => 3,
+        _ => 4
+    };
+
+    private static ProviderJobDto ToProviderJob(Quote quote)
+    {
+        var r = quote.Request;
+
+        // Staged disclosure: contact details only after the customer confirms the time
+        var disclosed = r.Status is RequestStatus.Confirmed or RequestStatus.EnRoute or RequestStatus.Completed;
+
+        return new ProviderJobDto(
+            r.Id,
+            quote.Id,
+            r.CategoryId,
+            r.Category.Name,
+            r.Urgency,
+            r.Status,
+            r.Suburb,
+            r.Description,
+            quote.Amount,
+            quote.ArrivalWindow,
+            r.ConfirmedCalloutTime,
+            r.CompletedAt,
+            r.Customer.DisplayName.Split(' ')[0],
+            disclosed,
+            disclosed ? r.PreciseAddress : null,
+            disclosed ? r.AccessNotes : null,
+            disclosed ? r.Customer.Phone : null);
+    }
+
     private static FeedItemDto ToFeedItem(ServiceRequest r, double distanceKm, string providerId)
     {
         var activeQuotes = r.Quotes.Count(q => q.Status == QuoteStatus.Pending);
@@ -99,7 +177,7 @@ public class ProviderFeedService : IProviderFeedService
             .FirstOrDefault();
 
         var preview = r.Description.Length > PreviewLength
-            ? r.Description[..PreviewLength].TrimEnd() + "…"
+            ? r.Description[..PreviewLength].TrimEnd() + "..."
             : r.Description;
 
         return new FeedItemDto(
