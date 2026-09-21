@@ -38,10 +38,9 @@ class RoleSelectionActivity : AppCompatActivity() {
         setContentView(R.layout.activity_role_selection)
         Log.d(tag, "onCreate")
 
-        findViewById<View>(R.id.btnNeedHelp).setOnClickListener  {
-            needHelpCard = findViewById(R.id.btnNeedHelp)
-            needHelpCard.setOnClickListener { chooseCustomer() }
-        }
+        // Bind view directly and register single click listener (fixes two-tap bug)
+        needHelpCard = findViewById(R.id.btnNeedHelp)
+        needHelpCard.setOnClickListener { chooseCustomer() }
 
         findViewById<View>(R.id.btnProvideServices).setOnClickListener {
             Log.d(tag, "Role chosen: Provider (not in Part 2 scope)")
