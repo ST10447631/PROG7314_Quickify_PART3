@@ -230,4 +230,24 @@
     <string name="status_notice_cancelled">This request was cancelled.</string>
     <string name="status_notice_expired">This request expired before it was booked.</string>
     <string name="status_notice_unavailable">Couldn\'t load the latest status. Trying again…</string>
+
+    <!-- Job lifecycle: confirm callout time, cancel booking, staged disclosure -->
+    <string name="confirm_time_confirming">Confirming…</string>
+    <string name="lifecycle_rejected_title">Couldn\'t update your booking</string>
+    <string name="lifecycle_rejected_message">This booking can\'t be changed right now. Go back and check its status.</string>
+    <string name="booked_cancel_dialog_title">Cancel this booking?</string>
+    <string name="booked_cancel_dialog_keep">Keep booking</string>
+    <string name="booked_cancelling">Cancelling…</string>
+    <string name="booked_cancelled_toast">Booking cancelled</string>
+    <string name="booked_phone_unavailable">Phone number not available yet</string>
+    <string name="booked_address_unavailable">Address not available yet</string>
+    <string name="track_call_unavailable">Your provider\'s number will appear here once it\'s available.</string>
+    <!-- Sent to the API as the cancel reason (3-60 characters), so keep these short. -->
+    <string-array name="booked_cancel_reasons">
+        <item>No longer required</item>
+        <item>Resolved it myself</item>
+        <item>Found another provider</item>
+        <item>Other</item>
+    </string-array>
+
 </resources>

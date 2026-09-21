@@ -232,6 +232,18 @@
                     android:text="@string/track_message" />
             </LinearLayout>
 
+            <!-- Shown instead of a working Call button while the provider's number isn't available -->
+            <TextView
+                android:id="@+id/tvCallUnavailable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/track_call_unavailable"
+                android:textColor="@color/ink_muted"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
             <!-- Status list -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardStatus"
