@@ -27,6 +27,8 @@
         <activity android:name=".ui.account.AccountActivity" android:exported="false" />
         <activity android:name=".ui.notifications.NotificationsActivity" android:exported="false" />
         <activity android:name=".ui.onboarding.PhoneNumberActivity" android:exported="false" />
+        <activity android:name=".ui.provider.onboarding.ProviderWorkAreaActivity" android:exported="false" />
+        <activity android:name=".ui.provider.onboarding.ProviderCategoriesActivity" android:exported="false" />
         <activity android:name=".ui.onboarding.AddressActivity" android:exported="false" />
         <activity
             android:name=".ui.settings.SettingsActivity"

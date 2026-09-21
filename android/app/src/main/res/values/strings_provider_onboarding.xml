@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="provider_onb_step_work_area">Step 3 of 3</string>
+    <string name="provider_onb_step_categories">Step 2 of 3</string>
+    <string name="provider_onb_categories_title">What services do you offer?</string>
+    <string name="provider_onb_work_area_title">Where do you work?</string>
+    <string name="provider_onb_work_area_subtitle">Set your base location and how far you will travel for a callout.</string>
+    <string name="provider_onb_address_hint">Base address</string>
+    <string name="provider_onb_address_helper">Street and suburb, e.g. 12 Main Road, Claremont</string>
+    <string name="provider_onb_address_too_short">Enter your full base address</string>
+    <string name="provider_onb_address_too_long">That address is too long</string>
+    <string name="provider_onb_radius_label">Travel radius</string>
+    <string name="provider_onb_radius_value">%1$d km</string>
+    <string name="provider_onb_finish">Finish setup</string>
+    <string name="provider_onb_missing_details">Something went missing. Please go back and try again.</string>
+
+</resources>
