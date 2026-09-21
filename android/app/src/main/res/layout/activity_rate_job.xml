@@ -29,7 +29,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <!-- Request lifecycle: pinned at this screen's step (sample state, no polling yet) -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
@@ -44,7 +43,6 @@
                 android:layout_height="wrap_content"
                 tools:text="Job complete — How did Swift Callout Co do?" />
 
-            <!-- 5-star rating input (stars are inflated in code) -->
             <LinearLayout
                 android:id="@+id/starRow"
                 android:layout_width="match_parent"
@@ -53,7 +51,6 @@
                 android:gravity="center_horizontal"
                 android:orientation="horizontal" />
 
-            <!-- Review text -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutReview"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -79,7 +76,6 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Double-blind note -->
             <LinearLayout
                 android:id="@+id/doubleBlindNote"
                 android:layout_width="match_parent"

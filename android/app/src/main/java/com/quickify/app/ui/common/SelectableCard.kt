@@ -4,7 +4,6 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.card.MaterialCardView
 import com.quickify.app.R
 
-/** Shared selected / unselected look for option cards: coral border and soft fill when selected. */
 fun MaterialCardView.applySelectedStyle(selected: Boolean) {
     isSelected = selected
     setCardBackgroundColor(

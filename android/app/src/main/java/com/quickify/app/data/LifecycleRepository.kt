@@ -13,33 +13,20 @@ import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** How a lifecycle transition ended. */
 sealed interface LifecycleOutcome<out T> {
     data class Done<T>(val value: T) : LifecycleOutcome<T>
 
-    /**
-     * The API refused it (HTTP 400, 404 or 409): a time in the past, a request that isn't the caller's, or
-     * one in the wrong status. Retrying can't help; [message] is the API's own explanation when it sent one.
-     */
     data class Rejected(val message: String?) : LifecycleOutcome<Nothing>
 
-    /** Couldn't reach the API, or it errored: worth retrying. */
     data class Failed(val error: LoadError) : LifecycleOutcome<Nothing>
 }
 
-/**
- * The customer's side of the job lifecycle: confirming the callout time (POST .../confirm-time) and
- * cancelling (POST .../cancel). En route and complete are provider actions on the backend, so the customer
- * app only sees them through the request's status (see [RequestRepository.getRequestProgress]).
- * Deliberately no automatic retry: a transition isn't something to repeat blindly. The user retries.
- */
 @Singleton
 class LifecycleRepository @Inject constructor(
     private val api: QuickifyApiService
 ) {
     private val tag = "LifecycleRepository"
 
-    /** Confirms [calloutTime] (local time); on success returns what the API now discloses. */
     suspend fun confirmTime(requestId: String, calloutTime: LocalDateTime): LifecycleOutcome<BookingDetails> {
         val instant = calloutTime.atZone(ZoneId.systemDefault()).toInstant().toString()
         return try {
@@ -49,9 +36,6 @@ class LifecycleRepository @Inject constructor(
             throw e
         } catch (e: HttpException) {
             if (e.code() == 409) {
-                // A retry after a lost response also lands here: the first attempt may have gone
-                // through, so check whether the request is now confirmed. The phone only comes back from
-                // confirm-time itself, so it stays unavailable on this path.
                 alreadyConfirmed(requestId)?.let { return LifecycleOutcome.Done(it) }
             }
             failure(e, "Confirming the time for request $requestId")
@@ -75,6 +59,26 @@ class LifecycleRepository @Inject constructor(
             }
         } catch (e: Exception) {
             Log.e(tag, "Cancelling request $requestId failed", e)
+            LifecycleOutcome.Failed(e.toLoadError())
+        }
+    }
+
+    suspend fun markEnRoute(requestId: String): LifecycleOutcome<Unit> =
+        transition("Marking request $requestId en route") { api.setEnRoute(requestId) }
+
+    suspend fun markComplete(requestId: String): LifecycleOutcome<Unit> =
+        transition("Completing request $requestId") { api.completeRequest(requestId) }
+
+    private suspend fun transition(what: String, call: suspend () -> Any): LifecycleOutcome<Unit> {
+        return try {
+            call()
+            LifecycleOutcome.Done(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: HttpException) {
+            failure(e, what)
+        } catch (e: Exception) {
+            Log.e(tag, "$what failed", e)
             LifecycleOutcome.Failed(e.toLoadError())
         }
     }

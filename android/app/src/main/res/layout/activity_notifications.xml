@@ -36,7 +36,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/notifications_title" />
 
-            <!-- Event cards are inflated in code (newest first) -->
             <LinearLayout
                 android:id="@+id/notificationList"
                 android:layout_width="match_parent"
@@ -44,7 +43,6 @@
                 android:layout_marginTop="4dp"
                 android:orientation="vertical" />
 
-            <!-- Shown instead of the list when there are no events -->
             <TextView
                 android:id="@+id/tvNotificationsEmpty"
                 style="@style/TextAppearance.Quickify.Subtitle"

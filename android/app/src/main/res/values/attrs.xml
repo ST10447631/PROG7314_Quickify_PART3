@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- StatusTimelineView: which lifecycle step is current (see RequestStatus). Not called
-         "currentState" because ConstraintLayout already defines an attr of that name (other format). -->
     <declare-styleable name="StatusTimelineView">
         <attr name="timelineStep" format="enum">
             <enum name="requested" value="0" />

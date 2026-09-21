@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tier badge fill; same shape as bg_badge_soft. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/tier_gold_bg" />
     <corners android:radius="12dp" />

@@ -3,23 +3,32 @@ package com.quickify.app.network.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/**
- * Response of GET /api/v1/requests/{id} (schema: ServiceRequestDetailDto). Only the lifecycle status and
- * the disclosed address are read; every other field on it is ignored.
- */
 @Serializable
 data class ServiceRequestDetailResponse(
     val id: String? = null,
-    /** Null when the API sends a status this app doesn't know, so it can't be shown as a step. */
+    val categoryId: String? = null,
+    val categoryName: String? = null,
+    val description: String? = null,
+    val urgency: UrgencyDto? = null,
     val status: RequestStatusDto? = null,
-    /** Null until the request is Confirmed (staged disclosure). */
+    val suburb: String? = null,
+    val distanceKm: Double? = null,
+    val intakeAnswers: List<RequestIntakeAnswerResponse>? = null,
+    val quoteCount: Int = 0,
+    val createdAt: String? = null,
+    val expiresAt: String? = null,
+    val confirmedCalloutTime: String? = null,
+    val detailsDisclosed: Boolean = false,
     val preciseAddress: String? = null
 )
 
-/**
- * Schema: RequestStatus, serialized by name. Note the wire name "EnRoute", and that the API has two
- * terminal side-exits (Cancelled, Expired) that aren't steps in the app's six-step timeline.
- */
+@Serializable
+data class RequestIntakeAnswerResponse(
+    val questionKey: String? = null,
+    val label: String? = null,
+    val answerValue: String? = null
+)
+
 @Serializable
 enum class RequestStatusDto {
     @SerialName("Requested")
