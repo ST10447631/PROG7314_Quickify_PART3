@@ -16,8 +16,9 @@ import com.quickify.app.data.SessionRepository
 import com.quickify.app.data.apiMessage
 import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.SessionResponse
-import com.quickify.app.ui.customer.CustomerHomeActivity
 import retrofit2.HttpException
+import com.quickify.app.data.OnboardingRepository
+import com.quickify.app.ui.onboarding.customerEntryTarget
 
 // EXPLICIT PLAY SERVICES IMPORTS
 import com.google.android.gms.auth.api.signin.GoogleSignIn
@@ -44,6 +45,9 @@ class SignInActivity : AppCompatActivity() {
 
     @Inject
     lateinit var sessionRepository: SessionRepository
+
+    @Inject
+    lateinit var onboardingRepository: OnboardingRepository
 
     private lateinit var signInButton: Button
     private var signInLabel: CharSequence = ""   // original button text, restored after the loading state
@@ -151,13 +155,24 @@ class SignInActivity : AppCompatActivity() {
     private fun route(session: SessionResponse) {
         when (val destination = destinationFor(session)) {
             PostLoginDestination.ROLE_SELECTION -> goTo(RoleSelectionActivity::class.java)
-            PostLoginDestination.CUSTOMER_HOME -> goTo(CustomerHomeActivity::class.java)
+            PostLoginDestination.CUSTOMER_HOME -> openCustomerEntry()
             PostLoginDestination.PROVIDER_UNAVAILABLE -> {
                 // TODO: route to the provider job feed once it exists (Final POE).
                 Log.d(tag, "Destination $destination: no provider screen in this version")
                 Toast.makeText(this, R.string.session_provider_unavailable, Toast.LENGTH_LONG).show()
                 setBusy(false)
             }
+        }
+    }
+    /** Customer with a saved role: resume onboarding at the missing step, or go Home. A failure stays here with a retry. */
+    private fun openCustomerEntry() {
+        lifecycleScope.launch {
+            onboardingRepository.customerEntryTarget()
+                .onSuccess { goTo(it) }
+                .onFailure {
+                    showSessionError(it)
+                    setBusy(false)
+                }
         }
     }
 
