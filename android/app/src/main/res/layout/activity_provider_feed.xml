@@ -164,5 +164,8 @@
                     android:visibility="gone" />
             </FrameLayout>
         </LinearLayout>
+        <include
+            android:id="@+id/bottomNav"
+            layout="@layout/view_provider_bottom_nav" />
     </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

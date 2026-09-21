@@ -21,7 +21,9 @@ import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
 import com.quickify.app.network.dto.FeedItemResponse
 import com.quickify.app.ui.provider.jobs.ProviderJobsActivity
+import com.quickify.app.auth.AuthRepository
 import com.quickify.app.ui.quote.SendQuoteActivity
+import javax.inject.Inject
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -35,6 +37,9 @@ import kotlinx.coroutines.launch
 class ProviderFeedActivity : AppCompatActivity() {
 
     private val tag = "ProviderFeedActivity"
+
+    @Inject
+    lateinit var authRepository: AuthRepository
     private val viewModel: ProviderFeedViewModel by viewModels()
     private val adapter = FeedAdapter(::onJobClicked)
 
@@ -63,6 +68,7 @@ class ProviderFeedActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnMyJobs).setOnClickListener { startActivity(ProviderJobsActivity.createIntent(this)) }
 
         applyWindowInsets()
+        setupProviderBottomNav(authRepository)
         observeViewModel()
     }
 
@@ -75,13 +81,11 @@ class ProviderFeedActivity : AppCompatActivity() {
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.feedHeader)
         val headerTop = header.paddingTop
-        val list = findViewById<View>(R.id.rvFeed)
-        val listBottom = list.paddingBottom
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.feedRoot)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             header.updatePadding(top = headerTop + bars.top)
-            list.updatePadding(bottom = listBottom + bars.bottom)
             insets
         }
     }
