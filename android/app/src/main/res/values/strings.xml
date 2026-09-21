@@ -306,5 +306,8 @@
     <string name="provider_home_section_title">Open requests</string>
     <string name="provider_home_section_subtitle">In your categories and travel radius</string>
     <string name="provider_home_refresh">Refresh</string>
-
+    <string name="provider_nav_sign_out">Sign out</string>
+    <string name="provider_sign_out_title">Sign out?</string>
+    <string name="provider_sign_out_message">You will need to sign in with Google again to see your jobs.</string>
+    <string name="provider_sign_out_confirm">Sign out</string>
 </resources>
