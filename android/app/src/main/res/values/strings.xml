@@ -152,14 +152,6 @@
     <string name="rate_submit">Submit rating</string>
     <string name="rate_skip">Skip for now</string>
 
-    <!-- TEMP-SIMULATE-EN-ROUTE START: debug-only, delete before committing -->
-    <string name="debug_simulate_en_route">Simulate en route (debug)</string>
-    <!-- TEMP-SIMULATE-EN-ROUTE END -->
-
-    <!-- TEMP-SIMULATE-JOB-COMPLETE START: debug-only, delete before committing -->
-    <string name="debug_simulate_job_complete">Simulate job complete (debug)</string>
-    <!-- TEMP-SIMULATE-JOB-COMPLETE END -->
-
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_requests">Requests</string>
@@ -292,5 +284,6 @@
     <string name="provider_job_phone">Phone: %1$s</string>
     <string name="provider_job_details_locked">Address and contact details will appear here once the customer confirms a time.</string>
     <string name="provider_job_action_waiting">Waiting for the customer to confirm</string>
+    <string name="provider_my_jobs">My jobs</string>
 
 </resources>
