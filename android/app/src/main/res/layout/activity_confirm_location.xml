@@ -128,31 +128,12 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- TODO: replace this placeholder with a real map (MapLibre) showing the approximate
-                 location; for now it is a plain shaded box with a pin. -->
-            <FrameLayout
-                android:id="@+id/mapPlaceholder"
+            <com.quickify.app.ui.map.LocationMapView
+                android:id="@+id/mapLocation"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/bg_map_placeholder"
-                android:clipToOutline="true">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="2dp"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/map_placeholder_streets" />
-
-                <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_quickify_pin" />
-            </FrameLayout>
+                android:contentDescription="@string/location_map_description" />
 
             <TextView
                 android:id="@+id/tvPrecisionCaption"

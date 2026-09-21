@@ -18,12 +18,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
 import com.quickify.app.data.RequestRepository
+import com.quickify.app.data.UserRepository
 import com.quickify.app.ui.booking.BookingDetails
 import com.quickify.app.ui.booking.getBookingDetailsExtra
 import com.quickify.app.ui.common.RequestProgress
 import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.common.RequestStatusWatcher
 import com.quickify.app.ui.common.StatusTimelineView
+import com.quickify.app.ui.map.LocationMapView
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.getQuoteExtra
 import com.quickify.app.ui.quotes.showRating
@@ -44,6 +46,9 @@ class LiveTrackingActivity : AppCompatActivity() {
 
     @Inject
     lateinit var requestRepository: RequestRepository
+
+    @Inject
+    lateinit var userRepository: UserRepository
 
     private var openedRating = false
 
@@ -84,6 +89,15 @@ class LiveTrackingActivity : AppCompatActivity() {
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { statusWatcher.run() }
+        }
+
+        // There is no endpoint for the provider's live position, so the map only pins the callout
+        // address: the customer's saved address, which is where the request was created.
+        val destinationMap = findViewById<LocationMapView>(R.id.mapDestination)
+        lifecycleScope.launch {
+            val destination = userRepository.getDefaultAddress()?.location
+            if (destination != null) destinationMap.showLocation(destination, precisionRing = false)
+            else destinationMap.showUnavailable()
         }
 
         findViewById<TextView>(R.id.badgeEta).text = getString(R.string.track_eta_badge, etaMinutes)
