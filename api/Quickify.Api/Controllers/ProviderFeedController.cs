@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Quickify.Api.Auth;
 using Quickify.Api.Dtos;
@@ -6,7 +6,7 @@ using Quickify.Api.Services;
 
 namespace Quickify.Api.Controllers;
 
-/// <summary>The provider's "Nearby requests" job feed (provider home screen).</summary>
+/// <summary>The provider's job views: nearby open requests, and jobs they have won.</summary>
 [Route("api/v1/provider")]
 [Authorize]
 public class ProviderFeedController : ApiControllerBase
@@ -30,5 +30,19 @@ public class ProviderFeedController : ApiControllerBase
         var uid = User.GetFirebaseUid();
         _logger.LogInformation("GET /provider/feed for {UserId}", uid);
         return ToActionResult(await _feedService.GetFeedAsync(uid, ct));
+    }
+
+    /// <summary>
+    /// GET /api/v1/provider/jobs - jobs the provider has won (quote accepted), active first.
+    /// Drives the provider's en-route / complete screen.
+    /// </summary>
+    [HttpGet("jobs")]
+    [ProducesResponseType(typeof(List<ProviderJobDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status403Forbidden)]
+    public async Task<IActionResult> GetMyJobs(CancellationToken ct)
+    {
+        var uid = User.GetFirebaseUid();
+        _logger.LogInformation("GET /provider/jobs for {UserId}", uid);
+        return ToActionResult(await _feedService.GetMyJobsAsync(uid, ct));
     }
 }
