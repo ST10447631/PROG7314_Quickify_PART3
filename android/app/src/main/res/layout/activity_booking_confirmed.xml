@@ -30,7 +30,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <!-- Success icon: translucent ring around a solid core with a checkmark -->
             <FrameLayout
                 android:layout_width="128dp"
                 android:layout_height="128dp"
@@ -66,8 +65,6 @@
                 android:gravity="center"
                 tools:text="Booked — Swift Callout Co arrives today at 15:30" />
 
-            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
-                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
@@ -81,7 +78,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp" />
 
-            <!-- Provider, phone and agreed price -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBookedProvider"
                 style="@style/Widget.Material3.CardView.Outlined"
@@ -152,7 +148,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Revealed address, with a checkmark -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBookedAddress"
                 style="@style/Widget.Material3.CardView.Outlined"
@@ -208,8 +203,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Payment note -->
-            <!-- No existing icon fits "payment", so the note gets weight from a bold label and more padding -->
             <LinearLayout
                 android:id="@+id/paymentNote"
                 android:layout_width="match_parent"
@@ -255,7 +248,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Shown while the booking is being cancelled -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progressCancel"
             android:layout_width="match_parent"
@@ -268,7 +260,6 @@
             app:trackCornerRadius="4dp"
             app:trackThickness="6dp" />
 
-        <!-- Error title, or nothing while cancelling -->
         <TextView
             android:id="@+id/tvCancelStatusTitle"
             android:layout_width="match_parent"
@@ -280,7 +271,6 @@
             android:textStyle="bold"
             android:visibility="gone" />
 
-        <!-- Error message, or the "still working" hint while cancelling -->
         <TextView
             android:id="@+id/tvCancelStatusMessage"
             android:layout_width="match_parent"

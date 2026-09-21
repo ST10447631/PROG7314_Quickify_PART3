@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shared bottom navigation (Home, Requests, Account). Included by CustomerHomeActivity and
-     AccountActivity and wired up with setupBottomNav() in ui/common/BottomNav.kt. -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -19,7 +17,6 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <!-- Home -->
         <LinearLayout
             android:id="@+id/navHome"
             android:layout_width="0dp"
@@ -47,7 +44,6 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Requests: deferred stub, shown with a "Soon" pill like the Provider card's badge -->
         <LinearLayout
             android:id="@+id/navRequests"
             android:layout_width="0dp"
@@ -98,7 +94,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Account -->
         <LinearLayout
             android:id="@+id/navAccount"
             android:layout_width="0dp"

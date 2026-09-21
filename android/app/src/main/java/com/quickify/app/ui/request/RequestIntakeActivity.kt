@@ -30,16 +30,10 @@ import com.quickify.app.ui.category.getCategoryExtra
 import com.quickify.app.ui.common.applySelectedStyle
 import com.quickify.app.ui.location.ConfirmLocationActivity
 
-/**
- * New request, step 2 of 4: describe the problem, optionally add photos, and pick an urgency.
- * Opened from [com.quickify.app.ui.category.CategorySelectionActivity] with the chosen category
- * passed via [EXTRA_CATEGORY].
- */
 class RequestIntakeActivity : AppCompatActivity() {
 
     private val tag = "RequestIntakeActivity"
 
-    /** [badgeRes] is set only for options that need a flag (Emergency). */
     private data class UrgencyOption(
         val urgency: Urgency,
         @StringRes val titleRes: Int,
@@ -63,7 +57,6 @@ class RequestIntakeActivity : AppCompatActivity() {
 
     private val urgencyCards = mutableMapOf<Urgency, MaterialCardView>()
 
-    // The intake questions actually shown, and the answers given so far (question key -> answer value).
     private val renderedQuestions = mutableListOf<IntakeQuestionDto>()
     private val answers = LinkedHashMap<String, String>()
     private lateinit var btnContinue: MaterialButton
@@ -113,11 +106,9 @@ class RequestIntakeActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         selectedUrgency?.let { outState.putString(STATE_URGENCY, it.name) }
-        // The dynamically added question views have no ids, so their answers are saved by hand.
         outState.putBundle(STATE_ANSWERS, Bundle().apply { answers.forEach { (key, value) -> putString(key, value) } })
     }
 
-    /** Keeps the header below the status bar and the Continue button clear of nav bar / keyboard. */
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.intakeHeader)
         val footer = findViewById<View>(R.id.intakeFooter)
@@ -170,7 +161,6 @@ class RequestIntakeActivity : AppCompatActivity() {
         updateContinueEnabled()
     }
 
-    /** Continue needs an urgency plus an answer to every required question that is shown. */
     private fun updateContinueEnabled() {
         val requiredAnswered = renderedQuestions
             .filter { it.required }
@@ -178,12 +168,6 @@ class RequestIntakeActivity : AppCompatActivity() {
         btnContinue.isEnabled = selectedUrgency != null && requiredAnswered
     }
 
-    /**
-     * Renders the category's intake questions above the description: "yesno" as a Yes / No toggle,
-     * "select" as a dropdown of its options, "text" as a short text field. Questions of any other type
-     * (or a "select" with no options) are skipped so they can never block Continue. The whole section
-     * stays hidden when nothing is rendered.
-     */
     private fun populateQuestions(questions: List<IntakeQuestionDto>, restored: Map<String, String>) {
         val container = findViewById<LinearLayout>(R.id.intakeQuestionsContainer)
         questions.forEach { question ->
@@ -257,7 +241,6 @@ class RequestIntakeActivity : AppCompatActivity() {
         return view
     }
 
-    /** The answers given, in question order, as the intakeAnswers list (unanswered optional questions are left out). */
     private fun buildIntakeAnswers(): List<IntakeAnswerDto> = renderedQuestions.mapNotNull { question ->
         val key = question.key ?: return@mapNotNull null
         answers[key]?.takeIf { it.isNotBlank() }?.let { IntakeAnswerDto(questionKey = key, answerValue = it) }
@@ -274,7 +257,6 @@ class RequestIntakeActivity : AppCompatActivity() {
         private const val ANSWER_NO = "no"
         private const val MAX_PHOTOS = 3
 
-        /** [category] is the category chosen for this request. */
         fun createIntent(context: Context, category: CategoryDto): Intent =
             Intent(context, RequestIntakeActivity::class.java).apply {
                 putExtra(EXTRA_CATEGORY, category)

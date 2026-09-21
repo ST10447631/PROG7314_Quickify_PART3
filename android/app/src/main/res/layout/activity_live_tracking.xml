@@ -29,8 +29,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
-            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
-                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
@@ -54,7 +52,6 @@
                 android:background="@drawable/bg_map_placeholder"
                 android:clipToOutline="true">
 
-                <!-- Faint street grid behind the pin, truck and badge -->
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -63,7 +60,6 @@
                     android:scaleType="fitXY"
                     android:src="@drawable/map_placeholder_streets" />
 
-                <!-- Callout address -->
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
@@ -71,7 +67,6 @@
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_quickify_pin" />
 
-                <!-- Provider's truck -->
                 <FrameLayout
                     android:layout_width="44dp"
                     android:layout_height="44dp"
@@ -105,7 +100,6 @@
                     tools:text="12 min away" />
             </FrameLayout>
 
-            <!-- Provider, rating, tier and agreed price -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardTrackProvider"
                 style="@style/Widget.Material3.CardView.Outlined"
@@ -207,7 +201,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Call / Message (non-functional for now) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -232,7 +225,6 @@
                     android:text="@string/track_message" />
             </LinearLayout>
 
-            <!-- Shown instead of a working Call button while the provider's number isn't available -->
             <TextView
                 android:id="@+id/tvCallUnavailable"
                 android:layout_width="match_parent"
@@ -244,7 +236,6 @@
                 android:textSize="14sp"
                 android:visibility="gone" />
 
-            <!-- Status list -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardStatus"
                 style="@style/Widget.Material3.CardView.Outlined"
@@ -293,7 +284,6 @@
                             tools:text="Confirmed — 15:30" />
                     </LinearLayout>
 
-                    <!-- Connector between the two steps -->
                     <View
                         android:layout_width="2dp"
                         android:layout_height="20dp"

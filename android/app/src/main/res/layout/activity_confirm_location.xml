@@ -9,7 +9,6 @@
     android:background="@color/white"
     tools:context=".ui.location.ConfirmLocationActivity">
 
-    <!-- Header: step label, progress and title -->
     <LinearLayout
         android:id="@+id/locationHeader"
         android:layout_width="0dp"
@@ -30,7 +29,6 @@
             android:layout_height="wrap_content"
             android:text="@string/location_step_label" />
 
-        <!-- Step 3 of 4 -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progressLocationSteps"
             android:layout_width="match_parent"
@@ -73,7 +71,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <!-- Saved "Home" address (placeholder text is set in code) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardHomeAddress"
                 style="@style/Widget.Material3.CardView.Outlined"
@@ -141,7 +138,6 @@
                 android:background="@drawable/bg_map_placeholder"
                 android:clipToOutline="true">
 
-                <!-- Faint street grid behind the pin -->
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -167,7 +163,6 @@
                 android:textColor="@color/ink_muted"
                 android:textSize="14sp" />
 
-            <!-- Privacy note -->
             <LinearLayout
                 android:id="@+id/privacyNote"
                 android:layout_width="match_parent"
@@ -211,7 +206,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Shown while the request is being sent -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progressSend"
             android:layout_width="match_parent"
@@ -224,7 +218,6 @@
             app:trackCornerRadius="4dp"
             app:trackThickness="6dp" />
 
-        <!-- Error title, or nothing while sending -->
         <TextView
             android:id="@+id/tvSendStatusTitle"
             android:layout_width="match_parent"
@@ -235,7 +228,6 @@
             android:textStyle="bold"
             android:visibility="gone" />
 
-        <!-- Error message, or the "still working" hint while sending -->
         <TextView
             android:id="@+id/tvSendStatusMessage"
             android:layout_width="match_parent"

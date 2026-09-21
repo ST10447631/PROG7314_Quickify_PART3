@@ -31,8 +31,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
-            <!-- Pulse / broadcast icon: two translucent rings around a solid core.
-                 The outer ring is animated in code. -->
             <FrameLayout
                 android:layout_width="160dp"
                 android:layout_height="160dp"
@@ -83,7 +81,6 @@
                 android:layout_marginTop="8dp"
                 android:gravity="center" />
 
-            <!-- Urgency badge, text set in code -->
             <TextView
                 android:id="@+id/badgeSentUrgency"
                 android:layout_width="wrap_content"
@@ -109,8 +106,6 @@
                 android:textColor="@color/ink_muted"
                 android:textSize="15sp" />
 
-            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
-                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
@@ -124,7 +119,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp" />
 
-            <!-- Waiting indicator -->
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/progressWaiting"
                 android:layout_width="160dp"
@@ -161,7 +155,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Shown when checking for quotes keeps failing (set visible in code) -->
         <TextView
             android:id="@+id/tvSentCheckTrouble"
             android:layout_width="match_parent"

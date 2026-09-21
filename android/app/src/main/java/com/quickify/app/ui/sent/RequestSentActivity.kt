@@ -37,11 +37,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Request sent: confirms the broadcast and waits for quotes, polling the API for them.
- * Opened from [com.quickify.app.ui.location.ConfirmLocationActivity] with everything collected so far
- * passed via intent extras (see [createIntent]).
- */
 @AndroidEntryPoint
 class RequestSentActivity : AppCompatActivity() {
 
@@ -53,7 +48,6 @@ class RequestSentActivity : AppCompatActivity() {
     @Inject
     lateinit var requestRepository: RequestRepository
 
-    // Set once the request is cancelled or expired, which ends the wait for quotes.
     private var requestClosed = false
 
     private var pulseAnimator: ObjectAnimator? = null
@@ -92,8 +86,6 @@ class RequestSentActivity : AppCompatActivity() {
 
         // Poll for incoming quotes while this screen is visible, and move on to the comparison screen
         // as soon as there is one. TODO: replace polling with a push notification once messaging exists.
-        // The timeline follows the request's real status. If the request was cancelled or has expired
-        // there is nothing left to wait for, so the waiting indicator goes and the quote polling stops.
         val statusWatcher = RequestStatusWatcher(
             requestRepository, requestId,
             findViewById<StatusTimelineView>(R.id.statusTimeline), findViewById(R.id.tvStatusNotice)
@@ -113,12 +105,6 @@ class RequestSentActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Checks for quotes every [POLL_INTERVAL_MS] until there is at least one, then opens the comparison
-     * screen and finishes this one (so back from the quotes lands on home and never re-triggers this).
-     * A failed check never blocks anything: it is retried on the next tick, and after
-     * [TROUBLE_AFTER_FAILURES] failures in a row a hint says checking is having trouble.
-     */
     private suspend fun pollForQuotes(requestId: String, category: CategoryDto) {
         val troubleHint = findViewById<View>(R.id.tvSentCheckTrouble)
         var failures = 0
@@ -143,7 +129,6 @@ class RequestSentActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        // Skipped when the user has animations turned off.
         if (!ValueAnimator.areAnimatorsEnabled()) return
         pulseAnimator = ObjectAnimator.ofPropertyValuesHolder(
             findViewById<View>(R.id.pulseOuterRing),
@@ -169,7 +154,6 @@ class RequestSentActivity : AppCompatActivity() {
         }
     }
 
-    /** Keeps the content clear of the status bar and the footer clear of the nav bar. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.sentScroll)
         val footer = findViewById<View>(R.id.sentFooter)
@@ -198,7 +182,6 @@ class RequestSentActivity : AppCompatActivity() {
         private const val POLL_INTERVAL_MS = 10_000L
         private const val TROUBLE_AFTER_FAILURES = 2
 
-        /** [category] is the category chosen for this request; [requestId] is the id of the request the API created. */
         fun createIntent(
             context: Context,
             category: CategoryDto,

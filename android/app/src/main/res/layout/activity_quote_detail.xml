@@ -29,7 +29,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <!-- Business, rating / reviews / distance -->
             <TextView
                 android:id="@+id/tvDetailBusiness"
                 style="@style/TextAppearance.Quickify.Title"
@@ -62,7 +61,6 @@
                     tools:text="4.8 · 127 reviews · 2.3 km away" />
             </LinearLayout>
 
-            <!-- Certification badges (inflated in code) -->
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/groupBadges"
                 android:layout_width="match_parent"
@@ -71,7 +69,6 @@
                 app:chipSpacingHorizontal="8dp"
                 app:chipSpacingVertical="8dp" />
 
-            <!-- Price and arrival -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardPriceArrival"
                 style="@style/Widget.Material3.CardView.Outlined"
@@ -134,7 +131,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Itemised quote PDF row (hidden when the quote has none). Non-functional for now. -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardDocument"
                 style="@style/Widget.Material3.CardView.Outlined"
@@ -176,7 +172,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Provider note, shown in quotation marks (hidden when there is none) -->
             <TextView
                 android:id="@+id/tvDetailNote"
                 android:layout_width="match_parent"
@@ -203,7 +198,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Shown while the quote is being accepted -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progressAccept"
             android:layout_width="match_parent"
@@ -216,7 +210,6 @@
             app:trackCornerRadius="4dp"
             app:trackThickness="6dp" />
 
-        <!-- Error title, or nothing while accepting -->
         <TextView
             android:id="@+id/tvAcceptStatusTitle"
             android:layout_width="match_parent"
@@ -227,7 +220,6 @@
             android:textStyle="bold"
             android:visibility="gone" />
 
-        <!-- Error message, or the "still working" hint while accepting -->
         <TextView
             android:id="@+id/tvAcceptStatusMessage"
             android:layout_width="match_parent"

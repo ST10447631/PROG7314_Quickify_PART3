@@ -32,13 +32,6 @@ import com.quickify.app.ui.sent.RequestSentActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
-/**
- * New request, step 3 of 4: confirm where the callout is needed, then send the request
- * (POST /api/v1/requests). The customer has a single default address (Home / Work / Other), read from
- * GET /api/v1/users/me; when that can't be read the screen shows a placeholder address instead.
- * Opened from [com.quickify.app.ui.request.RequestIntakeActivity] with everything collected so far
- * passed via intent extras (see [createIntent]).
- */
 @AndroidEntryPoint
 class ConfirmLocationActivity : AppCompatActivity() {
 
@@ -51,7 +44,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
 
-    // After a few seconds of waiting, explain that the server may be cold-starting.
     private val revealSlowHint = Runnable {
         statusMessage.setText(R.string.load_slow_hint)
         statusMessage.visibility = View.VISIBLE
@@ -77,7 +69,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
         val photoCount = intent.getIntExtra(EXTRA_PHOTO_COUNT, 0)
         val intakeAnswers = intent.getIntakeAnswersExtra(EXTRA_INTAKE_ANSWERS)
 
-        // accessNotes is optional on the API and is not sent: no screen collects it yet.
         val requestBody = CreateServiceRequestBody(
             categoryId = categoryId,
             description = description,
@@ -113,9 +104,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
                             is SendState.Failed -> renderFailed(state.error)
                             is SendState.Sent -> {
                                 Log.d(tag, "Request created, id=${state.requestId}")
-                                // Restart the task at customer home with the sent screen on top, so back
-                                // never returns to the completed intake screens (back from the sent screen
-                                // lands on home).
                                 startActivities(
                                     arrayOf(
                                         Intent(this@ConfirmLocationActivity, CustomerHomeActivity::class.java)
@@ -200,7 +188,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
         btnSend.setText(R.string.load_retry)
     }
 
-    /** Keeps the header below the status bar and the Send request button clear of the nav bar. */
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.locationHeader)
         val footer = findViewById<View>(R.id.locationFooter)
@@ -224,10 +211,8 @@ class ConfirmLocationActivity : AppCompatActivity() {
         private const val SLOW_HINT_DELAY_MS = 6_000L
 
         // TODO: placeholder only, see the address TODO in renderAddress.
-        // Also shown as the revealed address on the booking confirmed screen until the address travels with the request.
         const val PLACEHOLDER_HOME_ADDRESS = "12 Sample Street, Sandton, Johannesburg"
 
-        /** [category] is the category chosen for this request. */
         fun createIntent(
             context: Context,
             category: CategoryDto,

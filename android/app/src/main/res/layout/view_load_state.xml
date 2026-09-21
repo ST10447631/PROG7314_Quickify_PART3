@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shared loading / error state for screens that fetch from the API. Included with an id and
-     sizing by the host layout, and driven by LoadStateView (ui/common/LoadStateView.kt). -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,7 +9,6 @@
     android:padding="24dp"
     android:visibility="gone">
 
-    <!-- Loading -->
     <LinearLayout
         android:id="@+id/loadingGroup"
         android:layout_width="match_parent"
@@ -37,7 +34,6 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
-        <!-- Appears after a few seconds so a slow cold start doesn't look broken -->
         <TextView
             android:id="@+id/tvLoadingSlowHint"
             android:layout_width="match_parent"
@@ -52,7 +48,6 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Error -->
     <LinearLayout
         android:id="@+id/errorGroup"
         android:layout_width="match_parent"

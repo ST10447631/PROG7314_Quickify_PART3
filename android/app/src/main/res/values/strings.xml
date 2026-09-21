@@ -250,4 +250,7 @@
         <item>Other</item>
     </string-array>
 
+    <!-- TEMP-SKIP-SIGN-IN START: debug-only, delete before committing -->
+    <string name="debug_skip_sign_in">Skip sign-in (debug)</string>
+    <!-- TEMP-SKIP-SIGN-IN END -->
 </resources>

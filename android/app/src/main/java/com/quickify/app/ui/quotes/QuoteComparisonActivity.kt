@@ -26,12 +26,6 @@ import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import javax.inject.Inject
 
-/**
- * Quote comparison: the quotes providers have sent for the customer's request, loaded from the API
- * through [QuoteRepository] (with loading, error and empty states).
- * Opened from [com.quickify.app.ui.sent.RequestSentActivity] with the request's id, category and suburb
- * passed via intent extras (see [createIntent]).
- */
 @AndroidEntryPoint
 class QuoteComparisonActivity : AppCompatActivity() {
 
@@ -71,7 +65,6 @@ class QuoteComparisonActivity : AppCompatActivity() {
 
     override fun onRestart() {
         super.onRestart()
-        // Back from a quote's detail: it may have been withdrawn or the request closed meanwhile.
         loadQuotes()
     }
 
@@ -102,7 +95,6 @@ class QuoteComparisonActivity : AppCompatActivity() {
         populateQuoteCards(quotes)
     }
 
-    /** Keeps the header below the status bar and the list clear of the nav bar. */
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.quotesHeader)
         val scroll = findViewById<View>(R.id.quotesScroll)
@@ -126,7 +118,6 @@ class QuoteComparisonActivity : AppCompatActivity() {
             card.findViewById<TextView>(R.id.tvQuoteBusiness).text = quote.businessName
             card.findViewById<TextView>(R.id.tvQuotePrice).text =
                 getString(R.string.quote_price, priceFormat.format(quote.amount))
-            // A provider with no rating yet shows no star rather than "0.0".
             val hasRating = quote.rating > 0f
             card.findViewById<View>(R.id.ivQuoteStar).visibility = if (hasRating) View.VISIBLE else View.GONE
             card.findViewById<TextView>(R.id.tvQuoteRating).apply {
@@ -156,7 +147,6 @@ class QuoteComparisonActivity : AppCompatActivity() {
         private const val EXTRA_REQUEST_ID = "extra_request_id"
         private const val EXTRA_SUBURB = "extra_suburb"
 
-        /** [category] is the category chosen for this request; [requestId] is the request whose quotes to load. */
         fun createIntent(context: Context, category: CategoryDto, suburb: String, requestId: String): Intent =
             Intent(context, QuoteComparisonActivity::class.java).apply {
                 putExtra(EXTRA_CATEGORY, category)

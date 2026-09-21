@@ -6,11 +6,6 @@ import androidx.annotation.StringRes
 import com.quickify.app.R
 import com.quickify.app.data.LoadError
 
-/**
- * Drives the shared [R.layout.view_load_state] include: a spinner while loading (with a reassuring
- * "still working" hint after a few seconds, since the API can take 20-30 seconds to cold-start) and
- * an error message with a Retry button that tells "no internet" apart from a server problem.
- */
 class LoadStateView(private val root: View, onRetry: () -> Unit) {
 
     private val loadingGroup: View = root.findViewById(R.id.loadingGroup)

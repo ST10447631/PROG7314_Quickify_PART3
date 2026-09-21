@@ -32,11 +32,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Customer home dashboard: describe a problem, jump into a category, see the active request.
- * The category shortcuts load from the API through [CategoryRepository] (with loading and error
- * states). The active-request card is still a placeholder until GET /requests is available.
- */
 @AndroidEntryPoint
 class CustomerHomeActivity : AppCompatActivity() {
 
@@ -74,7 +69,6 @@ class CustomerHomeActivity : AppCompatActivity() {
         //  customer's live request status once GET /requests is available.
     }
 
-    /** Keeps the header below the status bar; the bottom navigation looks after the nav bar itself. */
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.homeHeader)
         val headerTop = header.paddingTop
@@ -97,7 +91,6 @@ class CustomerHomeActivity : AppCompatActivity() {
         }
     }
 
-    /** Loads the categories from the shared repository; the chip row shows once they arrive. */
     private fun loadCategories() {
         val chipRow = findViewById<View>(R.id.scrollCategories)
         chipRow.visibility = View.GONE
@@ -135,11 +128,8 @@ class CustomerHomeActivity : AppCompatActivity() {
         }
     }
 
-    /** The problem field and "Add photo" start a new request with no category chosen yet. */
     private fun wireNewRequestEntryPoints() {
         val openWithNothingSelected = View.OnClickListener { openCategorySelection(null) }
-        // The field only launches the flow for now, so it must not take focus (or the first tap
-        // would just focus it and the keyboard would open).
         findViewById<TextInputEditText>(R.id.etProblem).apply {
             isFocusable = false
             isFocusableInTouchMode = false

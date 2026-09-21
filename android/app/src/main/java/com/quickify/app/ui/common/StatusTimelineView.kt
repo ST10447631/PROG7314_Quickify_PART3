@@ -11,12 +11,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import com.quickify.app.R
 
-/**
- * A horizontal stepper for the six request lifecycle steps (see [RequestStatus]).
- * Completed steps show a coral checkmark, the current step a coral dot with a ring and a bold label,
- * and upcoming steps a hollow grey dot. Set the step in XML with app:timelineStep (requested, quoted,
- * accepted, confirmed, enRoute, completed) or in code with [currentState].
- */
 class StatusTimelineView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -35,7 +29,6 @@ class StatusTimelineView @JvmOverloads constructor(
 
     private val steps: List<Step>
 
-    /** The step the request is at; earlier steps show as completed, later ones as upcoming. */
     var currentState: RequestStatus = RequestStatus.REQUESTED
         set(value) {
             field = value
@@ -68,7 +61,6 @@ class StatusTimelineView @JvmOverloads constructor(
             val done = index < current
             val isCurrent = index == current
 
-            // A connector is coral once the request has got past (or up to) it.
             step.connectorLeft.visibility = if (index == 0) View.INVISIBLE else View.VISIBLE
             step.connectorRight.visibility = if (index == last) View.INVISIBLE else View.VISIBLE
             step.connectorLeft.setBackgroundColor(if (index <= current) coral else track)
