@@ -3,11 +3,10 @@ package com.quickify.app.network.dto
 import kotlinx.serialization.Serializable
 
 /**
- * Response of POST /api/v1/requests: the created request.
- * NOTE: not in the live swagger.json yet, so only the created request's id is read, assumed to be
- * called "id". Confirm the field name once the endpoint is published.
+ * Response of POST /api/v1/requests (schema: CreateServiceRequestResponse): the created request.
+ * Only the request's id is read; the live swagger.json names it "requestId" (not "id").
  */
 @Serializable
 data class ServiceRequestResponse(
-    val id: String? = null
+    val requestId: String? = null
 )

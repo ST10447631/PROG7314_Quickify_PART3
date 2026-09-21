@@ -109,13 +109,20 @@
                 android:textColor="@color/ink_muted"
                 android:textSize="15sp" />
 
-            <!-- Request lifecycle: pinned at this screen's step (sample state, no polling yet) -->
+            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
+                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
                 app:timelineStep="requested" />
+
+            <include
+                layout="@layout/view_status_notice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp" />
 
             <!-- Waiting indicator -->
             <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -154,17 +161,18 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- TEMP-SAMPLE-QUOTES START: debug-only shortcut, delete before committing -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDebugSampleQuotes"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
+        <!-- Shown when checking for quotes keeps failing (set visible in code) -->
+        <TextView
+            android:id="@+id/tvSentCheckTrouble"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="@string/debug_view_sample_quotes"
-            android:textColor="@color/ink_faint"
-            android:textSize="13sp" />
-        <!-- TEMP-SAMPLE-QUOTES END -->
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.1"
+            android:text="@string/sent_check_trouble"
+            android:textColor="@color/ink_muted"
+            android:textSize="15sp"
+            android:visibility="gone" />
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

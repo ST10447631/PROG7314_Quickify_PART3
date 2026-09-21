@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown in place of the status timeline when the request was cancelled or has expired, or when its
+     status can't be loaded. Included next to a StatusTimelineView and driven by RequestStatusWatcher. -->
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvStatusNotice"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityLiveRegion="polite"
+    android:gravity="center"
+    android:lineSpacingMultiplier="1.1"
+    android:textColor="@color/ink_muted"
+    android:textSize="15sp"
+    android:visibility="gone" />

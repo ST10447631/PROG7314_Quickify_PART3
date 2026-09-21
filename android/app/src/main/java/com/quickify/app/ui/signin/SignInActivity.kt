@@ -3,7 +3,9 @@
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -51,6 +53,12 @@ class SignInActivity : AppCompatActivity() {
     private lateinit var signInButton: Button
     private var signInLabel: CharSequence = ""   // original button text, restored after the loading state
 
+    // Progress bar + status line shown while a sign-in or session call runs (the API can cold-start for a
+    // minute, so the disabled button alone looks frozen), with an explanation added after a few seconds.
+    private lateinit var sessionProgress: View
+    private lateinit var sessionStatus: TextView
+    private val revealSlowHint = Runnable { sessionStatus.setText(R.string.load_slow_hint) }
+
     /** True while a sign-in or session call runs, so a double tap can't start a second one. */
     private var busy = false
 
@@ -90,6 +98,8 @@ class SignInActivity : AppCompatActivity() {
 
         signInButton = findViewById(R.id.btnGoogleSignIn)
         signInLabel = signInButton.text
+        sessionProgress = findViewById(R.id.progressSession)
+        sessionStatus = findViewById(R.id.tvSessionStatus)
         signInButton.setOnClickListener {
             if (busy) return@setOnClickListener
             if (authRepository.currentUser != null) {
@@ -189,5 +199,24 @@ class SignInActivity : AppCompatActivity() {
         busy = value
         signInButton.isEnabled = !value
         signInButton.text = if (value) getString(R.string.sign_in_loading) else signInLabel
+
+        sessionStatus.removeCallbacks(revealSlowHint)
+        sessionProgress.visibility = if (value) View.VISIBLE else View.GONE
+        if (value) {
+            sessionStatus.setText(R.string.sign_in_checking_account)
+            sessionStatus.visibility = View.VISIBLE
+            sessionStatus.postDelayed(revealSlowHint, SLOW_HINT_DELAY_MS)
+        } else {
+            sessionStatus.visibility = View.GONE
+        }
+    }
+
+    override fun onDestroy() {
+        if (::sessionStatus.isInitialized) sessionStatus.removeCallbacks(revealSlowHint)
+        super.onDestroy()
+    }
+
+    private companion object {
+        const val SLOW_HINT_DELAY_MS = 6_000L
     }
 }

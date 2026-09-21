@@ -31,27 +31,29 @@ enum class ArrivalWindow(@StringRes val labelRes: Int) {
 }
 
 /**
- * A provider's quote on a request, as shown to the customer.
- * TODO: align with the API's quote DTO once GET /requests/{id}/quotes exists
- *  (the backend Quote has Amount, ArrivalWindow, Note; tier / rating / business name come from the
- *  provider profile, and distance is computed from the request location).
+ * A provider's quote on a request, as shown to the customer. Built from the API's quote DTO by
+ * [com.quickify.app.data.QuoteRepository].
  */
 data class Quote(
     val id: String,
+    /** The request this quote is on; needed to accept it (POST /requests/{requestId}/accept). */
+    val requestId: String,
     val businessName: String,
-    /** Provider's mean rating, 0 to 5. */
+    /** Provider's mean rating, 0 to 5. 0 means the provider has no rating yet. */
     val rating: Float,
-    val reviewCount: Int,
+    /** Jobs the provider has completed on Quickify (the API has no review count). */
+    val completedJobCount: Int,
     val tier: ReliabilityTier,
-    /** Certification badges shown on the detail screen besides the tier, e.g. "IOPSA", "Insured". */
+    /** Badges shown on the detail screen besides the tier, from the API: e.g. "Verified", "IOPSA". */
     val certifications: List<String>,
-    val distanceKm: Double,
+    /** Distance from the provider's base to the request, or null when the API couldn't work it out. */
+    val distanceKm: Double?,
     /** Authoritative price in Rand. */
     val amount: BigDecimal,
     val arrivalWindow: ArrivalWindow,
     /** Optional note from the provider. */
     val note: String? = null,
-    /** File name of the optional itemised quote PDF (the backend stores a DocumentUrl). */
+    /** File name of the optional itemised quote PDF. The API doesn't return one yet, so always null. */
     val documentName: String? = null
 ) : Serializable // Serializable so it can travel in an Intent extra without the parcelize plugin.
 
