@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.quickify.app.R
+import com.quickify.app.ui.common.setupBackButton
 
 class NotificationsActivity : AppCompatActivity() {
 
@@ -48,18 +49,21 @@ class NotificationsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_notifications)
         Log.d(tag, "onCreate")
 
+        setupBackButton()
         applyWindowInsets()
         populateEvents()
     }
 
     private fun applyWindowInsets() {
+        val header = findViewById<View>(R.id.notificationsHeader)
         val scroll = findViewById<View>(R.id.notificationsScroll)
-        val scrollTop = scroll.paddingTop
+        val headerTop = header.paddingTop
         val scrollBottom = scroll.paddingBottom
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.notificationsRoot)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            scroll.updatePadding(top = scrollTop + bars.top, bottom = scrollBottom + bars.bottom)
+            header.updatePadding(top = headerTop + bars.top)
+            scroll.updatePadding(bottom = scrollBottom + bars.bottom)
             insets
         }
     }

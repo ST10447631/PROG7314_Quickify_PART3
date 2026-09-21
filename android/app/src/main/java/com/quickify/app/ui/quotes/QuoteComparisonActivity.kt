@@ -20,6 +20,7 @@ import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
 import com.quickify.app.ui.common.LoadStateView
+import com.quickify.app.ui.common.setupBackButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -54,6 +55,7 @@ class QuoteComparisonActivity : AppCompatActivity() {
         requestId = id
         val suburb = intent.getStringExtra(EXTRA_SUBURB).orEmpty()
 
+        setupBackButton()
         applyWindowInsets()
 
         findViewById<TextView>(R.id.tvQuotesSubtitle).text =
