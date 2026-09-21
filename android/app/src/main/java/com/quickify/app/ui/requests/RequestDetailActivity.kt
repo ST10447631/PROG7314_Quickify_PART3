@@ -214,7 +214,7 @@ class RequestDetailActivity : AppCompatActivity() {
     }
 
     private fun intentFor(detail: RequestDetail, route: RequestRoute, quote: Quote?): Intent? = when (route) {
-        RequestRoute.VIEW_QUOTES ->
+        RequestRoute.CHECK_QUOTES, RequestRoute.VIEW_QUOTES ->
             QuoteComparisonActivity.createIntent(this, detail.category, detail.suburb, detail.id)
         RequestRoute.CONFIRM_TIME -> quote?.let { ConfirmCalloutTimeActivity.createIntent(this, it) }
         RequestRoute.BOOKING -> quote?.let {
