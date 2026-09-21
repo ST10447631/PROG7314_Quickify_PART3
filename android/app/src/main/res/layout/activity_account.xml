@@ -36,7 +36,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/account_title" />
 
-            <!-- Avatar placeholder: translucent ring around a coral circle with the user's initials -->
             <FrameLayout
                 android:layout_width="128dp"
                 android:layout_height="128dp"

@@ -29,13 +29,6 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-/**
- * Confirm the callout time the provider proposed for an accepted quote.
- * Opened from [QuoteDetailActivity] with the accepted [Quote] passed via an intent extra
- * (see [createIntent]). Confirming calls POST /api/v1/requests/{id}/confirm-time (which discloses the
- * address and the provider's phone) before moving on to [BookingConfirmedActivity], with loading and
- * error states in the footer, the same way Confirm Location does.
- */
 @AndroidEntryPoint
 class ConfirmCalloutTimeActivity : AppCompatActivity() {
 
@@ -50,21 +43,16 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
     private lateinit var statusMessage: TextView
     private lateinit var proposedTime: String
 
-    // After a few seconds of waiting, explain that the server may be cold-starting.
     private val revealSlowHint = Runnable {
         statusMessage.setText(R.string.load_slow_hint)
         statusMessage.visibility = View.VISIBLE
     }
 
-    // SAMPLE DATA — replace with the provider's real time proposal once the API supports it.
     private val proposerName = "Sipho"
     private val proposedAt: LocalDateTime = LocalDateTime.now().plusMinutes(40).let { time ->
-        // Round up to the next 5 minutes so it reads like a real proposal.
         time.truncatedTo(ChronoUnit.MINUTES).plusMinutes((5 - time.minute % 5) % 5L)
     }
 
-    // SAMPLE DATA — the cap comes from the Detailed Requirements Specification (max 3 time
-    // proposals); the remaining count should come from the request once the API tracks it.
     private val maxSuggestions = 3
     private val suggestionsRemaining = 2
 
@@ -128,8 +116,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
                         is ConfirmState.Rejected -> renderRejected(state.message)
                         is ConfirmState.Confirmed -> {
                             Log.d(tag, "Time confirmed for request ${quote.requestId}")
-                            // Finish so back from the booking never returns to a confirmed time that
-                            // could be sent again.
                             startActivity(
                                 BookingConfirmedActivity.createIntent(this@ConfirmCalloutTimeActivity, quote, proposedAt, state.details)
                             )
@@ -174,7 +160,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         btnConfirm.setText(R.string.load_retry)
     }
 
-    /** The API refused this time: sending it again can't help, so the button stays off. */
     private fun renderRejected(message: String?) {
         renderIdle()
         statusTitle.setText(R.string.lifecycle_rejected_title)
@@ -184,7 +169,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         btnConfirm.isEnabled = false
     }
 
-    /** Keeps the content clear of the status bar and the actions clear of the nav bar. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.calloutScroll)
         val footer = findViewById<View>(R.id.calloutFooter)
@@ -208,7 +192,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         }
     }
 
-    /** "in about 40 minutes" / "in about 2 hours", rounded to 5 minutes / whole hours. */
     private fun relativeTime(time: LocalDateTime): String {
         val minutes = Duration.between(LocalDateTime.now(), time).toMinutes().coerceAtLeast(0).toInt()
         return if (minutes < 60) {
@@ -224,7 +207,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         private const val EXTRA_QUOTE = "extra_quote"
         private const val SLOW_HINT_DELAY_MS = 6_000L
 
-        /** [quote] is the quote the customer just accepted. */
         fun createIntent(context: Context, quote: Quote): Intent =
             Intent(context, ConfirmCalloutTimeActivity::class.java).apply {
                 putExtra(EXTRA_QUOTE, quote)

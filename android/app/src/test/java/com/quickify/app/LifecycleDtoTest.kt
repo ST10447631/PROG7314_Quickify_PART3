@@ -18,11 +18,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/**
- * Decodes payloads shaped exactly like the live swagger.json schemas (LifecycleResponse, QuoteDto,
- * AcceptQuoteResponse, ServiceRequestDetailDto) with the same Json settings the app uses, and checks the
- * request bodies serialize to the field names the API expects.
- */
 class LifecycleDtoTest {
 
     private val json = Json {
@@ -32,7 +27,6 @@ class LifecycleDtoTest {
 
     @Test
     fun lifecycleResponse_beforeConfirmTime_hasNullAddressAndPhone() {
-        // What a customer sees while the request is still Accepted: nothing disclosed yet.
         val response = json.decodeFromString<LifecycleResponse>(
             """
             {"requestId":"3f2b1c9e-0000-4000-8000-000000000001","status":"Accepted","confirmedCalloutTime":null,

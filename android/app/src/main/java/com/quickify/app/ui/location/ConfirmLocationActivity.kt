@@ -24,6 +24,7 @@ import com.quickify.app.network.dto.IntakeAnswerDto
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
 import com.quickify.app.ui.customer.CustomerHomeActivity
+import com.quickify.app.ui.map.LocationMapView
 import com.quickify.app.ui.request.Urgency
 import com.quickify.app.ui.request.getIntakeAnswersExtra
 import com.quickify.app.ui.request.putIntakeAnswersExtra
@@ -32,13 +33,6 @@ import com.quickify.app.ui.sent.RequestSentActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
-/**
- * New request, step 3 of 4: confirm where the callout is needed, then send the request
- * (POST /api/v1/requests). The customer has a single default address (Home / Work / Other), read from
- * GET /api/v1/users/me; when that can't be read the screen shows a placeholder address instead.
- * Opened from [com.quickify.app.ui.request.RequestIntakeActivity] with everything collected so far
- * passed via intent extras (see [createIntent]).
- */
 @AndroidEntryPoint
 class ConfirmLocationActivity : AppCompatActivity() {
 
@@ -51,7 +45,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
 
-    // After a few seconds of waiting, explain that the server may be cold-starting.
     private val revealSlowHint = Runnable {
         statusMessage.setText(R.string.load_slow_hint)
         statusMessage.visibility = View.VISIBLE
@@ -77,7 +70,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
         val photoCount = intent.getIntExtra(EXTRA_PHOTO_COUNT, 0)
         val intakeAnswers = intent.getIntakeAnswersExtra(EXTRA_INTAKE_ANSWERS)
 
-        // accessNotes is optional on the API and is not sent: no screen collects it yet.
         val requestBody = CreateServiceRequestBody(
             categoryId = categoryId,
             description = description,
@@ -113,17 +105,11 @@ class ConfirmLocationActivity : AppCompatActivity() {
                             is SendState.Failed -> renderFailed(state.error)
                             is SendState.Sent -> {
                                 Log.d(tag, "Request created, id=${state.requestId}")
-                                // Restart the task at customer home with the sent screen on top, so back
-                                // never returns to the completed intake screens (back from the sent screen
-                                // lands on home).
                                 startActivities(
                                     arrayOf(
                                         Intent(this@ConfirmLocationActivity, CustomerHomeActivity::class.java)
                                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
-                                        RequestSentActivity.createIntent(
-                                            this@ConfirmLocationActivity, category, state.requestId,
-                                            description, photoCount, urgency, intakeAnswers
-                                        )
+                                        RequestSentActivity.createIntent(this@ConfirmLocationActivity, urgency)
                                     )
                                 )
                             }
@@ -142,6 +128,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
     private fun renderAddress(state: AddressState) {
         val label = findViewById<TextView>(R.id.tvAddressLabel)
         val address = findViewById<TextView>(R.id.tvAddress)
+        val map = findViewById<LocationMapView>(R.id.mapLocation)
         when (state) {
             AddressState.Loading -> {
                 label.visibility = View.INVISIBLE
@@ -151,6 +138,9 @@ class ConfirmLocationActivity : AppCompatActivity() {
                 label.visibility = View.VISIBLE
                 label.text = state.label
                 address.text = state.address
+                // Providers only ever see the address rounded to ~1.1 km, so the map shows the same.
+                val location = state.location
+                if (location != null) map.showLocation(location.approximate(), precisionRing = true) else map.showUnavailable()
             }
             AddressState.Placeholder -> {
                 // TODO: placeholder shown until GET /api/v1/users/me exists and returns the customer's
@@ -158,6 +148,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
                 label.visibility = View.VISIBLE
                 label.setText(R.string.location_home_label)
                 address.text = PLACEHOLDER_HOME_ADDRESS
+                map.showUnavailable()
             }
         }
     }
@@ -200,7 +191,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
         btnSend.setText(R.string.load_retry)
     }
 
-    /** Keeps the header below the status bar and the Send request button clear of the nav bar. */
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.locationHeader)
         val footer = findViewById<View>(R.id.locationFooter)
@@ -224,10 +214,8 @@ class ConfirmLocationActivity : AppCompatActivity() {
         private const val SLOW_HINT_DELAY_MS = 6_000L
 
         // TODO: placeholder only, see the address TODO in renderAddress.
-        // Also shown as the revealed address on the booking confirmed screen until the address travels with the request.
         const val PLACEHOLDER_HOME_ADDRESS = "12 Sample Street, Sandton, Johannesburg"
 
-        /** [category] is the category chosen for this request. */
         fun createIntent(
             context: Context,
             category: CategoryDto,

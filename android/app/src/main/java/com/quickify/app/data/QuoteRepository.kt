@@ -19,25 +19,14 @@ import java.math.BigDecimal
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** How accepting a quote ended. */
 sealed interface AcceptOutcome {
     data object Accepted : AcceptOutcome
 
-    /** HTTP 409: the request is no longer open, or another quote was already taken / withdrawn. */
     data object NoLongerAvailable : AcceptOutcome
 
     data class Failed(val error: LoadError) : AcceptOutcome
 }
 
-/**
- * Reads the quotes on a request (GET /api/v1/requests/{requestId}/quotes) and accepts one
- * (POST /api/v1/requests/{requestId}/accept). Deliberately no automatic retry on either: the list is
- * polled by its callers, and accepting isn't something to repeat blindly. The user retries explicitly.
- *
- * Also the provider side of quoting (UD2 - Structured Quoting): the nearby-jobs feed and sending a quote.
- * The API enforces the rules there (max 5 quotes, one per provider, category and radius checks); this
- * maps its error codes to messages the provider can act on.
- */
 @Singleton
 class QuoteRepository @Inject constructor(
     private val api: QuickifyApiService
@@ -55,6 +44,18 @@ class QuoteRepository @Inject constructor(
         }
     }
 
+    suspend fun getAcceptedQuote(requestId: String): Result<Quote?> {
+        return try {
+            val accepted = api.getQuotes(requestId).firstOrNull { it.status == QuoteStatusDto.ACCEPTED }
+            Result.success(accepted?.toQuote(requestId))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(tag, "Loading the accepted quote for request $requestId failed", e)
+            Result.failure(e)
+        }
+    }
+
     suspend fun acceptQuote(requestId: String, quoteId: String): AcceptOutcome {
         return try {
             api.acceptQuote(requestId, AcceptQuoteBody(quoteId))
@@ -63,8 +64,6 @@ class QuoteRepository @Inject constructor(
             throw e
         } catch (e: HttpException) {
             if (e.code() == 409) {
-                // A retry after a lost response also lands here: the first attempt may have gone
-                // through, so check whether this very quote is now the accepted one.
                 if (isAccepted(requestId, quoteId)) AcceptOutcome.Accepted else AcceptOutcome.NoLongerAvailable
             } else {
                 Log.e(tag, "Accepting quote $quoteId failed with HTTP ${e.code()}", e)
@@ -125,7 +124,6 @@ class QuoteRepository @Inject constructor(
         else -> "Couldn't send your quote. Check your connection and try again."
     }
 
-    /** Null when the quote has no id, so it can't be opened or accepted. */
     private fun QuoteDto.toQuote(fallbackRequestId: String): Quote? {
         val quoteId = id?.takeIf { it.isNotBlank() } ?: return null
         return Quote(

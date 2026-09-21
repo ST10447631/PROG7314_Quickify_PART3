@@ -14,16 +14,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.quickify.app.R
 
-/**
- * Notification history: a read-only, newest-first list of things that happened on the customer's
- * requests. Not a settings screen: notification preferences belong to the Settings feature.
- * UI only for now: nothing here talks to the backend yet.
- */
 class NotificationsActivity : AppCompatActivity() {
 
     private val tag = "NotificationsActivity"
 
-    // SAMPLE DATA — replace with real notification events once push notifications / GET /notifications exist.
     private val events = listOf(
         NotificationEvent(
             id = "sample-1",
@@ -58,7 +52,6 @@ class NotificationsActivity : AppCompatActivity() {
         populateEvents()
     }
 
-    /** Keeps the content clear of the status bar and the nav bar. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.notificationsScroll)
         val scrollTop = scroll.paddingTop

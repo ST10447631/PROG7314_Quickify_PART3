@@ -250,4 +250,47 @@
         <item>Other</item>
     </string-array>
 
+    <string name="requests_title">Your requests</string>
+    <string name="requests_loading">Loading your requests…</string>
+    <string name="requests_empty_title">No requests yet</string>
+    <string name="requests_empty_message">When you ask for help, your requests will show up here.</string>
+    <string name="requests_meta">%1$s · %2$s</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_expired">Expired</string>
+    <string name="status_unknown">Unknown</string>
+    <string name="nav_requests_open_description">Requests</string>
+    <string name="request_detail_sent">Sent</string>
+    <string name="request_detail_expires">Expires</string>
+    <string name="request_detail_quotes">Quotes</string>
+    <string name="request_detail_callout">Callout time</string>
+    <string name="request_detail_address">Address</string>
+    <string name="request_detail_description_label">What you asked for</string>
+    <string name="request_detail_loading">Loading request…</string>
+    <string name="request_action_awaiting_quotes">Check for quotes</string>
+    <string name="request_action_view_quotes">Compare quotes</string>
+    <string name="request_action_confirm_time">Confirm callout time</string>
+    <string name="request_action_booking">View booking</string>
+    <string name="request_action_tracking">Track provider</string>
+    <string name="request_action_opening">Opening…</string>
+    <string name="request_action_no_quote">We couldn\'t find the accepted quote for this request. Try again in a moment.</string>
+    <string name="intake_description_helper">At least %1$d characters</string>
+    <string name="sent_message">We\'ll notify you when a pro responds</string>
+    <string name="map_location_unavailable">Location unavailable</string>
+    <string name="location_map_description">Map of your approximate location</string>
+    <string name="track_map_description">Map showing where the callout will take place</string>
+    <string name="provider_jobs_title">Your jobs</string>
+    <string name="provider_jobs_loading">Loading your jobs…</string>
+    <string name="provider_jobs_empty_title">No confirmed jobs</string>
+    <string name="provider_jobs_empty_message">Jobs you win and the customer confirms will show up here.</string>
+    <string name="provider_job_action_en_route">Mark en route</string>
+    <string name="provider_job_action_complete">Mark complete</string>
+    <string name="provider_job_action_working">Updating…</string>
+    <string name="provider_job_rejected">This job can\'t be updated right now. Its status may have changed.</string>
+    <string name="provider_job_customer">Customer: %1$s</string>
+    <string name="provider_job_address">Address: %1$s</string>
+    <string name="provider_job_access_notes">Access notes: %1$s</string>
+    <string name="provider_job_phone">Phone: %1$s</string>
+    <string name="provider_job_details_locked">Address and contact details will appear here once the customer confirms a time.</string>
+    <string name="provider_job_action_waiting">Waiting for the customer to confirm</string>
+
 </resources>

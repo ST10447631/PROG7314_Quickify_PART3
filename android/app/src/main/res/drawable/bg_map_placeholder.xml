@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shaded stand-in for the location map. TODO: remove once a real map view replaces it. -->
+<!-- Rounded, outlined backdrop behind LocationMapView (also what shows while tiles load). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/map_bg" />
     <corners android:radius="20dp" />
