@@ -14,7 +14,7 @@ import com.quickify.app.R
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.ui.common.NavTab
 import com.quickify.app.ui.common.setupBottomNav
-import com.quickify.app.ui.signin.SignInActivity
+import com.quickify.app.ui.common.signOutToSignIn
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import com.quickify.app.ui.settings.SettingsActivity
@@ -87,10 +87,6 @@ class AccountActivity : AppCompatActivity() {
 
     private fun signOut() {
         Log.d(tag, "Sign out tapped")
-        authRepository.signOut()
-        startActivity(
-            Intent(this, SignInActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        )
+        signOutToSignIn(authRepository)
     }
 }
