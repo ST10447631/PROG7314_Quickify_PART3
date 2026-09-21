@@ -3,10 +3,6 @@ package com.quickify.app.network.dto
 import kotlinx.serialization.Serializable
 import java.io.Serializable as JavaSerializable
 
-/**
- * One service category from GET /api/v1/categories (schema: CategoryDto).
- * Also java.io.Serializable so the chosen category can travel in an Intent extra.
- */
 @Serializable
 data class CategoryDto(
     val id: String? = null,

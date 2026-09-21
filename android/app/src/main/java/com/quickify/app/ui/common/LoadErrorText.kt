@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import com.quickify.app.R
 import com.quickify.app.data.LoadError
 
-/** The headline shown for this failure (the same wording as [LoadStateView] and Confirm Location). */
 @StringRes
 fun LoadError.titleRes(): Int = when (this) {
     LoadError.NO_INTERNET -> R.string.load_error_no_internet_title
@@ -12,7 +11,6 @@ fun LoadError.titleRes(): Int = when (this) {
     LoadError.UNAUTHORIZED -> R.string.load_error_unauthorized_title
 }
 
-/** The explanation shown under [titleRes]. */
 @StringRes
 fun LoadError.messageRes(): Int = when (this) {
     LoadError.NO_INTERNET -> R.string.load_error_no_internet_message

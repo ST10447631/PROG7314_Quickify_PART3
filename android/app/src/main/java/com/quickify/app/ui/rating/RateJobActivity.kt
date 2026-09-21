@@ -23,12 +23,6 @@ import com.quickify.app.ui.customer.CustomerHomeActivity
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.getQuoteExtra
 
-/**
- * Rate the job: a 1 to 5 star rating and an optional review of the provider.
- * Opened from [com.quickify.app.ui.tracking.LiveTrackingActivity] with the completed job's [Quote]
- * passed via an intent extra (see [createIntent]).
- * UI only for now: nothing here talks to the backend yet.
- */
 class RateJobActivity : AppCompatActivity() {
 
     private val tag = "RateJobActivity"
@@ -78,7 +72,6 @@ class RateJobActivity : AppCompatActivity() {
         outState.putInt(STATE_RATING, rating)
     }
 
-    /** Keeps the content clear of the status bar and the actions clear of the nav bar / keyboard. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.rateScroll)
         val footer = findViewById<View>(R.id.rateFooter)
@@ -112,7 +105,6 @@ class RateJobActivity : AppCompatActivity() {
         btnSubmit.isEnabled = true
     }
 
-    /** Fills the first [rating] stars in coral and leaves the rest muted. */
     private fun showRating() {
         val filled = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.brand_coral))
         val empty = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.ink_faint))
@@ -121,7 +113,6 @@ class RateJobActivity : AppCompatActivity() {
         }
     }
 
-    /** Back to customer home, dropping the whole request flow from the back stack. */
     private fun goToHome() {
         startActivity(
             Intent(this, CustomerHomeActivity::class.java)
@@ -134,7 +125,6 @@ class RateJobActivity : AppCompatActivity() {
         private const val STATE_RATING = "state_rating"
         private const val STAR_COUNT = 5
 
-        /** [quote] is the quote of the job being rated. */
         fun createIntent(context: Context, quote: Quote): Intent =
             Intent(context, RateJobActivity::class.java).apply {
                 putExtra(EXTRA_QUOTE, quote)

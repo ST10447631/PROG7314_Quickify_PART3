@@ -3,7 +3,6 @@ package com.quickify.app.ui.notifications
 import androidx.annotation.DrawableRes
 import com.quickify.app.R
 
-/** The kinds of event the notification history shows, each with its icon. */
 enum class NotificationType(@DrawableRes val iconRes: Int) {
     NEW_QUOTE(R.drawable.ic_document),
     JOB_CONFIRMED(R.drawable.ic_check),
@@ -20,6 +19,5 @@ data class NotificationEvent(
     val type: NotificationType,
     val title: String,
     val description: String,
-    /** When the event happened, in epoch milliseconds. */
     val timestampMillis: Long
 )

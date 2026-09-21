@@ -1,6 +1,7 @@
 ﻿package com.quickify.app.ui.signin
 
 import android.content.Intent
+import android.content.pm.ApplicationInfo // TEMP-SKIP-SIGN-IN
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -33,6 +34,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.quickify.app.ui.customer.CustomerHomeActivity // TEMP-SKIP-SIGN-IN
 import com.quickify.app.ui.provider.ProviderFeedActivity
 import com.quickify.app.ui.role.RoleSelectionActivity
 
@@ -110,6 +112,24 @@ class SignInActivity : AppCompatActivity() {
                 signInLauncher.launch(googleSignInClient.signInIntent)
             }
         }
+
+        // TEMP-SKIP-SIGN-IN START: debug-only shortcut, delete this block and the button in
+        // activity_sign_in.xml (plus the debug_skip_sign_in string and the ApplicationInfo and
+        // CustomerHomeActivity imports) before committing. Navigation only: it signs nobody in and skips the
+        // session call and onboarding, going straight to Customer Home. Only shown when the app is debuggable
+        // (BuildConfig isn't available). With no Firebase user, API calls carry no token: public ones
+        // (categories) work, the rest get 401 (profile / saved address, send request, provider feed).
+        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
+            findViewById<View>(R.id.btnDebugSkipSignIn).apply {
+                visibility = View.VISIBLE
+                setOnClickListener {
+                    Log.d(this@SignInActivity.tag, "DEBUG: Skip sign-in tapped")
+                    startActivity(Intent(this@SignInActivity, CustomerHomeActivity::class.java))
+                    finish()
+                }
+            }
+        }
+        // TEMP-SKIP-SIGN-IN END
     }
 
     override fun onStart() {

@@ -31,11 +31,6 @@ import java.io.IOException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
-/**
- * Accepting a quote: the plain success, the HTTP 409 "already taken" case, and the lost-response check
- * (a 409 can be the answer to a retry after the first attempt actually went through, so
- * [QuoteRepository.acceptQuote] re-reads the quotes to see whether this very quote is the accepted one).
- */
 class QuoteRepositoryAcceptTest {
 
     private val requestId = "req-1"
@@ -47,7 +42,6 @@ class QuoteRepositoryAcceptTest {
 
     @Before
     fun setUp() {
-        // The repository logs failures; android.util.Log isn't implemented in plain JVM unit tests.
         mockkStatic(Log::class)
         every { Log.e(any(), any(), any()) } returns 0
 
@@ -67,8 +61,6 @@ class QuoteRepositoryAcceptTest {
     private fun quote(id: String, status: QuoteStatusDto) =
         QuoteDto(id = id, requestId = requestId, businessName = "Acme Plumbing", status = status)
 
-    // ---------- success ----------
-
     @Test
     fun accept_success_returnsAccepted_andSendsTheQuoteId() = runTest {
         coEvery { api.acceptQuote(requestId, body) } returns AcceptQuoteResponse(requestId = requestId)
@@ -76,11 +68,8 @@ class QuoteRepositoryAcceptTest {
         assertEquals(AcceptOutcome.Accepted, repository.acceptQuote(requestId, quoteId))
 
         coVerify(exactly = 1) { api.acceptQuote(requestId, body) }
-        // A clean success needs no second look at the quotes.
         coVerify(exactly = 0) { api.getQuotes(any()) }
     }
-
-    // ---------- 409: already taken ----------
 
     @Test
     fun accept_409_whenAnotherQuoteWasAccepted_returnsNoLongerAvailable() = runTest {
@@ -97,7 +86,6 @@ class QuoteRepositoryAcceptTest {
 
     @Test
     fun accept_409_whenThisQuoteIsStillPending_returnsNoLongerAvailable() = runTest {
-        // Only an ACCEPTED status counts: a pending quote means the accept did not go through.
         coEvery { api.acceptQuote(requestId, body) } throws http(409)
         coEvery { api.getQuotes(requestId) } returns listOf(quote(quoteId, QuoteStatusDto.PENDING))
 
@@ -120,8 +108,6 @@ class QuoteRepositoryAcceptTest {
         assertEquals(AcceptOutcome.NoLongerAvailable, repository.acceptQuote(requestId, quoteId))
     }
 
-    // ---------- 409: lost response, the quote actually got accepted ----------
-
     @Test
     fun accept_409_whenThisQuoteIsTheAcceptedOne_returnsAccepted() = runTest {
         coEvery { api.acceptQuote(requestId, body) } throws http(409)
@@ -137,7 +123,6 @@ class QuoteRepositoryAcceptTest {
 
     @Test
     fun accept_409_whenTheCheckItselfFails_fallsBackToNoLongerAvailable() = runTest {
-        // Can't confirm it was accepted, so it must not be reported as accepted.
         coEvery { api.acceptQuote(requestId, body) } throws http(409)
         coEvery { api.getQuotes(requestId) } throws UnknownHostException("offline")
 
@@ -146,8 +131,6 @@ class QuoteRepositoryAcceptTest {
 
     @Test
     fun accept_lostResponse_timeoutThenRetry_endsAsAccepted() = runTest {
-        // First attempt: the server accepted it but the response never arrived, so the app saw a timeout.
-        // The user retries: the server now says 409 (already accepted), and the re-check finds this quote.
         coEvery { api.acceptQuote(requestId, body) } throws
             SocketTimeoutException("timeout") andThenThrows http(409)
         coEvery { api.getQuotes(requestId) } returns listOf(quote(quoteId, QuoteStatusDto.ACCEPTED))
@@ -155,14 +138,11 @@ class QuoteRepositoryAcceptTest {
         val first = repository.acceptQuote(requestId, quoteId)
         assertTrue("a timeout is a failure the user can retry", first is AcceptOutcome.Failed)
         assertEquals(LoadError.SERVER, (first as AcceptOutcome.Failed).error)
-        // The first attempt failed without a 409, so nothing was checked yet.
         coVerify(exactly = 0) { api.getQuotes(any()) }
 
         assertEquals(AcceptOutcome.Accepted, repository.acceptQuote(requestId, quoteId))
         coVerify(exactly = 1) { api.getQuotes(requestId) }
     }
-
-    // ---------- other failures are not second-guessed ----------
 
     @Test
     fun accept_serverError_returnsFailedServer_withoutRecheck() = runTest {
@@ -197,8 +177,6 @@ class QuoteRepositoryAcceptTest {
         assertEquals(AcceptOutcome.Failed(LoadError.SERVER), repository.acceptQuote(requestId, quoteId))
     }
 
-    // ---------- cancellation is never swallowed ----------
-
     @Test
     fun accept_cancellation_propagates() = runTest {
         coEvery { api.acceptQuote(requestId, body) } throws CancellationException("screen closed")
@@ -207,7 +185,7 @@ class QuoteRepositoryAcceptTest {
             repository.acceptQuote(requestId, quoteId)
             fail("CancellationException should propagate, not become an AcceptOutcome")
         } catch (expected: CancellationException) {
-            // ok
+            // Intentionally empty: the test asserts that cancellation propagates instead of being swallowed.
         }
     }
 
@@ -220,7 +198,7 @@ class QuoteRepositoryAcceptTest {
             repository.acceptQuote(requestId, quoteId)
             fail("CancellationException should propagate, not be treated as 'not accepted'")
         } catch (expected: CancellationException) {
-            // ok
+            // Intentionally empty: the test asserts that cancellation propagates instead of being swallowed.
         }
     }
 }

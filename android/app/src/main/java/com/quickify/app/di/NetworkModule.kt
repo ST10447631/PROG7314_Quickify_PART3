@@ -33,17 +33,14 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideJson(): Json = Json {
-        // The API may add fields before the app knows about them.
         ignoreUnknownKeys = true
         coerceInputValues = true
     }
 
-    /** Adds "Authorization: Bearer <Firebase ID token>" to every request when a user is signed in. */
     @Provides
     @Singleton
     fun provideAuthInterceptor(firebaseAuth: FirebaseAuth): Interceptor = Interceptor { chain ->
         val token = try {
-            // Interceptors run on OkHttp's worker threads, so blocking here is fine.
             runBlocking { firebaseAuth.currentUser?.getIdToken(false)?.await()?.token }
         } catch (e: Exception) {
             Log.w(TAG, "Could not get a Firebase ID token, sending the request without one", e)
@@ -58,11 +55,9 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideLoggingInterceptor(@ApplicationContext context: Context): HttpLoggingInterceptor {
-        // BuildConfig isn't available, so detect a debug build from the app's debuggable flag.
         val isDebug = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
         return HttpLoggingInterceptor().apply {
             level = if (isDebug) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
-            // Never write the bearer token to logcat.
             redactHeader("Authorization")
         }
     }
@@ -76,7 +71,6 @@ object NetworkModule {
         .connectTimeout(ApiConfig.TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .readTimeout(ApiConfig.TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .writeTimeout(ApiConfig.TIMEOUT_SECONDS, TimeUnit.SECONDS)
-        // Auth first so the logger (last) sees the final request, with the token redacted.
         .addInterceptor(authInterceptor)
         .addInterceptor(loggingInterceptor)
         .build()

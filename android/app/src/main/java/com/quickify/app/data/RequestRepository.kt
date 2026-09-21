@@ -10,25 +10,18 @@ import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Creates service requests (POST /api/v1/requests) and reads their status (GET /api/v1/requests/{id}).
- * Deliberately no automatic retry on creating: it isn't idempotent, so a retry could book the same job
- * twice. The user retries explicitly.
- */
 @Singleton
 class RequestRepository @Inject constructor(
     private val api: QuickifyApiService
 ) {
     private val tag = "RequestRepository"
 
-    /** Returns the id of the created request. */
     suspend fun createRequest(body: CreateServiceRequestBody): Result<String> {
         return try {
             val id = api.createRequest(body).requestId?.takeIf { it.isNotBlank() }
             if (id != null) {
                 Result.success(id)
             } else {
-                // The request may well have been created; surface it loudly rather than guess an id.
                 Log.e(tag, "POST /requests succeeded but the response had no \"requestId\"; check the response shape")
                 Result.failure(IllegalStateException("Created request has no id"))
             }
@@ -40,10 +33,6 @@ class RequestRepository @Inject constructor(
         }
     }
 
-    /**
-     * Where the request is in its lifecycle (GET /api/v1/requests/{id}). Fails when the call fails or the
-     * API answers with a status this app doesn't know, so callers never show a made-up step.
-     */
     suspend fun getRequestProgress(requestId: String): Result<RequestProgress> {
         return try {
             val progress = when (api.getRequest(requestId).status) {

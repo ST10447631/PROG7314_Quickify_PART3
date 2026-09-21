@@ -11,16 +11,10 @@ import com.quickify.app.R
 import com.quickify.app.ui.account.AccountActivity
 import com.quickify.app.ui.customer.CustomerHomeActivity
 
-/** The destinations of the shared bottom navigation bar (view_bottom_nav). */
 enum class NavTab { HOME, REQUESTS, ACCOUNT }
 
 private const val TAG = "BottomNav"
 
-/**
- * Wires the [R.layout.view_bottom_nav] bar that the layout includes as R.id.bottomNav:
- * highlights [selected], navigates between Home and Account, and keeps the bar clear of the
- * system navigation bar. Requests is a deferred stub: it shows a "Soon" pill and only logs.
- */
 fun AppCompatActivity.setupBottomNav(selected: NavTab) {
     val nav = findViewById<View>(R.id.bottomNav)
 
@@ -40,7 +34,6 @@ fun AppCompatActivity.setupBottomNav(selected: NavTab) {
 
     tabViews.getValue(NavTab.HOME).setOnClickListener {
         if (selected != NavTab.HOME) {
-            // Return to the existing home screen instead of stacking a second one.
             startActivity(
                 Intent(this, CustomerHomeActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)

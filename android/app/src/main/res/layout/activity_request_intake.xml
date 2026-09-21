@@ -9,7 +9,6 @@
     android:background="@color/white"
     tools:context=".ui.request.RequestIntakeActivity">
 
-    <!-- Header: step label, progress and the selected category -->
     <LinearLayout
         android:id="@+id/intakeHeader"
         android:layout_width="0dp"
@@ -30,7 +29,6 @@
             android:layout_height="wrap_content"
             android:text="@string/intake_step_label" />
 
-        <!-- Step 2 of 4 -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progressIntakeSteps"
             android:layout_width="match_parent"
@@ -43,7 +41,6 @@
             app:trackCornerRadius="4dp"
             app:trackThickness="6dp" />
 
-        <!-- Selected category name, set in code -->
         <TextView
             android:id="@+id/tvIntakeCategory"
             style="@style/TextAppearance.Quickify.Title"
@@ -73,8 +70,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <!-- Category intake questions (rendered in code; the whole section stays hidden when the
-                 category has none) -->
             <LinearLayout
                 android:id="@+id/intakeQuestionsSection"
                 android:layout_width="match_parent"
@@ -99,7 +94,6 @@
                     android:orientation="vertical" />
             </LinearLayout>
 
-            <!-- Description, capped at the backend's 500 characters -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutDescription"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -127,7 +121,6 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Photos (optional) -->
             <TextView
                 android:id="@+id/tvPhotosTitle"
                 android:layout_width="wrap_content"
@@ -147,7 +140,6 @@
                 android:textColor="@color/ink_muted"
                 android:textSize="15sp" />
 
-            <!-- Slots are inflated in code; -6dp offsets the slot margins so they align with the content edge -->
             <LinearLayout
                 android:id="@+id/photoSlots"
                 android:layout_width="match_parent"
@@ -157,7 +149,6 @@
                 android:layout_marginEnd="-6dp"
                 android:orientation="horizontal" />
 
-            <!-- Urgency -->
             <TextView
                 android:id="@+id/tvUrgencySection"
                 android:layout_width="wrap_content"
@@ -168,7 +159,6 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- Urgency cards are inflated in code -->
             <LinearLayout
                 android:id="@+id/urgencyOptions"
                 android:layout_width="match_parent"
