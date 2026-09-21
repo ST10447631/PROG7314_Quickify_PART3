@@ -63,6 +63,26 @@ class LifecycleRepository @Inject constructor(
         }
     }
 
+    suspend fun markEnRoute(requestId: String): LifecycleOutcome<Unit> =
+        transition("Marking request $requestId en route") { api.setEnRoute(requestId) }
+
+    suspend fun markComplete(requestId: String): LifecycleOutcome<Unit> =
+        transition("Completing request $requestId") { api.completeRequest(requestId) }
+
+    private suspend fun transition(what: String, call: suspend () -> Any): LifecycleOutcome<Unit> {
+        return try {
+            call()
+            LifecycleOutcome.Done(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: HttpException) {
+            failure(e, what)
+        } catch (e: Exception) {
+            Log.e(tag, "$what failed", e)
+            LifecycleOutcome.Failed(e.toLoadError())
+        }
+    }
+
     private fun failure(e: HttpException, what: String): LifecycleOutcome<Nothing> {
         Log.e(tag, "$what failed with HTTP ${e.code()}", e)
         return if (e.code() in REJECTED_CODES) {

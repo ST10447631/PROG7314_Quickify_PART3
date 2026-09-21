@@ -49,6 +49,8 @@
             android:exported="false"
             android:label="Nearby jobs" />
 
+        <activity android:name=".ui.provider.jobs.ProviderJobsActivity" android:exported="false" />
+
 
         <activity
             android:name=".ui.quote.SendQuoteActivity"
