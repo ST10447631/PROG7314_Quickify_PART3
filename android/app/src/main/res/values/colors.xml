@@ -37,4 +37,7 @@
     <color name="tier_silver_text">#4A5560</color>
     <color name="tier_bronze_bg">#F5DFCB</color>
     <color name="tier_bronze_text">#83461C</color>
+
+    <!-- Secondary text on the brand-gradient hero card -->
+    <color name="on_brand_text_muted">#E6FFFFFF</color>
 </resources>

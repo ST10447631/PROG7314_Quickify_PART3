@@ -9,16 +9,50 @@
     android:background="@color/white"
     tools:context=".ui.quotes.ConfirmCalloutTimeActivity">
 
+    <LinearLayout
+        android:id="@+id/calloutHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_bordered"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvCalloutTitle"
+                style="@style/TextAppearance.Quickify.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:gravity="center"
+                android:text="@string/confirm_time_title" />
+
+            <include layout="@layout/view_back_button" />
+        </FrameLayout>
+    </LinearLayout>
+
     <ScrollView
         android:id="@+id/calloutScroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:background="@color/surface_card"
         android:clipToPadding="false"
         android:overScrollMode="ifContentScrolls"
         app:layout_constraintBottom_toTopOf="@id/calloutFooter"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/calloutHeader">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,20 +63,12 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/tvCalloutTitle"
-                style="@style/TextAppearance.Quickify.Title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/confirm_time_title" />
-
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardAcceptedQuote"
                 style="@style/Widget.Material3.CardView.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                app:cardBackgroundColor="@color/surface_card"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/border_subtle"
@@ -93,19 +119,18 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardProposedTime"
-                style="@style/Widget.Material3.CardView.Outlined"
+                style="@style/Widget.Material3.CardView.Filled"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@color/surface_selected"
+                app:cardBackgroundColor="@color/brand_coral"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/brand_coral"
-                app:strokeWidth="2dp">
+                app:cardElevation="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_brand_gradient"
                     android:orientation="vertical"
                     android:padding="20dp">
 
@@ -113,7 +138,7 @@
                         android:id="@+id/tvProposedBy"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/ink_muted"
+                        android:textColor="@color/on_brand_text_muted"
                         android:textSize="15sp"
                         tools:text="Sipho proposed" />
 
@@ -122,7 +147,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="@color/ink"
+                        android:textColor="@color/white"
                         android:textSize="28sp"
                         android:textStyle="bold"
                         tools:text="Today, 15:30" />
@@ -132,7 +157,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="@color/ink_secondary"
+                        android:textColor="@color/white"
                         android:textSize="16sp"
                         tools:text="in about 40 minutes" />
                 </LinearLayout>
@@ -181,9 +206,10 @@
         android:id="@+id/calloutFooter"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_footer_bordered"
         android:orientation="vertical"
         android:paddingStart="24dp"
-        android:paddingTop="12dp"
+        android:paddingTop="16dp"
         android:paddingEnd="24dp"
         android:paddingBottom="24dp"
         app:layout_constraintBottom_toBottomOf="parent"

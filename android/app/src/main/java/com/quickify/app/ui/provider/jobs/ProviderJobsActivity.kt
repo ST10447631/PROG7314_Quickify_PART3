@@ -21,6 +21,7 @@ import com.quickify.app.R
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.common.messageRes
+import com.quickify.app.ui.common.setupBackButton
 import com.quickify.app.ui.requests.formatDateTime
 import com.quickify.app.ui.requests.showRequestStatus
 import dagger.hilt.android.AndroidEntryPoint
@@ -50,6 +51,7 @@ class ProviderJobsActivity : AppCompatActivity() {
         list = findViewById(R.id.providerJobList)
         loadState = LoadStateView(findViewById(R.id.providerJobsLoadState)) { viewModel.load() }
 
+        setupBackButton()
         applyWindowInsets()
 
         lifecycleScope.launch {

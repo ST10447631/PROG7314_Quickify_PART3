@@ -51,4 +51,13 @@
         <item name="android:insetBottom">0dp</item>
         <item name="cornerRadius">16dp</item>
     </style>
+
+    <!-- Small uppercase caption above a group of content on a tinted screen -->
+    <style name="TextAppearance.Quickify.SectionLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
 </resources>
