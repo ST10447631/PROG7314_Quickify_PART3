@@ -29,13 +29,20 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
-            <!-- Request lifecycle: pinned at this screen's step (sample state, no polling yet) -->
+            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
+                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:timelineStep="enRoute" />
+
+            <include
+                layout="@layout/view_status_notice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" />
 
             <!-- TODO: replace this placeholder with a real map (MapLibre) showing the provider's live
                  position and the callout address; for now it is a plain shaded box with a pin,
@@ -224,6 +231,18 @@
                     android:layout_weight="1"
                     android:text="@string/track_message" />
             </LinearLayout>
+
+            <!-- Shown instead of a working Call button while the provider's number isn't available -->
+            <TextView
+                android:id="@+id/tvCallUnavailable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/track_call_unavailable"
+                android:textColor="@color/ink_muted"
+                android:textSize="14sp"
+                android:visibility="gone" />
 
             <!-- Status list -->
             <com.google.android.material.card.MaterialCardView

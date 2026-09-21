@@ -5,15 +5,24 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
+import com.quickify.app.data.LoadError
 import com.quickify.app.ui.booking.BookingConfirmedActivity
+import com.quickify.app.ui.common.messageRes
+import com.quickify.app.ui.common.titleRes
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.Duration
 import java.time.LocalDateTime
@@ -23,12 +32,29 @@ import java.time.temporal.ChronoUnit
 /**
  * Confirm the callout time the provider proposed for an accepted quote.
  * Opened from [QuoteDetailActivity] with the accepted [Quote] passed via an intent extra
- * (see [createIntent]).
- * UI only for now: nothing here talks to the backend yet.
+ * (see [createIntent]). Confirming calls POST /api/v1/requests/{id}/confirm-time (which discloses the
+ * address and the provider's phone) before moving on to [BookingConfirmedActivity], with loading and
+ * error states in the footer, the same way Confirm Location does.
  */
+@AndroidEntryPoint
 class ConfirmCalloutTimeActivity : AppCompatActivity() {
 
     private val tag = "ConfirmCalloutTimeActivity"
+
+    private val viewModel: ConfirmCalloutTimeViewModel by viewModels()
+
+    private lateinit var btnConfirm: MaterialButton
+    private lateinit var btnSuggest: MaterialButton
+    private lateinit var progress: View
+    private lateinit var statusTitle: TextView
+    private lateinit var statusMessage: TextView
+    private lateinit var proposedTime: String
+
+    // After a few seconds of waiting, explain that the server may be cold-starting.
+    private val revealSlowHint = Runnable {
+        statusMessage.setText(R.string.load_slow_hint)
+        statusMessage.visibility = View.VISIBLE
+    }
 
     // SAMPLE DATA — replace with the provider's real time proposal once the API supports it.
     private val proposerName = "Sipho"
@@ -58,7 +84,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         applyWindowInsets()
 
         val price = getString(R.string.quote_price, NumberFormat.getIntegerInstance().format(quote.amount))
-        val proposedTime = getString(
+        proposedTime = getString(
             R.string.confirm_time_day_time,
             dayLabel(proposedAt),
             proposedAt.format(DateTimeFormatter.ofPattern("HH:mm"))
@@ -72,24 +98,90 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvSuggestionsRemaining).text =
             getString(R.string.confirm_time_suggestions_remaining, suggestionsRemaining, maxSuggestions)
 
-        val btnConfirm = findViewById<Button>(R.id.btnConfirmTime)
-        btnConfirm.text = getString(R.string.confirm_time_confirm, proposedTime)
+        btnConfirm = findViewById(R.id.btnConfirmTime)
+        btnSuggest = findViewById(R.id.btnSuggestTime)
+        progress = findViewById(R.id.progressConfirm)
+        statusTitle = findViewById(R.id.tvConfirmStatusTitle)
+        statusMessage = findViewById(R.id.tvConfirmStatusMessage)
+
         btnConfirm.setOnClickListener {
             Log.d(
                 tag,
                 "Confirm tapped: ${quote.businessName} (${quote.id}), amount=R${quote.amount}, " +
                     "proposedBy=$proposerName, time=$proposedAt"
             )
-            // TODO: confirm the callout time (API call) before moving on, with loading and error states.
-            startActivity(BookingConfirmedActivity.createIntent(this, quote, proposedAt))
+            viewModel.confirm(quote.requestId, proposedAt)
         }
 
-        val btnSuggest = findViewById<Button>(R.id.btnSuggestTime)
-        btnSuggest.isEnabled = suggestionsRemaining > 0
         btnSuggest.setOnClickListener {
             Log.d(tag, "Suggest another time tapped ($suggestionsRemaining of $maxSuggestions remaining)")
             // TODO: let the customer propose a different time and count it against the cap.
         }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.collect { state ->
+                    when (state) {
+                        ConfirmState.Idle -> renderIdle()
+                        ConfirmState.Confirming -> renderConfirming()
+                        is ConfirmState.Failed -> renderFailed(state.error)
+                        is ConfirmState.Rejected -> renderRejected(state.message)
+                        is ConfirmState.Confirmed -> {
+                            Log.d(tag, "Time confirmed for request ${quote.requestId}")
+                            // Finish so back from the booking never returns to a confirmed time that
+                            // could be sent again.
+                            startActivity(
+                                BookingConfirmedActivity.createIntent(this@ConfirmCalloutTimeActivity, quote, proposedAt, state.details)
+                            )
+                            finish()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        if (::btnConfirm.isInitialized) btnConfirm.removeCallbacks(revealSlowHint)
+        super.onDestroy()
+    }
+
+    private fun renderIdle() {
+        btnConfirm.removeCallbacks(revealSlowHint)
+        progress.visibility = View.GONE
+        statusTitle.visibility = View.GONE
+        statusMessage.visibility = View.GONE
+        btnConfirm.isEnabled = true
+        btnConfirm.text = getString(R.string.confirm_time_confirm, proposedTime)
+        btnSuggest.isEnabled = suggestionsRemaining > 0
+    }
+
+    private fun renderConfirming() {
+        renderIdle()
+        progress.visibility = View.VISIBLE
+        btnConfirm.isEnabled = false
+        btnConfirm.setText(R.string.confirm_time_confirming)
+        btnSuggest.isEnabled = false
+        btnConfirm.postDelayed(revealSlowHint, SLOW_HINT_DELAY_MS)
+    }
+
+    private fun renderFailed(error: LoadError) {
+        renderIdle()
+        statusTitle.setText(error.titleRes())
+        statusMessage.setText(error.messageRes())
+        statusTitle.visibility = View.VISIBLE
+        statusMessage.visibility = View.VISIBLE
+        btnConfirm.setText(R.string.load_retry)
+    }
+
+    /** The API refused this time: sending it again can't help, so the button stays off. */
+    private fun renderRejected(message: String?) {
+        renderIdle()
+        statusTitle.setText(R.string.lifecycle_rejected_title)
+        if (message.isNullOrBlank()) statusMessage.setText(R.string.lifecycle_rejected_message) else statusMessage.text = message
+        statusTitle.visibility = View.VISIBLE
+        statusMessage.visibility = View.VISIBLE
+        btnConfirm.isEnabled = false
     }
 
     /** Keeps the content clear of the status bar and the actions clear of the nav bar. */
@@ -130,6 +222,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_QUOTE = "extra_quote"
+        private const val SLOW_HINT_DELAY_MS = 6_000L
 
         /** [quote] is the quote the customer just accepted. */
         fun createIntent(context: Context, quote: Quote): Intent =

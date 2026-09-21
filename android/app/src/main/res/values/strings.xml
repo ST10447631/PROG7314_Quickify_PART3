@@ -160,10 +160,6 @@
     <string name="debug_simulate_job_complete">Simulate job complete (debug)</string>
     <!-- TEMP-SIMULATE-JOB-COMPLETE END -->
 
-    <!-- TEMP-SAMPLE-QUOTES START: debug-only, delete before committing -->
-    <string name="debug_view_sample_quotes">View sample quotes (debug)</string>
-    <!-- TEMP-SAMPLE-QUOTES END -->
-
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_requests">Requests</string>
@@ -211,4 +207,47 @@
     <string name="status_en_route">En route</string>
     <string name="status_completed">Completed</string>
     <string name="status_timeline_description">Status: %1$s, step %2$d of %3$d</string>
+
+    <!-- Sign-in session check -->
+    <string name="sign_in_session_check_failed">Couldn\'t check your account. Continuing to role selection.</string>
+    <string name="sign_in_checking_account">Checking your account…</string>
+
+    <!-- Real quotes: loading, empty and accept states -->
+    <string name="quotes_heading">Quotes</string>
+    <string name="quotes_loading">Loading quotes…</string>
+    <string name="quotes_empty_title">No quotes yet</string>
+    <string name="quotes_empty_message">Pros haven\'t sent a quote for this request. Check back soon.</string>
+    <plurals name="quote_jobs_completed">
+        <item quantity="one">%d job completed</item>
+        <item quantity="other">%d jobs completed</item>
+    </plurals>
+    <string name="quote_detail_accepting">Accepting…</string>
+    <string name="quote_unavailable_title">This quote is no longer available</string>
+    <string name="quote_unavailable_message">The request may have closed, or the pro withdrew their quote. Go back to see the current quotes.</string>
+    <string name="sent_check_trouble">Having trouble checking for quotes. We\'ll keep trying.</string>
+
+    <!-- Real request status (shown in place of the timeline) -->
+    <string name="status_notice_cancelled">This request was cancelled.</string>
+    <string name="status_notice_expired">This request expired before it was booked.</string>
+    <string name="status_notice_unavailable">Couldn\'t load the latest status. Trying again…</string>
+
+    <!-- Job lifecycle: confirm callout time, cancel booking, staged disclosure -->
+    <string name="confirm_time_confirming">Confirming…</string>
+    <string name="lifecycle_rejected_title">Couldn\'t update your booking</string>
+    <string name="lifecycle_rejected_message">This booking can\'t be changed right now. Go back and check its status.</string>
+    <string name="booked_cancel_dialog_title">Cancel this booking?</string>
+    <string name="booked_cancel_dialog_keep">Keep booking</string>
+    <string name="booked_cancelling">Cancelling…</string>
+    <string name="booked_cancelled_toast">Booking cancelled</string>
+    <string name="booked_phone_unavailable">Phone number not available yet</string>
+    <string name="booked_address_unavailable">Address not available yet</string>
+    <string name="track_call_unavailable">Your provider\'s number will appear here once it\'s available.</string>
+    <!-- Sent to the API as the cancel reason (3-60 characters), so keep these short. -->
+    <string-array name="booked_cancel_reasons">
+        <item>No longer required</item>
+        <item>Resolved it myself</item>
+        <item>Found another provider</item>
+        <item>Other</item>
+    </string-array>
+
 </resources>

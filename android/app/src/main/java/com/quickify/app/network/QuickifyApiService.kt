@@ -1,9 +1,16 @@
 ﻿package com.quickify.app.network
 
+import com.quickify.app.network.dto.AcceptQuoteBody
+import com.quickify.app.network.dto.AcceptQuoteResponse
+import com.quickify.app.network.dto.CancelRequestBody
 import com.quickify.app.network.dto.CategoryDto
+import com.quickify.app.network.dto.ConfirmTimeBody
 import com.quickify.app.network.dto.CreateServiceRequestBody
 import com.quickify.app.network.dto.FeedItemResponse
+import com.quickify.app.network.dto.LifecycleResponse
+import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.QuoteResponse
+import com.quickify.app.network.dto.ServiceRequestDetailResponse
 import com.quickify.app.network.dto.ServiceRequestResponse
 import com.quickify.app.network.dto.SessionResponse
 import com.quickify.app.network.dto.SetAddressRequest
@@ -41,6 +48,60 @@ interface QuickifyApiService {
     @POST("api/v1/requests")
     suspend fun createRequest(@Body body: CreateServiceRequestBody): ServiceRequestResponse
 
+    /** One of the caller's requests, with its lifecycle status. 404 when it isn't theirs / doesn't exist. */
+    @GET("api/v1/requests/{id}")
+    suspend fun getRequest(@Path("id") id: String): ServiceRequestDetailResponse
+
+    /**
+     * Quotes on a request: the customer sees every pending / accepted quote, best tier then cheapest first;
+     * a provider sees only their own. Live in swagger.json; the shape matches [QuoteDto]. The customer
+     * screens read this through QuoteRepository.getQuotes, which maps it to the Quote UI model.
+     */
+    @GET("api/v1/requests/{requestId}/quotes")
+    suspend fun getQuotes(@Path("requestId") requestId: String): List<QuoteDto>
+
+    /**
+     * Accepts one quote on the customer's request (the others are rejected). 409 when the request is no
+     * longer open or the quote is no longer pending. Live in swagger.json, see [getQuotes].
+     */
+    @POST("api/v1/requests/{requestId}/accept")
+    suspend fun acceptQuote(
+        @Path("requestId") requestId: String,
+        @Body body: AcceptQuoteBody
+    ): AcceptQuoteResponse
+
+    /**
+     * Customer confirms the callout time: Accepted -> Confirmed, and the address and the provider's phone
+     * are released in the response. 400 for a time in the past or over 14 days out; 409 unless the request
+     * is Accepted; 404 when it isn't the caller's.
+     */
+    @POST("api/v1/requests/{requestId}/confirm-time")
+    suspend fun confirmTime(
+        @Path("requestId") requestId: String,
+        @Body body: ConfirmTimeBody
+    ): LifecycleResponse
+
+    /**
+     * Provider-only on the backend (Confirmed -> EnRoute): a customer calling it gets 404. The customer app
+     * doesn't call this; it sees the change by polling [getRequest]. Here for a future provider screen.
+     */
+    @POST("api/v1/requests/{requestId}/en-route")
+    suspend fun setEnRoute(@Path("requestId") requestId: String): LifecycleResponse
+
+    /** Provider-only on the backend (Confirmed / EnRoute -> Completed), see [setEnRoute]. */
+    @POST("api/v1/requests/{requestId}/complete")
+    suspend fun completeRequest(@Path("requestId") requestId: String): LifecycleResponse
+
+    /**
+     * Customer (or the accepted provider) cancels: any non-final status -> Cancelled. 400 for a missing or
+     * out-of-range reason; 409 when the request is already Completed, Cancelled or Expired.
+     */
+    @POST("api/v1/requests/{requestId}/cancel")
+    suspend fun cancelRequest(
+        @Path("requestId") requestId: String,
+        @Body body: CancelRequestBody
+    ): LifecycleResponse
+
     // ---------- Users / Settings ----------
 
     /** The signed-in user's profile and settings, including their default address. */
@@ -67,10 +128,6 @@ interface QuickifyApiService {
         @Path("requestId") requestId: String,
         @Body body: SubmitQuoteRequest
     ): QuoteResponse
-
-    /** Customer sees every quote on their request; a provider sees only their own. */
-    @GET("api/v1/requests/{requestId}/quotes")
-    suspend fun getQuotes(@Path("requestId") requestId: String): List<QuoteResponse>
 
     // ---------- Provider ----------
 

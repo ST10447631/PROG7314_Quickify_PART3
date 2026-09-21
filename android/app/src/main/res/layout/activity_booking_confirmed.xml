@@ -66,13 +66,20 @@
                 android:gravity="center"
                 tools:text="Booked — Swift Callout Co arrives today at 15:30" />
 
-            <!-- Request lifecycle: pinned at this screen's step (sample state, no polling yet) -->
+            <!-- Request lifecycle: driven by the request's real status (RequestStatusWatcher).
+                 timelineStep is only the design-time preview; the view stays hidden until real data arrives. -->
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 app:timelineStep="confirmed" />
+
+            <include
+                layout="@layout/view_status_notice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" />
 
             <!-- Provider, phone and agreed price -->
             <com.google.android.material.card.MaterialCardView
@@ -247,6 +254,44 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Shown while the booking is being cancelled -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressCancel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/brand_coral"
+            app:trackColor="@color/progress_track"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="6dp" />
+
+        <!-- Error title, or nothing while cancelling -->
+        <TextView
+            android:id="@+id/tvCancelStatusTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textColor="@color/ink"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Error message, or the "still working" hint while cancelling -->
+        <TextView
+            android:id="@+id/tvCancelStatusMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.1"
+            android:textColor="@color/ink_muted"
+            android:textSize="15sp"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelBooking"
