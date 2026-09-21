@@ -60,7 +60,12 @@ class CategorySelectionActivity : AppCompatActivity() {
 
         adapter = CategoryAdapter()
         findViewById<RecyclerView>(R.id.rvCategories).apply {
-            layoutManager = GridLayoutManager(this@CategorySelectionActivity, 2)
+            layoutManager = GridLayoutManager(this@CategorySelectionActivity, 2).apply {
+                spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                    override fun getSpanSize(position: Int): Int =
+                        if (categories.size % 2 == 1 && position == categories.lastIndex) 2 else 1
+                }
+            }
             adapter = this@CategorySelectionActivity.adapter
         }
 
@@ -155,7 +160,8 @@ class CategorySelectionActivity : AppCompatActivity() {
                 holder.icon.setImageDrawable(ContextCompat.getDrawable(context, iconRes))
                 holder.icon.visibility = View.VISIBLE
             } else {
-                holder.icon.visibility = View.GONE
+                holder.icon.setImageDrawable(null)
+                holder.icon.visibility = View.INVISIBLE
             }
 
             holder.card.applySelectedStyle(selected)
