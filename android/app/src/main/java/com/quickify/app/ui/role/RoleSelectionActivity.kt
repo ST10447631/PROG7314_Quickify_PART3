@@ -1,29 +1,32 @@
-package com.quickify.app.ui.role
+﻿package com.quickify.app.ui.role
 
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import com.quickify.app.R
-import dagger.hilt.android.AndroidEntryPoint
-import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
+import com.quickify.app.R
+import com.quickify.app.data.OnboardingRepository
 import com.quickify.app.data.SessionRepository
 import com.quickify.app.data.apiMessage
 import com.quickify.app.data.httpCode
 import com.quickify.app.network.dto.UserRole
+import com.quickify.app.ui.onboarding.customerEntryTarget
+import com.quickify.app.ui.provider.ProviderFeedActivity
 import com.quickify.app.ui.signin.PostLoginDestination
 import com.quickify.app.ui.signin.destinationFor
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import javax.inject.Inject
-import com.quickify.app.data.OnboardingRepository
-import com.quickify.app.ui.onboarding.customerEntryTarget
 
-
-
+/**
+ * One-time role choice (Customer or Provider), saved via PUT /api/v1/users/me/role.
+ * Customers continue to onboarding; providers go to their job feed.
+ */
 @AndroidEntryPoint
 class RoleSelectionActivity : AppCompatActivity() {
 
@@ -32,9 +35,11 @@ class RoleSelectionActivity : AppCompatActivity() {
     @Inject
     lateinit var sessionRepository: SessionRepository
 
-    @Inject lateinit var onboardingRepository: OnboardingRepository
+    @Inject
+    lateinit var onboardingRepository: OnboardingRepository
 
     private lateinit var needHelpCard: View
+    private lateinit var provideServicesCard: View
     private var saving = false   // blocks double taps while the PUT is in flight
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,22 +48,22 @@ class RoleSelectionActivity : AppCompatActivity() {
         setContentView(R.layout.activity_role_selection)
         Log.d(tag, "onCreate")
 
-        // Bind view directly and register single click listener (fixes two-tap bug)
+        // Bind views directly and register single click listeners (fixes two-tap bug)
         needHelpCard = findViewById(R.id.btnNeedHelp)
-        needHelpCard.setOnClickListener { chooseCustomer() }
+        provideServicesCard = findViewById(R.id.btnProvideServices)
 
-        findViewById<View>(R.id.btnProvideServices).setOnClickListener {
-            Log.d(tag, "Role chosen: Provider (not in Part 2 scope)")
-            // Provider flow deferred to Final POE — no destination yet.
-        }
+        needHelpCard.setOnClickListener { chooseRole(UserRole.CUSTOMER) }
+        provideServicesCard.setOnClickListener { chooseRole(UserRole.PROVIDER) }
     }
 
-    private fun chooseCustomer() {
+    private fun chooseRole(role: UserRole) {
         if (saving) return
+        Log.d(tag, "Role chosen: $role")
         setSaving(true)
+
         lifecycleScope.launch {
-            sessionRepository.chooseRole(UserRole.CUSTOMER)
-                .onSuccess { openCustomerEntry() }
+            sessionRepository.chooseRole(role)
+                .onSuccess { openHomeFor(role) }
                 .onFailure { e ->
                     if (e.httpCode() == 409) {
                         // Role is write-once server-side: a 409 means one is already saved. Check which.
@@ -72,17 +77,28 @@ class RoleSelectionActivity : AppCompatActivity() {
         }
     }
 
+    /** A role already exists: route to whichever home matches it. */
     private suspend fun resolveExistingRole() {
         sessionRepository.createSession()
             .onSuccess { session ->
-                if (destinationFor(session) == PostLoginDestination.CUSTOMER_HOME) {
-                    openCustomerEntry()
-                } else {
-                    Toast.makeText(this, R.string.role_error_already_set, Toast.LENGTH_LONG).show()
-                    setSaving(false)
+                when (destinationFor(session)) {
+                    PostLoginDestination.CUSTOMER_HOME -> openHomeFor(UserRole.CUSTOMER)
+                    PostLoginDestination.PROVIDER_HOME -> openHomeFor(UserRole.PROVIDER)
+                    else -> {
+                        Toast.makeText(this, R.string.role_error_already_set, Toast.LENGTH_LONG).show()
+                        setSaving(false)
+                    }
                 }
             }
             .onFailure { showError(it); setSaving(false) }
+    }
+
+    private suspend fun openHomeFor(role: UserRole) {
+        if (role == UserRole.PROVIDER) {
+            openProviderHome()
+        } else {
+            openCustomerEntry()
+        }
     }
 
     /** Role is saved: go to the next missing onboarding step (a new user has no phone or address yet). */
@@ -95,6 +111,13 @@ class RoleSelectionActivity : AppCompatActivity() {
             .onFailure { showError(it); setSaving(false) }
     }
 
+    /** Providers land on their nearby-jobs feed (UD2 entry point). */
+    private fun openProviderHome() {
+        Log.d(tag, "Opening provider job feed")
+        startActivity(Intent(this, ProviderFeedActivity::class.java))
+        finish()
+    }
+
     private fun showError(e: Throwable) {
         Log.e(tag, "Saving the role failed", e)
         val message = (e as? HttpException)?.apiMessage() ?: getString(R.string.session_error_server)
@@ -104,6 +127,8 @@ class RoleSelectionActivity : AppCompatActivity() {
     private fun setSaving(value: Boolean) {
         saving = value
         needHelpCard.isEnabled = !value
+        provideServicesCard.isEnabled = !value
         needHelpCard.alpha = if (value) 0.6f else 1f
+        provideServicesCard.alpha = if (value) 0.6f else 1f
     }
 }
