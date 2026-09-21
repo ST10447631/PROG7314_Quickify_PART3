@@ -293,17 +293,6 @@
             android:textColor="@color/ink_secondary"
             android:textSize="16sp"
             android:textStyle="bold" />
-
-        <!-- TEMP-SIMULATE-EN-ROUTE START: debug-only shortcut, delete before committing -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDebugSimulateEnRoute"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/debug_simulate_en_route"
-            android:textColor="@color/ink_faint"
-            android:textSize="13sp" />
-        <!-- TEMP-SIMULATE-EN-ROUTE END -->
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -128,15 +128,6 @@ class LiveTrackingActivity : AppCompatActivity() {
             Log.d(tag, "Message tapped: ${quote.businessName} (${quote.id})")
             // TODO: open a conversation with the provider once messaging exists.
         }
-
-        // TEMP-SIMULATE-JOB-COMPLETE START: debug-only shortcut, delete this block and the button in
-        // activity_live_tracking.xml (plus the debug_simulate_job_complete string and the
-        // RateJobActivity import) before committing.
-        findViewById<View>(R.id.btnDebugSimulateJobComplete).setOnClickListener {
-            Log.d(tag, "DEBUG: Simulate job complete tapped")
-            startActivity(RateJobActivity.createIntent(this, quote))
-        }
-        // TEMP-SIMULATE-JOB-COMPLETE END
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
