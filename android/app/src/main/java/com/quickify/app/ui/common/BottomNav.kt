@@ -1,7 +1,6 @@
 package com.quickify.app.ui.common
 
 import android.content.Intent
-import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,10 +9,9 @@ import androidx.core.view.updatePadding
 import com.quickify.app.R
 import com.quickify.app.ui.account.AccountActivity
 import com.quickify.app.ui.customer.CustomerHomeActivity
+import com.quickify.app.ui.requests.RequestsActivity
 
 enum class NavTab { HOME, REQUESTS, ACCOUNT }
-
-private const val TAG = "BottomNav"
 
 fun AppCompatActivity.setupBottomNav(selected: NavTab) {
     val nav = findViewById<View>(R.id.bottomNav)
@@ -41,8 +39,12 @@ fun AppCompatActivity.setupBottomNav(selected: NavTab) {
         }
     }
     tabViews.getValue(NavTab.REQUESTS).setOnClickListener {
-        Log.d(TAG, "Requests tapped (deferred, no destination yet)")
-        // TODO: open the Requests screen once it exists.
+        if (selected != NavTab.REQUESTS) {
+            startActivity(
+                Intent(this, RequestsActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            )
+        }
     }
     tabViews.getValue(NavTab.ACCOUNT).setOnClickListener {
         if (selected != NavTab.ACCOUNT) {

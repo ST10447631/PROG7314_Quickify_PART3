@@ -44,6 +44,18 @@ class QuoteRepository @Inject constructor(
         }
     }
 
+    suspend fun getAcceptedQuote(requestId: String): Result<Quote?> {
+        return try {
+            val accepted = api.getQuotes(requestId).firstOrNull { it.status == QuoteStatusDto.ACCEPTED }
+            Result.success(accepted?.toQuote(requestId))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(tag, "Loading the accepted quote for request $requestId failed", e)
+            Result.failure(e)
+        }
+    }
+
     suspend fun acceptQuote(requestId: String, quoteId: String): AcceptOutcome {
         return try {
             api.acceptQuote(requestId, AcceptQuoteBody(quoteId))

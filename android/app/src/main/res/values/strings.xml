@@ -250,6 +250,30 @@
         <item>Other</item>
     </string-array>
 
+    <string name="requests_title">Your requests</string>
+    <string name="requests_loading">Loading your requests…</string>
+    <string name="requests_empty_title">No requests yet</string>
+    <string name="requests_empty_message">When you ask for help, your requests will show up here.</string>
+    <string name="requests_meta">%1$s · %2$s</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_expired">Expired</string>
+    <string name="status_unknown">Unknown</string>
+    <string name="nav_requests_open_description">Requests</string>
+    <string name="request_detail_sent">Sent</string>
+    <string name="request_detail_expires">Expires</string>
+    <string name="request_detail_quotes">Quotes</string>
+    <string name="request_detail_callout">Callout time</string>
+    <string name="request_detail_address">Address</string>
+    <string name="request_detail_description_label">What you asked for</string>
+    <string name="request_detail_loading">Loading request…</string>
+    <string name="request_action_awaiting_quotes">Check for quotes</string>
+    <string name="request_action_view_quotes">Compare quotes</string>
+    <string name="request_action_confirm_time">Confirm callout time</string>
+    <string name="request_action_booking">View booking</string>
+    <string name="request_action_tracking">Track provider</string>
+    <string name="request_action_opening">Opening…</string>
+    <string name="request_action_no_quote">We couldn\'t find the accepted quote for this request. Try again in a moment.</string>
+
     <!-- TEMP-SKIP-SIGN-IN START: debug-only, delete before committing -->
     <string name="debug_skip_sign_in">Skip sign-in (debug)</string>
     <!-- TEMP-SKIP-SIGN-IN END -->
