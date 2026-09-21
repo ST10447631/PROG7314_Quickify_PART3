@@ -7,13 +7,11 @@
     android:viewportWidth="312"
     android:viewportHeight="220">
 
-    <!-- Roads -->
     <path
         android:pathData="M80,0 V220 M200,0 V220 M0,60 H312 M0,150 H312"
         android:strokeColor="@color/map_road"
         android:strokeWidth="8" />
 
-    <!-- Building blocks (the centre cell is left open for the pin) -->
     <path
         android:fillColor="@color/map_block"
         android:pathData="M12,12 H70 V50 H12 Z

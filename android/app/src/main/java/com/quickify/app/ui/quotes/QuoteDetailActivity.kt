@@ -24,12 +24,6 @@ import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import javax.inject.Inject
 
-/**
- * Quote detail: everything about one provider's quote, with accept / message actions.
- * Opened from [QuoteComparisonActivity] with the tapped [Quote] passed via an intent extra
- * (see [createIntent]). Accepting calls the API through [QuoteRepository] before moving on, with
- * loading and error states in the footer.
- */
 @AndroidEntryPoint
 class QuoteDetailActivity : AppCompatActivity() {
 
@@ -44,7 +38,6 @@ class QuoteDetailActivity : AppCompatActivity() {
     private lateinit var statusMessage: TextView
     private var acceptJob: Job? = null
 
-    // After a few seconds of waiting, explain that the server may be cold-starting.
     private val revealSlowHint = Runnable {
         statusMessage.setText(R.string.load_slow_hint)
         statusMessage.visibility = View.VISIBLE
@@ -139,7 +132,6 @@ class QuoteDetailActivity : AppCompatActivity() {
         btnAccept.setText(R.string.load_retry)
     }
 
-    /** The quote was taken or the request closed: retrying can't help, so the button stays off. */
     private fun renderUnavailable() {
         renderIdle()
         statusTitle.setText(R.string.quote_unavailable_title)
@@ -149,7 +141,6 @@ class QuoteDetailActivity : AppCompatActivity() {
         btnAccept.isEnabled = false
     }
 
-    /** Keeps the content clear of the status bar and the actions clear of the nav bar. */
     private fun applyWindowInsets() {
         val scroll = findViewById<View>(R.id.detailScroll)
         val footer = findViewById<View>(R.id.detailFooter)
@@ -166,15 +157,12 @@ class QuoteDetailActivity : AppCompatActivity() {
 
     private fun showQuote(quote: Quote) {
         findViewById<TextView>(R.id.tvDetailBusiness).text = quote.businessName
-        // Rating, jobs completed and distance; each part is left out when the API has nothing for it
-        // (a new provider has no rating yet, and the distance can be unknown).
         val hasRating = quote.rating > 0f
         val jobs = quote.completedJobCount.takeIf { it > 0 }
             ?.let { resources.getQuantityString(R.plurals.quote_jobs_completed, it, it) }
         val distance = quote.distanceKm?.let { getString(R.string.quote_distance, it) }
         val shown = listOfNotNull(if (hasRating) getString(R.string.rating_value, quote.rating) else null, jobs, distance)
         val spoken = listOfNotNull(if (hasRating) getString(R.string.rating_description, quote.rating) else null, jobs, distance)
-        // The star icon sits beside this text in the layout.
         findViewById<View>(R.id.ivDetailStar).visibility = if (hasRating) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.tvDetailSummary).apply {
             visibility = if (shown.isEmpty()) View.GONE else View.VISIBLE
@@ -206,7 +194,6 @@ class QuoteDetailActivity : AppCompatActivity() {
         }
     }
 
-    /** [tier] gives the badge its gold / silver / bronze colours; other badges keep the coral style. */
     private fun addBadge(group: ChipGroup, text: String, tier: ReliabilityTier? = null) {
         val badge = layoutInflater.inflate(R.layout.item_badge, group, false) as TextView
         badge.text = text

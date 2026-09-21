@@ -25,6 +25,8 @@
         <activity android:name=".ui.tracking.LiveTrackingActivity" android:exported="false" />
         <activity android:name=".ui.rating.RateJobActivity" android:exported="false" />
         <activity android:name=".ui.account.AccountActivity" android:exported="false" />
+        <activity android:name=".ui.requests.RequestsActivity" android:exported="false" />
+        <activity android:name=".ui.requests.RequestDetailActivity" android:exported="false" />
         <activity android:name=".ui.notifications.NotificationsActivity" android:exported="false" />
         <activity android:name=".ui.onboarding.PhoneNumberActivity" android:exported="false" />
         <activity android:name=".ui.provider.onboarding.ProviderWorkAreaActivity" android:exported="false" />
@@ -48,6 +50,8 @@
             android:name=".ui.provider.ProviderFeedActivity"
             android:exported="false"
             android:label="Nearby jobs" />
+
+        <activity android:name=".ui.provider.jobs.ProviderJobsActivity" android:exported="false" />
 
 
         <activity

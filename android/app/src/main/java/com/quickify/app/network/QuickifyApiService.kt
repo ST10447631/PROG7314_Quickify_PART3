@@ -8,11 +8,13 @@ import com.quickify.app.network.dto.ConfirmTimeBody
 import com.quickify.app.network.dto.CreateServiceRequestBody
 import com.quickify.app.network.dto.FeedItemResponse
 import com.quickify.app.network.dto.LifecycleResponse
+import com.quickify.app.network.dto.ProviderJobResponse
 import com.quickify.app.network.dto.ProviderProfileResponse
 import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.QuoteResponse
 import com.quickify.app.network.dto.ServiceRequestDetailResponse
 import com.quickify.app.network.dto.ServiceRequestResponse
+import com.quickify.app.network.dto.ServiceRequestSummaryResponse
 import com.quickify.app.network.dto.SessionResponse
 import com.quickify.app.network.dto.SetAddressRequest
 import com.quickify.app.network.dto.SetRoleRequest
@@ -25,7 +27,6 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
-
 
 /**
  * Retrofit interface for the Quickify API. Paths are relative to [ApiConfig.BASE_URL].
@@ -54,6 +55,10 @@ interface QuickifyApiService {
     /** One of the caller's requests, with its lifecycle status. 404 when it isn't theirs / doesn't exist. */
     @GET("api/v1/requests/{id}")
     suspend fun getRequest(@Path("id") id: String): ServiceRequestDetailResponse
+
+    /** Retrieves a summary list of the caller's requests. */
+    @GET("api/v1/requests/mine")
+    suspend fun getMyRequests(): List<ServiceRequestSummaryResponse>
 
     /**
      * Quotes on a request: the customer sees every pending / accepted quote, best tier then cheapest first;
@@ -137,6 +142,10 @@ interface QuickifyApiService {
     /** Open requests near the provider, in their categories and travel radius. */
     @GET("api/v1/provider/feed")
     suspend fun getProviderFeed(): List<FeedItemResponse>
+
+    /** Jobs the provider has won (quote accepted), active ones first. */
+    @GET("api/v1/provider/jobs")
+    suspend fun getProviderJobs(): List<ProviderJobResponse>
 
     /** The caller's provider profile. A 404 is expected to mean "hasn't onboarded yet" (unconfirmed, see the repository). */
     @GET("api/v1/provider/profile")
