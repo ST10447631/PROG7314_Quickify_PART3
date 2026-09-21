@@ -297,5 +297,10 @@
     <string name="provider_onb_email_invalid">That doesn\'t look like an email address</string>
     <string name="provider_onb_phone_invalid">Enter a valid SA mobile number, e.g. 082 123 4567</string>
     <string name="provider_onb_continue">Continue</string>
+    <string name="provider_home_greeting">Welcome back</string>
+    <string name="provider_home_headline">Jobs near you</string>
+    <string name="provider_home_section_title">Open requests</string>
+    <string name="provider_home_section_subtitle">In your categories and travel radius</string>
+    <string name="provider_home_refresh">Refresh</string>
 
 </resources>

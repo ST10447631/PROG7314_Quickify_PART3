@@ -25,6 +25,7 @@ import com.quickify.app.ui.quote.SendQuoteActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+
 /**
  * Provider home: nearby open jobs (GET /api/v1/provider/feed), emergencies first.
  * Tapping a job opens Send Quote (UD2). The feed reloads on return so a sent
@@ -72,13 +73,15 @@ class ProviderFeedActivity : AppCompatActivity() {
     }
 
     private fun applyWindowInsets() {
-        val content = findViewById<View>(R.id.feedContent)
-        val top = content.paddingTop
-        val bottom = content.paddingBottom
+        val header = findViewById<View>(R.id.feedHeader)
+        val headerTop = header.paddingTop
+        val list = findViewById<View>(R.id.rvFeed)
+        val listBottom = list.paddingBottom
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.feedRoot)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            content.updatePadding(top = top + bars.top, bottom = bottom + bars.bottom)
+            header.updatePadding(top = headerTop + bars.top)
+            list.updatePadding(bottom = listBottom + bars.bottom)
             insets
         }
     }
