@@ -8,6 +8,7 @@ import com.quickify.app.network.dto.ConfirmTimeBody
 import com.quickify.app.network.dto.CreateServiceRequestBody
 import com.quickify.app.network.dto.FeedItemResponse
 import com.quickify.app.network.dto.LifecycleResponse
+import com.quickify.app.network.dto.ProviderProfileResponse
 import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.QuoteResponse
 import com.quickify.app.network.dto.ServiceRequestDetailResponse
@@ -17,12 +18,14 @@ import com.quickify.app.network.dto.SetAddressRequest
 import com.quickify.app.network.dto.SetRoleRequest
 import com.quickify.app.network.dto.SubmitQuoteRequest
 import com.quickify.app.network.dto.UpdateProfileRequest
+import com.quickify.app.network.dto.UpdateProviderProfileRequest
 import com.quickify.app.network.dto.UserProfileResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
+
 
 /**
  * Retrofit interface for the Quickify API. Paths are relative to [ApiConfig.BASE_URL].
@@ -134,4 +137,12 @@ interface QuickifyApiService {
     /** Open requests near the provider, in their categories and travel radius. */
     @GET("api/v1/provider/feed")
     suspend fun getProviderFeed(): List<FeedItemResponse>
+
+    /** The caller's provider profile. A 404 is expected to mean "hasn't onboarded yet" (unconfirmed, see the repository). */
+    @GET("api/v1/provider/profile")
+    suspend fun getProviderProfile(): ProviderProfileResponse
+
+    /** Creates or updates the whole profile in one call; the API geocodes baseAddress to a suburb + coordinates. */
+    @PUT("api/v1/provider/profile")
+    suspend fun saveProviderProfile(@Body body: UpdateProviderProfileRequest): ProviderProfileResponse
 }
