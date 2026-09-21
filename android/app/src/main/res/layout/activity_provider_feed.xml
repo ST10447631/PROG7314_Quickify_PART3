@@ -32,6 +32,18 @@
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMyJobs"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="@string/provider_my_jobs"
+                android:textAllCaps="false"
+                android:textColor="#FF5A3C" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRefreshFeed"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"

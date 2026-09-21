@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
 import com.quickify.app.network.dto.FeedItemResponse
+import com.quickify.app.ui.provider.jobs.ProviderJobsActivity
 import com.quickify.app.ui.quote.SendQuoteActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -57,6 +58,8 @@ class ProviderFeedActivity : AppCompatActivity() {
             Log.d(tag, "Refresh tapped")
             viewModel.load()
         }
+
+        findViewById<MaterialButton>(R.id.btnMyJobs).setOnClickListener { startActivity(ProviderJobsActivity.createIntent(this)) }
 
         applyWindowInsets()
         observeViewModel()

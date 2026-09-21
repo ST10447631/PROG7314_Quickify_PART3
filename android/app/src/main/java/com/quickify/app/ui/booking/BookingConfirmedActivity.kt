@@ -156,15 +156,6 @@ class BookingConfirmedActivity : AppCompatActivity() {
                 }
             }
         }
-
-        // TEMP-SIMULATE-EN-ROUTE START: debug-only shortcut, delete this block and the button in
-        // activity_booking_confirmed.xml (plus the debug_simulate_en_route string and the
-        // LiveTrackingActivity import) before committing.
-        findViewById<View>(R.id.btnDebugSimulateEnRoute).setOnClickListener {
-            Log.d(tag, "DEBUG: Simulate en route tapped")
-            startActivity(LiveTrackingActivity.createIntent(this, quote, confirmedAt, details))
-        }
-        // TEMP-SIMULATE-EN-ROUTE END
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
