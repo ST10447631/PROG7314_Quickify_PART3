@@ -38,4 +38,11 @@ class ProviderOnboardingLogicTest {
     fun geocodedProfile_isOnboarded() {
         assertFalse(needsProviderOnboarding(profile(-33.97, 18.49)))
     }
+
+    @Test
+    fun stubProfileNeedsOnboarding() {
+        assertTrue(needsProviderOnboarding(ProviderProfileResponse(baseLatitude = 0.0, baseLongitude = 0.0)))
+        assertTrue(needsProviderOnboarding(null))
+        assertFalse(needsProviderOnboarding(ProviderProfileResponse(baseLatitude = -33.9, baseLongitude = 18.4)))
+    }
 }

@@ -15,8 +15,10 @@ import com.quickify.app.data.apiMessage
 import com.quickify.app.data.httpCode
 import com.quickify.app.network.dto.UserRole
 import com.quickify.app.ui.onboarding.customerEntryTarget
-import com.quickify.app.ui.provider.ProviderFeedActivity
+
 import com.quickify.app.ui.signin.PostLoginDestination
+import com.quickify.app.data.ProviderOnboardingRepository
+import com.quickify.app.ui.provider.onboarding.providerEntryTarget
 import com.quickify.app.ui.signin.destinationFor
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -37,6 +39,9 @@ class RoleSelectionActivity : AppCompatActivity() {
 
     @Inject
     lateinit var onboardingRepository: OnboardingRepository
+
+    @Inject
+    lateinit var providerOnboardingRepository: ProviderOnboardingRepository
 
     private lateinit var needHelpCard: View
     private lateinit var provideServicesCard: View
@@ -95,7 +100,7 @@ class RoleSelectionActivity : AppCompatActivity() {
 
     private suspend fun openHomeFor(role: UserRole) {
         if (role == UserRole.PROVIDER) {
-            openProviderHome()
+            openProviderEntry()
         } else {
             openCustomerEntry()
         }
@@ -111,11 +116,15 @@ class RoleSelectionActivity : AppCompatActivity() {
             .onFailure { showError(it); setSaving(false) }
     }
 
-    /** Providers land on their nearby-jobs feed (UD2 entry point). */
-    private fun openProviderHome() {
-        Log.d(tag, "Opening provider job feed")
-        startActivity(Intent(this, ProviderFeedActivity::class.java))
-        finish()
+    /** Role is saved: a new provider has a stub profile, so this lands on onboarding step 1. */
+    private suspend fun openProviderEntry() {
+        providerOnboardingRepository.providerEntryTarget()
+            .onSuccess {
+                Log.d(tag, "Opening ${it.simpleName}")
+                startActivity(Intent(this, it))
+                finish()
+            }
+            .onFailure { showError(it); setSaving(false) }
     }
 
     private fun showError(e: Throwable) {

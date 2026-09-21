@@ -19,6 +19,9 @@ class ProviderOnboardingRepository @Inject constructor(
 ) {
     private val tag = "ProviderOnboardingRepo"
 
+    /** GET /provider/profile. The API returns a stub row (0,0) for new providers, so success != onboarded. */
+    suspend fun getProfile(): Result<ProviderProfileResponse> = runCatching { api.getProviderProfile() }
+
     /**
      * GET /provider/profile. Success(null) means 404 = no profile yet, i.e. the provider still needs
      * The DB can also hold a stub row with no coordinates, so callers must use needsProviderOnboarding(), not just a null check."

@@ -286,4 +286,16 @@
     <string name="provider_job_action_waiting">Waiting for the customer to confirm</string>
     <string name="provider_my_jobs">My jobs</string>
 
+    <string name="provider_onb_step_business">Step 1 of 3: Your business</string>
+    <string name="provider_onb_business_title">Tell us about your business</string>
+    <string name="provider_onb_business_subtitle">Customers see your business name on quotes.</string>
+    <string name="provider_onb_business_name_hint">Business name</string>
+    <string name="provider_onb_business_email_hint">Business email (optional)</string>
+    <string name="provider_onb_phone_hint">Mobile number</string>
+    <string name="provider_onb_name_too_short">Enter at least 2 characters</string>
+    <string name="provider_onb_name_too_long">Keep it under 120 characters</string>
+    <string name="provider_onb_email_invalid">That doesn\'t look like an email address</string>
+    <string name="provider_onb_phone_invalid">Enter a valid SA mobile number, e.g. 082 123 4567</string>
+    <string name="provider_onb_continue">Continue</string>
+
 </resources>

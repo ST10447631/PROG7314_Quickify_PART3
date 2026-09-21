@@ -19,6 +19,8 @@ import com.quickify.app.network.dto.SessionResponse
 import retrofit2.HttpException
 import com.quickify.app.data.OnboardingRepository
 import com.quickify.app.ui.onboarding.customerEntryTarget
+import com.quickify.app.data.ProviderOnboardingRepository
+import com.quickify.app.ui.provider.onboarding.providerEntryTarget
 
 // EXPLICIT PLAY SERVICES IMPORTS
 import com.google.android.gms.auth.api.signin.GoogleSignIn
@@ -49,6 +51,9 @@ class SignInActivity : AppCompatActivity() {
 
     @Inject
     lateinit var onboardingRepository: OnboardingRepository
+
+    @Inject
+    lateinit var providerOnboardingRepository: ProviderOnboardingRepository
 
     private lateinit var signInButton: Button
     private var signInLabel: CharSequence = ""   // original button text, restored after the loading state
@@ -158,7 +163,7 @@ class SignInActivity : AppCompatActivity() {
         when (destinationFor(session)) {
             PostLoginDestination.ROLE_SELECTION -> goTo(RoleSelectionActivity::class.java)
             PostLoginDestination.CUSTOMER_HOME -> openCustomerEntry()
-            PostLoginDestination.PROVIDER_HOME -> goTo(ProviderFeedActivity::class.java)
+            PostLoginDestination.PROVIDER_HOME -> openProviderEntry()
         }
     }
 
@@ -166,6 +171,18 @@ class SignInActivity : AppCompatActivity() {
     private fun openCustomerEntry() {
         lifecycleScope.launch {
             onboardingRepository.customerEntryTarget()
+                .onSuccess { goTo(it) }
+                .onFailure {
+                    showSessionError(it)
+                    setBusy(false)
+                }
+        }
+    }
+
+    /** Provider with a saved role: resume onboarding at step 1 if the profile is still the stub, else the feed. */
+    private fun openProviderEntry() {
+        lifecycleScope.launch {
+            providerOnboardingRepository.providerEntryTarget()
                 .onSuccess { goTo(it) }
                 .onFailure {
                     showSessionError(it)
