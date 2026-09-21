@@ -31,7 +31,8 @@ class RequestRoutingTest {
     private fun step(status: RequestStatus) = RequestProgress.Step(status)
 
     @Test
-    fun each_actionable_status_routes_to_its_own_screen() {
+    fun each_active_status_routes_to_its_own_screen() {
+        assertEquals(RequestRoute.CHECK_QUOTES, step(RequestStatus.REQUESTED).route())
         assertEquals(RequestRoute.VIEW_QUOTES, step(RequestStatus.QUOTED).route())
         assertEquals(RequestRoute.CONFIRM_TIME, step(RequestStatus.ACCEPTED).route())
         assertEquals(RequestRoute.BOOKING, step(RequestStatus.CONFIRMED).route())
@@ -39,8 +40,7 @@ class RequestRoutingTest {
     }
 
     @Test
-    fun waiting_finished_or_unknown_requests_have_no_route() {
-        assertNull(step(RequestStatus.REQUESTED).route())
+    fun finished_or_unknown_requests_have_no_route() {
         assertNull(step(RequestStatus.COMPLETED).route())
         assertNull(RequestProgress.Cancelled.route())
         assertNull(RequestProgress.Expired.route())
@@ -49,6 +49,7 @@ class RequestRoutingTest {
 
     @Test
     fun only_the_late_stages_need_the_accepted_quote() {
+        assertFalse(RequestRoute.CHECK_QUOTES.needsAcceptedQuote)
         assertFalse(RequestRoute.VIEW_QUOTES.needsAcceptedQuote)
         assertTrue(RequestRoute.CONFIRM_TIME.needsAcceptedQuote)
         assertTrue(RequestRoute.BOOKING.needsAcceptedQuote)
@@ -56,7 +57,7 @@ class RequestRoutingTest {
     }
 
     @Test
-    fun active_means_not_completed_cancelled_or_expired_even_when_there_is_nothing_to_open() {
+    fun active_means_not_completed_cancelled_or_expired() {
         assertTrue(step(RequestStatus.REQUESTED).isActive)
         assertTrue(step(RequestStatus.QUOTED).isActive)
         assertTrue(step(RequestStatus.EN_ROUTE).isActive)
