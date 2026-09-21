@@ -24,6 +24,7 @@ import com.quickify.app.network.dto.IntakeAnswerDto
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
 import com.quickify.app.ui.customer.CustomerHomeActivity
+import com.quickify.app.ui.map.LocationMapView
 import com.quickify.app.ui.request.Urgency
 import com.quickify.app.ui.request.getIntakeAnswersExtra
 import com.quickify.app.ui.request.putIntakeAnswersExtra
@@ -127,6 +128,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
     private fun renderAddress(state: AddressState) {
         val label = findViewById<TextView>(R.id.tvAddressLabel)
         val address = findViewById<TextView>(R.id.tvAddress)
+        val map = findViewById<LocationMapView>(R.id.mapLocation)
         when (state) {
             AddressState.Loading -> {
                 label.visibility = View.INVISIBLE
@@ -136,6 +138,9 @@ class ConfirmLocationActivity : AppCompatActivity() {
                 label.visibility = View.VISIBLE
                 label.text = state.label
                 address.text = state.address
+                // Providers only ever see the address rounded to ~1.1 km, so the map shows the same.
+                val location = state.location
+                if (location != null) map.showLocation(location.approximate(), precisionRing = true) else map.showUnavailable()
             }
             AddressState.Placeholder -> {
                 // TODO: placeholder shown until GET /api/v1/users/me exists and returns the customer's
@@ -143,6 +148,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
                 label.visibility = View.VISIBLE
                 label.setText(R.string.location_home_label)
                 address.text = PLACEHOLDER_HOME_ADDRESS
+                map.showUnavailable()
             }
         }
     }

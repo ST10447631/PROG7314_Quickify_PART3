@@ -7,6 +7,7 @@ import com.quickify.app.data.RequestRepository
 import com.quickify.app.data.UserRepository
 import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.CreateServiceRequestBody
+import com.quickify.app.ui.map.GeoPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +24,7 @@ sealed interface SendState {
 
 sealed interface AddressState {
     data object Loading : AddressState
-    data class Saved(val label: String, val address: String) : AddressState
+    data class Saved(val label: String, val address: String, val location: GeoPoint?) : AddressState
 
     data object Placeholder : AddressState
 }
@@ -43,7 +44,7 @@ class ConfirmLocationViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             _address.value = userRepository.getDefaultAddress()
-                ?.let { AddressState.Saved(it.label, it.address) }
+                ?.let { AddressState.Saved(it.label, it.address, it.location) }
                 ?: AddressState.Placeholder
         }
     }

@@ -275,5 +275,8 @@
     <string name="request_action_no_quote">We couldn\'t find the accepted quote for this request. Try again in a moment.</string>
     <string name="intake_description_helper">At least %1$d characters</string>
     <string name="sent_message">We\'ll notify you when a pro responds</string>
+    <string name="map_location_unavailable">Location unavailable</string>
+    <string name="location_map_description">Map of your approximate location</string>
+    <string name="track_map_description">Map showing where the callout will take place</string>
 
 </resources>
