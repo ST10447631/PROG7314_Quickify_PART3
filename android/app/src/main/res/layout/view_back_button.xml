@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable back chevron for a screen header; wire it with AppCompatActivity.setupBackButton().
+     Place it in a FrameLayout beside a centered title. The negative start margin lines the
+     chevron up with the 24dp screen gutter. -->
+<ImageButton
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/btnBack"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_gravity="start|center_vertical"
+    android:layout_marginStart="-12dp"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:contentDescription="@string/back_button_description"
+    android:src="@drawable/ic_chevron_left"
+    app:tint="@color/ink" />

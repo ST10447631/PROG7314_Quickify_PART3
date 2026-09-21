@@ -285,5 +285,9 @@
     <string name="provider_job_details_locked">Address and contact details will appear here once the customer confirms a time.</string>
     <string name="provider_job_action_waiting">Waiting for the customer to confirm</string>
     <string name="provider_my_jobs">My jobs</string>
+    <string name="back_button_description">Back</string>
+    <string name="quote_detail_section_quote">Quote</string>
+    <string name="quote_detail_section_document">Attached document</string>
+    <string name="quote_detail_section_note">Message from the pro</string>
 
 </resources>

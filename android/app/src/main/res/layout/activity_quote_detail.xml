@@ -9,16 +9,52 @@
     android:background="@color/white"
     tools:context=".ui.quotes.QuoteDetailActivity">
 
+    <LinearLayout
+        android:id="@+id/detailHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_bordered"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvDetailBusiness"
+                style="@style/TextAppearance.Quickify.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                tools:text="Swift Callout Co" />
+
+            <include layout="@layout/view_back_button" />
+        </FrameLayout>
+    </LinearLayout>
+
     <ScrollView
         android:id="@+id/detailScroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:background="@color/surface_card"
         android:clipToPadding="false"
         android:overScrollMode="ifContentScrolls"
         app:layout_constraintBottom_toTopOf="@id/detailFooter"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/detailHeader">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,17 +65,9 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/tvDetailBusiness"
-                style="@style/TextAppearance.Quickify.Title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                tools:text="Swift Callout Co" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -69,21 +97,27 @@
                 app:chipSpacingHorizontal="8dp"
                 app:chipSpacingVertical="8dp" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardPriceArrival"
-                style="@style/Widget.Material3.CardView.Outlined"
+            <TextView
+                style="@style/TextAppearance.Quickify.SectionLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                app:cardBackgroundColor="@color/surface_card"
+                android:layout_marginTop="28dp"
+                android:text="@string/quote_detail_section_quote" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPriceArrival"
+                style="@style/Widget.Material3.CardView.Filled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:cardBackgroundColor="@color/brand_coral"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/border_subtle"
-                app:strokeWidth="1.5dp">
+                app:cardElevation="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_brand_gradient"
                     android:orientation="vertical"
                     android:padding="20dp">
 
@@ -91,7 +125,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/quote_detail_price_label"
-                        android:textColor="@color/ink_muted"
+                        android:textColor="@color/on_brand_text_muted"
                         android:textSize="15sp" />
 
                     <TextView
@@ -99,7 +133,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="@color/brand_coral"
+                        android:textColor="@color/white"
                         android:textSize="32sp"
                         android:textStyle="bold"
                         tools:text="R850" />
@@ -116,7 +150,7 @@
                             android:layout_height="18dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_schedule"
-                            app:tint="@color/ink_muted" />
+                            app:tint="@color/white" />
 
                         <TextView
                             android:id="@+id/tvDetailArrival"
@@ -124,64 +158,97 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:textColor="@color/ink_secondary"
+                            android:textColor="@color/white"
                             android:textSize="15sp"
                             tools:text="Arrives within 1 hour" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardDocument"
-                style="@style/Widget.Material3.CardView.Outlined"
+            <LinearLayout
+                android:id="@+id/sectionDocument"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/border_subtle"
-                app:strokeWidth="1.5dp">
+                android:orientation="vertical">
 
-                <LinearLayout
+                <TextView
+                    style="@style/TextAppearance.Quickify.SectionLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:layout_marginTop="28dp"
+                    android:text="@string/quote_detail_section_document" />
 
-                    <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_badge_soft"
-                        android:importantForAccessibility="no"
-                        android:padding="12dp"
-                        android:src="@drawable/ic_document"
-                        app:tint="@color/brand_coral" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardDocument"
+                    style="@style/Widget.Material3.CardView.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/border_subtle"
+                    app:strokeWidth="1.5dp">
 
-                    <TextView
-                        android:id="@+id/tvDocumentName"
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_weight="1"
-                        android:textColor="@color/ink"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        tools:text="Itemised quote.pdf" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvDetailNote"
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_badge_soft"
+                            android:importantForAccessibility="no"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_document"
+                            app:tint="@color/brand_coral" />
+
+                        <TextView
+                            android:id="@+id/tvDocumentName"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/ink"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            tools:text="Itemised quote.pdf" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sectionNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:lineSpacingMultiplier="1.15"
-                android:textColor="@color/ink_secondary"
-                android:textSize="16sp"
-                android:textStyle="italic"
-                tools:text="“I can be there within the hour.”" />
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.Quickify.SectionLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:text="@string/quote_detail_section_note" />
+
+                <TextView
+                    android:id="@+id/tvDetailNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_quote_note"
+                    android:lineSpacingMultiplier="1.15"
+                    android:paddingStart="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="16dp"
+                    android:textColor="@color/ink_secondary"
+                    android:textSize="16sp"
+                    android:textStyle="italic"
+                    tools:text="“I can be there within the hour.”" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
@@ -189,9 +256,10 @@
         android:id="@+id/detailFooter"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_footer_bordered"
         android:orientation="vertical"
         android:paddingStart="24dp"
-        android:paddingTop="12dp"
+        android:paddingTop="16dp"
         android:paddingEnd="24dp"
         android:paddingBottom="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
