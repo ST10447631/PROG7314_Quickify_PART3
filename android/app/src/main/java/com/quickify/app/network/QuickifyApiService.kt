@@ -8,6 +8,7 @@ import com.quickify.app.network.dto.ConfirmTimeBody
 import com.quickify.app.network.dto.CreateServiceRequestBody
 import com.quickify.app.network.dto.FeedItemResponse
 import com.quickify.app.network.dto.LifecycleResponse
+import com.quickify.app.network.dto.ProviderJobResponse
 import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.QuoteResponse
 import com.quickify.app.network.dto.ServiceRequestDetailResponse
@@ -113,4 +114,8 @@ interface QuickifyApiService {
     /** Open requests near the provider, in their categories and travel radius. */
     @GET("api/v1/provider/feed")
     suspend fun getProviderFeed(): List<FeedItemResponse>
+
+    /** Jobs the provider has won (quote accepted), active ones first. */
+    @GET("api/v1/provider/jobs")
+    suspend fun getProviderJobs(): List<ProviderJobResponse>
 }
