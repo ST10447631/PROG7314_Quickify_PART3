@@ -6,4 +6,5 @@ object ProviderOnboardingExtras {
     const val BUSINESS_EMAIL = "provider_business_email"
     const val PHONE = "provider_phone"                  // already normalised to +27...
     const val CATEGORY_IDS = "provider_category_ids"    // ArrayList<String> of category slugs
+
 }

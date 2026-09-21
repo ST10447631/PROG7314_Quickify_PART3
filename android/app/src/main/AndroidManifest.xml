@@ -32,6 +32,7 @@
         <activity android:name=".ui.provider.onboarding.ProviderWorkAreaActivity" android:exported="false" />
         <activity android:name=".ui.provider.onboarding.ProviderCategoriesActivity" android:exported="false" />
         <activity android:name=".ui.onboarding.AddressActivity" android:exported="false" />
+        <activity android:name=".ui.provider.onboarding.ProviderBusinessActivity" android:exported="false" />
         <activity
             android:name=".ui.settings.SettingsActivity"
             android:exported="false"
