@@ -20,6 +20,7 @@ import com.quickify.app.R
 import com.quickify.app.data.LoadError
 import com.quickify.app.ui.booking.BookingConfirmedActivity
 import com.quickify.app.ui.common.messageRes
+import com.quickify.app.ui.common.setupBackButton
 import com.quickify.app.ui.common.titleRes
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -69,6 +70,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
             return
         }
 
+        setupBackButton()
         applyWindowInsets()
 
         val price = getString(R.string.quote_price, NumberFormat.getIntegerInstance().format(quote.amount))
@@ -170,14 +172,14 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
     }
 
     private fun applyWindowInsets() {
-        val scroll = findViewById<View>(R.id.calloutScroll)
+        val header = findViewById<View>(R.id.calloutHeader)
         val footer = findViewById<View>(R.id.calloutFooter)
-        val scrollTop = scroll.paddingTop
+        val headerTop = header.paddingTop
         val footerBottom = footer.paddingBottom
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.calloutRoot)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            scroll.updatePadding(top = scrollTop + bars.top)
+            header.updatePadding(top = headerTop + bars.top)
             footer.updatePadding(bottom = footerBottom + bars.bottom)
             insets
         }

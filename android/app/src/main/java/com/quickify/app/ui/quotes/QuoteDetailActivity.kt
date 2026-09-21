@@ -18,6 +18,7 @@ import com.quickify.app.R
 import com.quickify.app.data.AcceptOutcome
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.QuoteRepository
+import com.quickify.app.ui.common.setupBackButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -56,6 +57,7 @@ class QuoteDetailActivity : AppCompatActivity() {
             return
         }
 
+        setupBackButton()
         applyWindowInsets()
         showQuote(quote)
 
@@ -142,14 +144,14 @@ class QuoteDetailActivity : AppCompatActivity() {
     }
 
     private fun applyWindowInsets() {
-        val scroll = findViewById<View>(R.id.detailScroll)
+        val header = findViewById<View>(R.id.detailHeader)
         val footer = findViewById<View>(R.id.detailFooter)
-        val scrollTop = scroll.paddingTop
+        val headerTop = header.paddingTop
         val footerBottom = footer.paddingBottom
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.detailRoot)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            scroll.updatePadding(top = scrollTop + bars.top)
+            header.updatePadding(top = headerTop + bars.top)
             footer.updatePadding(bottom = footerBottom + bars.bottom)
             insets
         }
@@ -179,18 +181,18 @@ class QuoteDetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDetailArrival).setText(quote.arrivalWindow.labelRes)
 
         // TODO: open the itemised PDF once documents are served by the API; the row is display-only.
-        val cardDocument = findViewById<View>(R.id.cardDocument)
+        val sectionDocument = findViewById<View>(R.id.sectionDocument)
         if (quote.documentName != null) {
             findViewById<TextView>(R.id.tvDocumentName).text = quote.documentName
         } else {
-            cardDocument.visibility = View.GONE
+            sectionDocument.visibility = View.GONE
         }
 
-        val note = findViewById<TextView>(R.id.tvDetailNote)
+        val sectionNote = findViewById<View>(R.id.sectionNote)
         if (!quote.note.isNullOrBlank()) {
-            note.text = getString(R.string.quote_detail_note, quote.note)
+            findViewById<TextView>(R.id.tvDetailNote).text = getString(R.string.quote_detail_note, quote.note)
         } else {
-            note.visibility = View.GONE
+            sectionNote.visibility = View.GONE
         }
     }
 
