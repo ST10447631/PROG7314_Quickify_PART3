@@ -61,6 +61,9 @@ POST   /requests/{id}/cancel
 GET/PUT /provider/profile
 GET    /provider/feed
 GET    /provider/jobs
+GET /categories/{id} 
+PUT /provider/availability
+DELETE /quotes/{id} 
 ```
 
 Thera are nine service categories, four of them are regulated (plumbing, electrical, security, gas) and fivea rae not (locksmith, vehicle, aircon, handyman, painting).
