@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:gravity="center"
-                tools:text="Booked — Swift Callout Co arrives today at 15:30" />
+                tools:text="Booked - Swift Callout Co arrives today at 15:30" />
 
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
@@ -198,7 +198,7 @@
                             android:textColor="@color/ink"
                             android:textSize="16sp"
                             android:textStyle="bold"
-                            tools:text="12 Sample Street, Sandton, Johannesburg" />
+                            tools:text="14 Main Road, Claremont, Cape Town" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -283,12 +283,24 @@
             android:textSize="15sp"
             android:visibility="gone" />
 
+        <!-- Way out of the screen: the booking stays saved and can be reopened from the Requests tab -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBookedHome"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:backgroundTint="@color/brand_coral"
+            android:text="Back to home"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            app:cornerRadius="16dp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelBooking"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
             android:text="@string/booked_cancel"
             android:textColor="@color/ink_secondary"
             android:textSize="16sp"
