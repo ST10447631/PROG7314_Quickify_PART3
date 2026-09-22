@@ -1,4 +1,4 @@
-package com.quickify.app.ui.booking
+﻿package com.quickify.app.ui.booking
 
 import android.content.Context
 import android.content.Intent
@@ -120,6 +120,14 @@ class BookingConfirmedActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvBookedAddress).text =
             details.address ?: getString(R.string.booked_address_unavailable)
+
+        findViewById<MaterialButton>(R.id.btnBookedHome).setOnClickListener {
+            Log.d(tag, "Back to home tapped for request ${quote.requestId}")
+            startActivity(
+                Intent(this, CustomerHomeActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            )
+        }
 
         btnCancel = findViewById(R.id.btnCancelBooking)
         progress = findViewById(R.id.progressCancel)
@@ -259,3 +267,4 @@ class BookingConfirmedActivity : AppCompatActivity() {
             }
     }
 }
+
