@@ -21,6 +21,7 @@ public class QuickifyDbContext : DbContext
     public DbSet<IntakeResponse> IntakeResponses => Set<IntakeResponse>();
     public DbSet<Quote> Quotes => Set<Quote>();
     public DbSet<VerificationDocument> VerificationDocuments => Set<VerificationDocument>();
+    public DbSet<JobRating> JobRatings => Set<JobRating>();
 
     /// <summary>Store every enum as readable text (e.g. "Pending") instead of an int.</summary>
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
@@ -124,6 +125,33 @@ public class QuickifyDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(d => d.CategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ---------- JobRating (UD5 - double-blind) ----------
+        modelBuilder.Entity<JobRating>(e =>
+        {
+            e.HasOne(r => r.Request)
+                .WithMany()
+                .HasForeignKey(r => r.RequestId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Restrict on both user links: the request already cascades from the
+            // customer, and SQL Server rejects more than one cascade path to a table.
+            e.HasOne(r => r.Rater)
+                .WithMany()
+                .HasForeignKey(r => r.RaterId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            e.HasOne(r => r.Ratee)
+                .WithMany()
+                .HasForeignKey(r => r.RateeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Database-level guarantee: one rating per person per job.
+            e.HasIndex(r => new { r.RequestId, r.RaterId }).IsUnique();
+
+            // Supports recalculating a provider's mean.
+            e.HasIndex(r => r.RateeId);
         });
 
         // ---------- Seed data ----------
