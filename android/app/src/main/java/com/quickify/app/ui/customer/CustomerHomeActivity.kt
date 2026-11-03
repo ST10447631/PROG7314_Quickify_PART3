@@ -4,14 +4,18 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
@@ -28,6 +32,10 @@ import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.NavTab
 import com.quickify.app.ui.common.setupBottomNav
 import com.quickify.app.ui.notifications.NotificationsActivity
+import com.quickify.app.ui.requests.RequestDetailActivity
+import com.quickify.app.ui.requests.RequestSummary
+import com.quickify.app.ui.requests.formatDate
+import com.quickify.app.ui.requests.showRequestStatus
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -43,7 +51,12 @@ class CustomerHomeActivity : AppCompatActivity() {
     @Inject
     lateinit var categoryRepository: CategoryRepository
 
+    private val viewModel: CustomerHomeViewModel by viewModels()
+
     private lateinit var categoriesLoadState: LoadStateView
+    private lateinit var activeLoadState: LoadStateView
+    private lateinit var activeRequestContainer: LinearLayout
+    private lateinit var cardActiveRequest: View
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,8 +67,20 @@ class CustomerHomeActivity : AppCompatActivity() {
         applyWindowInsets()
         setupBottomNav(NavTab.HOME)
         showGreeting()
+
         categoriesLoadState = LoadStateView(findViewById(R.id.categoriesLoadState)) { loadCategories() }
         loadCategories()
+
+        activeRequestContainer = findViewById(R.id.activeRequestContainer)
+        cardActiveRequest = findViewById(R.id.cardActiveRequest)
+        activeLoadState = LoadStateView(findViewById(R.id.activeLoadState)) { viewModel.load() }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.activeRequest.collect(::renderActiveRequest)
+            }
+        }
+
         wireNewRequestEntryPoints()
         findViewById<View>(R.id.btnNotifications).setOnClickListener {
             startActivity(Intent(this, NotificationsActivity::class.java))
@@ -65,8 +90,64 @@ class CustomerHomeActivity : AppCompatActivity() {
         //  submission exists (for now it only opens the category selection screen).
         // TODO: submit the problem description (R.id.etProblem) plus category / photo to the
         //  backend once the request endpoint exists (POST /requests), with loading and error states.
-        // TODO: replace the "No active requests" empty state (R.id.cardActiveRequest) with the
-        //  customer's live request status once GET /requests is available.
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        viewModel.refresh()
+    }
+
+    private fun renderActiveRequest(state: ActiveRequestState) {
+        when (state) {
+            ActiveRequestState.Loading -> {
+                activeRequestContainer.visibility = View.GONE
+                cardActiveRequest.visibility = View.GONE
+                activeLoadState.showLoading(R.string.requests_loading)
+            }
+            is ActiveRequestState.Failed -> {
+                activeRequestContainer.visibility = View.GONE
+                cardActiveRequest.visibility = View.GONE
+                activeLoadState.showError(state.error)
+            }
+            ActiveRequestState.None -> {
+                activeLoadState.hide()
+                activeRequestContainer.visibility = View.GONE
+                activeRequestContainer.removeAllViews()
+                cardActiveRequest.visibility = View.VISIBLE
+            }
+            is ActiveRequestState.Active -> {
+                activeLoadState.hide()
+                cardActiveRequest.visibility = View.GONE
+                bindActiveRequest(state.request)
+                activeRequestContainer.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun bindActiveRequest(request: RequestSummary) {
+        activeRequestContainer.removeAllViews()
+        val card = layoutInflater.inflate(R.layout.item_request, activeRequestContainer, false)
+        card.findViewById<TextView>(R.id.tvRequestCategory).text = request.categoryName
+        card.findViewById<TextView>(R.id.badgeRequestStatus).showRequestStatus(request.progress)
+        card.findViewById<TextView>(R.id.tvRequestDescription).apply {
+            text = request.description
+            visibility = if (request.description.isBlank()) View.GONE else View.VISIBLE
+        }
+        card.findViewById<TextView>(R.id.tvRequestMeta).text = metaLine(request)
+        card.setOnClickListener {
+            Log.d(tag, "Active request tapped: ${request.categoryName} (${request.id})")
+            startActivity(RequestDetailActivity.createIntent(this, request.id))
+        }
+        activeRequestContainer.addView(card)
+    }
+
+    private fun metaLine(request: RequestSummary): String {
+        val urgency = request.urgency?.let { getString(it.labelRes) }
+        val date = request.createdAt?.formatDate(this)
+        return when {
+            urgency != null && date != null -> getString(R.string.requests_meta, urgency, date)
+            else -> urgency ?: date.orEmpty()
+        }
     }
 
     private fun applyWindowInsets() {
