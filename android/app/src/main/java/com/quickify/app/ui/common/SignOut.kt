@@ -3,34 +3,29 @@ package com.quickify.app.ui.common
 import android.content.Intent
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
-import com.quickify.app.R
+import androidx.lifecycle.lifecycleScope
 import com.quickify.app.auth.AuthRepository
+import com.quickify.app.auth.GoogleSignInHelper
 import com.quickify.app.ui.signin.SignInActivity
+import kotlinx.coroutines.launch
 
 /**
  * Full sign-out, role-agnostic (customer Account tab and provider nav both use it).
- * Signs out of Firebase AND the Google client: without the Google half, the app keeps the
- * last Google account cached and the next "Sign in" tap silently re-picks it, which makes
- * switching accounts impossible without clearing app data.
+ * Signs out of Firebase AND clears the Credential Manager state: without the second half,
+ * the app can keep the last Google account cached and silently re-pick it, which makes
+ * switching accounts hard.
  * Only runs on an explicit sign-out tap; returning users stay signed in because
  * SignInActivity.onStart routes on authRepository.currentUser.
  */
 fun AppCompatActivity.signOutToSignIn(authRepository: AuthRepository) {
-    Log.d("SignOut", "Signing out of Firebase and Google")
+    Log.d("SignOut", "Signing out of Firebase and clearing Google credential state")
     authRepository.signOut()
 
-    // Same options SignInActivity builds, so we clear the same client's cached account.
-    val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-        .requestIdToken(getString(R.string.default_web_client_id))
-        .requestEmail()
-        .build()
-
-    // Navigate on completion (success or not) so the sign-in screen can't race the Google sign-out.
-    GoogleSignIn.getClient(this, gso).signOut().addOnCompleteListener {
+    // Navigate after the clear finishes (it never throws), so the sign-in screen can't race it.
+    lifecycleScope.launch {
+        GoogleSignInHelper.clear(this@signOutToSignIn)
         startActivity(
-            Intent(this, SignInActivity::class.java)
+            Intent(this@signOutToSignIn, SignInActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         )
     }
