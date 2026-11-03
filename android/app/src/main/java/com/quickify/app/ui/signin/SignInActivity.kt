@@ -8,7 +8,9 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
+import com.quickify.app.auth.GoogleSignInHelper
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.quickify.app.data.LoadError
@@ -22,12 +24,6 @@ import com.quickify.app.ui.onboarding.customerEntryTarget
 import com.quickify.app.data.ProviderOnboardingRepository
 import com.quickify.app.ui.provider.onboarding.providerEntryTarget
 
-// EXPLICIT PLAY SERVICES IMPORTS
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount
-import com.google.android.gms.auth.api.signin.GoogleSignInClient
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
-import com.google.android.gms.common.api.ApiException
 
 import com.quickify.app.R
 import com.quickify.app.auth.AuthRepository
@@ -67,39 +63,40 @@ class SignInActivity : AppCompatActivity() {
     /** True while a sign-in or session call runs, so a double tap can't start a second one. */
     private var busy = false
 
-    private lateinit var googleSignInClient: GoogleSignInClient
-
-    private val signInLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-        try {
-            val account: GoogleSignInAccount = task.getResult(ApiException::class.java)
-            Log.d(tag, "Google account retrieved: ${account.email}")
-            val idToken = account.idToken
-            if (idToken != null) {
-                firebaseAuthWithGoogle(idToken)
-            } else {
-                Log.e(tag, "Google account returned no ID token")
-                Toast.makeText(this, "Sign-in failed: no ID token", Toast.LENGTH_SHORT).show()
-            }
-        } catch (e: ApiException) {
-            Log.e(tag, "Google sign-in failed, status code: ${e.statusCode}", e)
-            Toast.makeText(this, "Google sign-in failed", Toast.LENGTH_SHORT).show()
+    /** Opens the Google account sheet (Credential Manager), then hands the ID token to Firebase. */
+    private fun startGoogleSignIn() {
+        if (busy) return
+        setBusy(true) // blocks a second tap while the account sheet is open
+        lifecycleScope.launch {
+            GoogleSignInHelper.getIdToken(this@SignInActivity)
+                .onSuccess { idToken ->
+                    setBusy(false) // firebaseAuthWithGoogle sets busy again itself
+                    firebaseAuthWithGoogle(idToken)
+                }
+                .onFailure { e ->
+                    setBusy(false)
+                    when (e) {
+                        // User closed the sheet: not an error, so no toast.
+                        is GetCredentialCancellationException -> Log.d(tag, "Google sign-in cancelled by user")
+                        is NoCredentialException -> Toast.makeText(
+                            this@SignInActivity,
+                            "No Google account found on this device. Add one in Settings and try again.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                        else -> Toast.makeText(
+                            this@SignInActivity, "Google sign-in failed", Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
         }
     }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_sign_in)
         Log.d(tag, "onCreate")
 
-        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(getString(R.string.default_web_client_id))
-            .requestEmail()
-            .build()
-        googleSignInClient = GoogleSignIn.getClient(this, gso)
+
 
         signInButton = findViewById(R.id.btnGoogleSignIn)
         signInLabel = signInButton.text
@@ -112,7 +109,7 @@ class SignInActivity : AppCompatActivity() {
                 startSession()
             } else {
                 Log.d(tag, "Google sign-in button clicked")
-                signInLauncher.launch(googleSignInClient.signInIntent)
+                startGoogleSignIn()
             }
         }
     }
@@ -204,7 +201,7 @@ class SignInActivity : AppCompatActivity() {
             LoadError.UNAUTHORIZED -> {
                 // API rejected our token: sign out fully so the next tap starts a fresh Google sign-in.
                 authRepository.signOut()
-                googleSignInClient.signOut()
+                lifecycleScope.launch { GoogleSignInHelper.clear(this@SignInActivity) }
                 getString(R.string.session_error_unauthorized)
             }
             LoadError.SERVER -> (e as? HttpException)?.apiMessage() ?: getString(R.string.session_error_server)
