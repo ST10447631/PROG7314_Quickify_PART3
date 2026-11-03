@@ -52,7 +52,6 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-    implementation("com.google.android.gms:play-services-auth:21.2.0")
 
     // Networking
     implementation(libs.retrofit.core)
@@ -72,7 +71,6 @@ dependencies {
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
-    implementation(libs.play.services.auth)
     // Credential Manager (replaces the deprecated GoogleSignIn API)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services)
