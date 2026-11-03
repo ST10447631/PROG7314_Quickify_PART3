@@ -50,6 +50,47 @@ namespace Quickify.Api.Migrations
                     b.ToTable("IntakeResponses");
                 });
 
+            modelBuilder.Entity("Quickify.Api.Models.JobRating", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RateeId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("RaterId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Review")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Stars")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RateeId");
+
+                    b.HasIndex("RaterId");
+
+                    b.HasIndex("RequestId", "RaterId")
+                        .IsUnique();
+
+                    b.ToTable("JobRatings");
+                });
+
             modelBuilder.Entity("Quickify.Api.Models.ProviderCategory", b =>
                 {
                     b.Property<string>("ProviderId")
@@ -497,6 +538,33 @@ namespace Quickify.Api.Migrations
                         .HasForeignKey("RequestId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Request");
+                });
+
+            modelBuilder.Entity("Quickify.Api.Models.JobRating", b =>
+                {
+                    b.HasOne("Quickify.Api.Models.User", "Ratee")
+                        .WithMany()
+                        .HasForeignKey("RateeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Quickify.Api.Models.User", "Rater")
+                        .WithMany()
+                        .HasForeignKey("RaterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Quickify.Api.Models.ServiceRequest", "Request")
+                        .WithMany()
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Ratee");
+
+                    b.Navigation("Rater");
 
                     b.Navigation("Request");
                 });
