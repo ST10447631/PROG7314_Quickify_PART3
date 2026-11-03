@@ -73,6 +73,10 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.play.services.auth)
+    // Credential Manager (replaces the deprecated GoogleSignIn API)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
 
     // Maps (MapLibre GL + OpenStreetMap raster tiles)
     implementation(libs.maplibre.android)
