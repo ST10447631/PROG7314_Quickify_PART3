@@ -126,7 +126,8 @@
     <string name="confirm_time_suggest">Suggest another time</string>
 
     <!-- Booking confirmed -->
-    <string name="booked_heading">Booked — %1$s arrives %2$s at %3$s</string>
+    <string name="booked_title">Booking confirmed</string>
+    <string name="booked_subheading">%1$s arrives %2$s at %3$s</string>
     <string name="booked_day_today">today</string>
     <string name="booked_day_tomorrow">tomorrow</string>
     <string name="booked_day_on">on %1$s</string>
@@ -233,6 +234,7 @@
     <string name="booked_cancelling">Cancelling…</string>
     <string name="booked_cancelled_toast">Booking cancelled</string>
     <string name="booked_phone_unavailable">Phone number not available yet</string>
+    <string name="booked_phone_label">Call the provider</string>
     <string name="booked_address_unavailable">Address not available yet</string>
     <string name="track_call_unavailable">Your provider\'s number will appear here once it\'s available.</string>
     <!-- Sent to the API as the cancel reason (3-60 characters), so keep these short. -->
