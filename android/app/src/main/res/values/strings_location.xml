@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Confirm-location screen: shown in the address card when there is no real address to display.
+         These replace the old hardcoded "12 Sample Street" placeholder. -->
+    <string name="location_address_missing_title">No address saved yet</string>
+    <string name="location_address_missing_message">Add your home address in Settings so providers know where to quote. Tap here to open Settings.</string>
+    <string name="location_address_failed_title">Could not load your address</string>
+    <string name="location_address_failed_message">Please tap here to try again.</string>
+</resources>
