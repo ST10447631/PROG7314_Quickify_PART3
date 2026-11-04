@@ -91,7 +91,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
                 tag,
                 "Send request tapped: category=${category.displayName}, body=$requestBody, photos=$photoCount"
             )
-            viewModel.submit(requestBody)
+            viewModel.submit(requestBody, category.displayName)
         }
 
         lifecycleScope.launch {
@@ -114,6 +114,17 @@ class ConfirmLocationActivity : AppCompatActivity() {
                                         RequestSentActivity.createIntent(this@ConfirmLocationActivity, urgency)
                                     )
                                 )
+                            }
+                            SendState.Queued -> {
+                                // Saved locally with no network. The "Request sent"
+                                // confirmation is skipped on purpose - it hasn't been
+                                // sent. Home shows it as waiting until the queue drains.
+                                Log.d(tag, "No network - request queued, going home")
+                                startActivity(
+                                    Intent(this@ConfirmLocationActivity, CustomerHomeActivity::class.java)
+                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                                )
+                                finish()
                             }
                         }
                     }
