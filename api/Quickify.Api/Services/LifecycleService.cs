@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Quickify.Api.Data;
 using Quickify.Api.Dtos;
 using Quickify.Api.Models;
@@ -16,11 +16,16 @@ public class LifecycleService : ILifecycleService
     private const string NotFoundMessage = "Request not found.";
 
     private readonly QuickifyDbContext _db;
+    private readonly IReliabilityService _reliability;
     private readonly ILogger<LifecycleService> _logger;
 
-    public LifecycleService(QuickifyDbContext db, ILogger<LifecycleService> logger)
+    public LifecycleService(
+        QuickifyDbContext db,
+        IReliabilityService reliability,
+        ILogger<LifecycleService> logger)
     {
         _db = db;
+        _reliability = reliability;
         _logger = logger;
     }
 
@@ -106,11 +111,12 @@ public class LifecycleService : ILifecycleService
         request.Status = RequestStatus.Completed;
         request.CompletedAt = DateTime.UtcNow;
 
-        // Reliability signal used for tiering (full tier recalculation is a POE feature)
-        var profile = request.Quotes.FirstOrDefault(q => q.Id == request.AcceptedQuoteId)?.Provider.ProviderProfile;
-        if (profile is not null) profile.CompletedJobCount += 1;
-
         await _db.SaveChangesAsync(ct);
+
+        // The completed count and the tier are both derived from history by the
+        // reliability service, so nothing is incremented by hand here - two writers
+        // on one field is how counts drift out of step with the data.
+        await _reliability.RecalculateAsync(uid, ct);
 
         _logger.LogInformation("Request {RequestId} completed by provider {ProviderId}", requestId, uid);
         return Respond(request, uid);
@@ -133,7 +139,13 @@ public class LifecycleService : ILifecycleService
             return ServiceResult<LifecycleResponse>.Conflict($"This request is already {request.Status}.");
         }
 
+        var acceptedProviderId = AcceptedProviderId(request);
+
         request.Status = RequestStatus.Cancelled;
+
+        // Recorded, not just logged: a provider abandoning a job they won counts
+        // against their tier, and a customer cancelling must not.
+        request.CancelledBy = uid;
 
         // Release any quotes still in play
         foreach (var quote in request.Quotes.Where(q => q.Status is QuoteStatus.Pending or QuoteStatus.Accepted))
@@ -142,6 +154,12 @@ public class LifecycleService : ILifecycleService
         }
 
         await _db.SaveChangesAsync(ct);
+
+        // Only a job that had been won affects anyone's standing.
+        if (acceptedProviderId is not null)
+        {
+            await _reliability.RecalculateAsync(acceptedProviderId, ct);
+        }
 
         _logger.LogInformation("Request {RequestId} cancelled by {Party}: {Reason}",
             requestId, isCustomer ? "customer" : "provider", body.Reason);
