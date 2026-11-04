@@ -40,8 +40,13 @@ class RequestRoutingTest {
     }
 
     @Test
+    fun completed_requests_route_to_rating() {
+        assertEquals(RequestRoute.RATE_JOB, step(RequestStatus.COMPLETED).route())
+        assertTrue(RequestRoute.RATE_JOB.needsAcceptedQuote)
+    }
+
+    @Test
     fun finished_or_unknown_requests_have_no_route() {
-        assertNull(step(RequestStatus.COMPLETED).route())
         assertNull(RequestProgress.Cancelled.route())
         assertNull(RequestProgress.Expired.route())
         assertNull((null as RequestProgress?).route())

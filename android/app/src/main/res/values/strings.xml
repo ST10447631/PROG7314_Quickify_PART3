@@ -17,7 +17,6 @@
     <string name="role_need_help_desc">Request plumbers, electricians and other trades near you</string>
     <string name="role_provider_title">I provide services</string>
     <string name="role_provider_desc">Receive nearby job requests and send quotes</string>
-    <string name="role_coming_soon">Coming soon</string>
 
     <!-- Customer home -->
     <string name="home_greeting_named">Hi, %1$s</string>
@@ -30,17 +29,6 @@
     <string name="home_active_title">Active request</string>
     <string name="home_active_empty_title">No active requests</string>
     <string name="home_active_empty_desc">When you request help, you can follow your callout here.</string>
-
-    <!-- Service categories (names mirror the backend seed; TODO: load from GET /categories) -->
-    <string name="category_plumbing">Plumbing</string>
-    <string name="category_electrical">Electrical</string>
-    <string name="category_locksmith">Locksmith</string>
-    <string name="category_vehicle">Vehicle &amp; Roadside</string>
-    <string name="category_aircon">Aircon &amp; Refrigeration</string>
-    <string name="category_security">Alarm &amp; Security</string>
-    <string name="category_gas">Gas</string>
-    <string name="category_handyman">Handyman</string>
-    <string name="category_painting">Painting</string>
 
     <!-- New request: category selection -->
     <string name="category_step_label">New request — Step 1 of 4</string>
@@ -86,6 +74,7 @@
     <string name="quote_distance">%1$.1f km away</string>
     <string name="rating_value">%1$.1f</string>
     <string name="rating_description">Rated %1$.1f out of 5</string>
+    <string name="rating_new_provider">New provider</string>
     <string name="tier_bronze">Bronze</string>
     <string name="tier_silver">Silver</string>
     <string name="tier_gold">Gold</string>
@@ -108,7 +97,6 @@
     <!-- Confirm callout time -->
     <string name="confirm_time_title">Confirm callout time</string>
     <string name="confirm_time_price_label">Accepted price</string>
-    <string name="confirm_time_proposed_by">%1$s proposed</string>
     <string name="confirm_time_day_time">%1$s, %2$s</string>
     <string name="confirm_time_today">Today</string>
     <string name="confirm_time_tomorrow">Tomorrow</string>
@@ -120,13 +108,15 @@
         <item quantity="one">in about %d hour</item>
         <item quantity="other">in about %d hours</item>
     </plurals>
-    <string name="confirm_time_privacy">Your address and contact number are only shared once the time is confirmed.</string>
+    <string name="request_summary_title">About this job</string>
+    <string name="confirm_time_next_title">What happens next</string>
+    <string name="confirm_time_next_message">Confirming shares your address and contact number with %1$s so they can reach you.</string>
     <string name="confirm_time_confirm">Confirm %1$s</string>
     <string name="confirm_time_suggest">Suggest another time</string>
-    <string name="confirm_time_suggestions_remaining">%1$d of %2$d suggestions remaining</string>
 
     <!-- Booking confirmed -->
-    <string name="booked_heading">Booked — %1$s arrives %2$s at %3$s</string>
+    <string name="booked_title">Booking confirmed</string>
+    <string name="booked_subheading">%1$s arrives %2$s at %3$s</string>
     <string name="booked_day_today">today</string>
     <string name="booked_day_tomorrow">tomorrow</string>
     <string name="booked_day_on">on %1$s</string>
@@ -137,12 +127,9 @@
     <string name="booked_cancel">Cancel booking</string>
 
     <!-- Live tracking -->
-    <string name="track_eta_badge">%1$d min away</string>
     <string name="track_truck_description">Provider\'s vehicle</string>
     <string name="track_call">Call</string>
     <string name="track_message">Message</string>
-    <string name="track_status_confirmed">Confirmed — %1$s</string>
-    <string name="track_status_en_route">En route — %1$d min away</string>
 
     <!-- Rate the job -->
     <string name="rate_heading">Job complete — How did %1$s do?</string>
@@ -158,7 +145,6 @@
     <string name="nav_requests">Requests</string>
     <string name="nav_account">Account</string>
     <string name="nav_coming_soon">Soon</string>
-    <string name="nav_requests_description">Requests, coming soon</string>
 
     <!-- Account -->
     <string name="account_title">Account</string>
@@ -233,6 +219,7 @@
     <string name="booked_cancelling">Cancelling…</string>
     <string name="booked_cancelled_toast">Booking cancelled</string>
     <string name="booked_phone_unavailable">Phone number not available yet</string>
+    <string name="booked_phone_label">Call the provider</string>
     <string name="booked_address_unavailable">Address not available yet</string>
     <string name="track_call_unavailable">Your provider\'s number will appear here once it\'s available.</string>
     <!-- Sent to the API as the cancel reason (3-60 characters), so keep these short. -->
@@ -247,6 +234,7 @@
     <string name="requests_loading">Loading your requests…</string>
     <string name="requests_empty_title">No requests yet</string>
     <string name="requests_empty_message">When you ask for help, your requests will show up here.</string>
+    <string name="requests_empty_action">Make a request</string>
     <string name="requests_meta">%1$s · %2$s</string>
     <string name="status_cancelled">Cancelled</string>
     <string name="status_expired">Expired</string>
@@ -262,6 +250,7 @@
     <string name="request_action_awaiting_quotes">Check for quotes</string>
     <string name="request_action_view_quotes">Compare quotes</string>
     <string name="request_action_confirm_time">Confirm callout time</string>
+    <string name="request_action_rate_job">Rate this job</string>
     <string name="request_action_booking">View booking</string>
     <string name="request_action_tracking">Track provider</string>
     <string name="request_action_opening">Opening…</string>
