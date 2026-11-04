@@ -17,7 +17,6 @@
     <string name="role_need_help_desc">Request plumbers, electricians and other trades near you</string>
     <string name="role_provider_title">I provide services</string>
     <string name="role_provider_desc">Receive nearby job requests and send quotes</string>
-    <string name="role_coming_soon">Coming soon</string>
 
     <!-- Customer home -->
     <string name="home_greeting_named">Hi, %1$s</string>
@@ -30,17 +29,6 @@
     <string name="home_active_title">Active request</string>
     <string name="home_active_empty_title">No active requests</string>
     <string name="home_active_empty_desc">When you request help, you can follow your callout here.</string>
-
-    <!-- Service categories (names mirror the backend seed; TODO: load from GET /categories) -->
-    <string name="category_plumbing">Plumbing</string>
-    <string name="category_electrical">Electrical</string>
-    <string name="category_locksmith">Locksmith</string>
-    <string name="category_vehicle">Vehicle &amp; Roadside</string>
-    <string name="category_aircon">Aircon &amp; Refrigeration</string>
-    <string name="category_security">Alarm &amp; Security</string>
-    <string name="category_gas">Gas</string>
-    <string name="category_handyman">Handyman</string>
-    <string name="category_painting">Painting</string>
 
     <!-- New request: category selection -->
     <string name="category_step_label">New request — Step 1 of 4</string>
@@ -157,7 +145,6 @@
     <string name="nav_requests">Requests</string>
     <string name="nav_account">Account</string>
     <string name="nav_coming_soon">Soon</string>
-    <string name="nav_requests_description">Requests, coming soon</string>
 
     <!-- Account -->
     <string name="account_title">Account</string>
