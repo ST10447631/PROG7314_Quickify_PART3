@@ -30,6 +30,7 @@ import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
 import com.quickify.app.ui.common.applySelectedStyle
 import com.quickify.app.ui.location.ConfirmLocationActivity
+import com.quickify.app.ui.common.setupBackButton
 
 class RequestIntakeActivity : AppCompatActivity() {
 
@@ -67,6 +68,7 @@ class RequestIntakeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_request_intake)
+        setupBackButton()
         Log.d(tag, "onCreate")
 
         val category = intent.getCategoryExtra(EXTRA_CATEGORY)

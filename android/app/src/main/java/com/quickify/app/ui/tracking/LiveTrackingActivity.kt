@@ -38,6 +38,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import javax.inject.Inject
+import com.quickify.app.ui.common.setupBackButton
 
 @AndroidEntryPoint
 class LiveTrackingActivity : AppCompatActivity() {
@@ -58,6 +59,7 @@ class LiveTrackingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_live_tracking)
+        setupBackButton()
         Log.d(tag, "onCreate")
 
         val quote = intent.getQuoteExtra(EXTRA_QUOTE)
