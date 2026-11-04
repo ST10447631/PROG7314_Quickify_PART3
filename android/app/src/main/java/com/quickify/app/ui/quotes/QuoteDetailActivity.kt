@@ -18,6 +18,9 @@ import com.quickify.app.R
 import com.quickify.app.data.AcceptOutcome
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.QuoteRepository
+import com.quickify.app.data.RequestRepository
+import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.common.RequestSummaryView
 import com.quickify.app.ui.common.setupBackButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
@@ -33,10 +36,14 @@ class QuoteDetailActivity : AppCompatActivity() {
     @Inject
     lateinit var quoteRepository: QuoteRepository
 
+    @Inject
+    lateinit var requestRepository: RequestRepository
+
     private lateinit var btnAccept: MaterialButton
     private lateinit var progress: View
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
+    private lateinit var requestSummary: RequestSummaryView
     private var acceptJob: Job? = null
 
     private val revealSlowHint = Runnable {
@@ -61,6 +68,9 @@ class QuoteDetailActivity : AppCompatActivity() {
         applyWindowInsets()
         showQuote(quote)
 
+        requestSummary = RequestSummaryView(findViewById(R.id.sectionRequestSummary))
+        loadRequestSummary(quote.requestId)
+
         btnAccept = findViewById(R.id.btnAcceptQuote)
         progress = findViewById(R.id.progressAccept)
         statusTitle = findViewById(R.id.tvAcceptStatusTitle)
@@ -79,6 +89,23 @@ class QuoteDetailActivity : AppCompatActivity() {
     override fun onDestroy() {
         if (::btnAccept.isInitialized) btnAccept.removeCallbacks(revealSlowHint)
         super.onDestroy()
+    }
+
+    private fun loadRequestSummary(requestId: String) {
+        lifecycleScope.launch {
+            requestRepository.getRequestDetail(requestId)
+                .onSuccess { detail ->
+                    requestSummary.bind(
+                        categoryName = detail.category.displayName,
+                        descriptionText = detail.description,
+                        urgencyLabel = detail.urgency?.let { getString(it.labelRes) }
+                    )
+                }
+                .onFailure {
+                    Log.w(tag, "Could not load request $requestId for the job summary", it)
+                    requestSummary.hide()
+                }
+        }
     }
 
     private fun acceptQuote(quote: Quote) {
@@ -163,8 +190,14 @@ class QuoteDetailActivity : AppCompatActivity() {
         val jobs = quote.completedJobCount.takeIf { it > 0 }
             ?.let { resources.getQuantityString(R.plurals.quote_jobs_completed, it, it) }
         val distance = quote.distanceKm?.let { getString(R.string.quote_distance, it) }
-        val shown = listOfNotNull(if (hasRating) getString(R.string.rating_value, quote.rating) else null, jobs, distance)
-        val spoken = listOfNotNull(if (hasRating) getString(R.string.rating_description, quote.rating) else null, jobs, distance)
+        val ratingShown =
+            if (hasRating) getString(R.string.rating_value, quote.rating)
+            else getString(R.string.rating_new_provider)
+        val ratingSpoken =
+            if (hasRating) getString(R.string.rating_description, quote.rating)
+            else getString(R.string.rating_new_provider)
+        val shown = listOfNotNull(ratingShown, jobs, distance)
+        val spoken = listOfNotNull(ratingSpoken, jobs, distance)
         findViewById<View>(R.id.ivDetailStar).visibility = if (hasRating) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.tvDetailSummary).apply {
             visibility = if (shown.isEmpty()) View.GONE else View.VISIBLE

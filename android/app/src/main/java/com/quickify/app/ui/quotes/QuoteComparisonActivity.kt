@@ -19,6 +19,7 @@ import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
+import com.quickify.app.ui.common.EmptyStateView
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.setupBackButton
 import dagger.hilt.android.AndroidEntryPoint
@@ -36,6 +37,7 @@ class QuoteComparisonActivity : AppCompatActivity() {
     lateinit var quoteRepository: QuoteRepository
 
     private lateinit var loadState: LoadStateView
+    private lateinit var empty: EmptyStateView
     private lateinit var requestId: String
     private var loadJob: Job? = null
 
@@ -61,6 +63,13 @@ class QuoteComparisonActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvQuotesSubtitle).text =
             getString(R.string.quotes_subtitle, category.displayName, suburb)
         loadState = LoadStateView(findViewById(R.id.quotesLoadState)) { loadQuotes() }
+        empty = EmptyStateView(findViewById(R.id.quotesEmpty)).apply {
+            bind(
+                iconRes = R.drawable.ic_document,
+                titleRes = R.string.quotes_empty_title,
+                messageRes = R.string.quotes_empty_message
+            )
+        }
 
         loadQuotes()
     }
@@ -74,7 +83,7 @@ class QuoteComparisonActivity : AppCompatActivity() {
         loadJob?.cancel()
         findViewById<TextView>(R.id.tvQuotesTitle).setText(R.string.quotes_heading)
         findViewById<View>(R.id.quotesScroll).visibility = View.GONE
-        findViewById<View>(R.id.quotesEmpty).visibility = View.GONE
+        empty.hide()
         loadState.showLoading(R.string.quotes_loading)
         loadJob = lifecycleScope.launch {
             quoteRepository.getQuotes(requestId)
@@ -87,7 +96,7 @@ class QuoteComparisonActivity : AppCompatActivity() {
     }
 
     private fun showEmpty() {
-        findViewById<View>(R.id.quotesEmpty).visibility = View.VISIBLE
+        empty.show()
     }
 
     private fun showQuotes(quotes: List<Quote>) {
@@ -120,12 +129,9 @@ class QuoteComparisonActivity : AppCompatActivity() {
             card.findViewById<TextView>(R.id.tvQuoteBusiness).text = quote.businessName
             card.findViewById<TextView>(R.id.tvQuotePrice).text =
                 getString(R.string.quote_price, priceFormat.format(quote.amount))
-            val hasRating = quote.rating > 0f
-            card.findViewById<View>(R.id.ivQuoteStar).visibility = if (hasRating) View.VISIBLE else View.GONE
-            card.findViewById<TextView>(R.id.tvQuoteRating).apply {
-                visibility = if (hasRating) View.VISIBLE else View.GONE
-                if (hasRating) showRating(quote.rating)
-            }
+            card.findViewById<View>(R.id.ivQuoteStar).visibility =
+                if (quote.rating > 0f) View.VISIBLE else View.GONE
+            card.findViewById<TextView>(R.id.tvQuoteRating).showRatingOrNewProvider(quote.rating)
             card.findViewById<TextView>(R.id.badgeQuoteTier).apply {
                 setText(quote.tier.labelRes)
                 styleAsTierBadge(quote.tier)

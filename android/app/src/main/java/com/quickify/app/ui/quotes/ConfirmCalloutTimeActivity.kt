@@ -18,7 +18,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
 import com.quickify.app.data.LoadError
+import com.quickify.app.data.RequestRepository
 import com.quickify.app.ui.booking.BookingConfirmedActivity
+import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.common.RequestSummaryView
 import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.common.setupBackButton
 import com.quickify.app.ui.common.titleRes
@@ -29,11 +32,15 @@ import java.time.Duration
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ConfirmCalloutTimeActivity : AppCompatActivity() {
 
     private val tag = "ConfirmCalloutTimeActivity"
+
+    @Inject
+    lateinit var requestRepository: RequestRepository
 
     private val viewModel: ConfirmCalloutTimeViewModel by viewModels()
 
@@ -43,19 +50,16 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
     private lateinit var proposedTime: String
+    private lateinit var requestSummary: RequestSummaryView
 
     private val revealSlowHint = Runnable {
         statusMessage.setText(R.string.load_slow_hint)
         statusMessage.visibility = View.VISIBLE
     }
 
-    private val proposerName = "Sipho"
     private val proposedAt: LocalDateTime = LocalDateTime.now().plusMinutes(40).let { time ->
         time.truncatedTo(ChronoUnit.MINUTES).plusMinutes((5 - time.minute % 5) % 5L)
     }
-
-    private val maxSuggestions = 3
-    private val suggestionsRemaining = 2
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,11 +86,13 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvCalloutProvider).text = quote.businessName
         findViewById<TextView>(R.id.tvCalloutPrice).text = price
-        findViewById<TextView>(R.id.tvProposedBy).text = getString(R.string.confirm_time_proposed_by, proposerName)
         findViewById<TextView>(R.id.tvProposedTime).text = proposedTime
         findViewById<TextView>(R.id.tvProposedRelative).text = relativeTime(proposedAt)
-        findViewById<TextView>(R.id.tvSuggestionsRemaining).text =
-            getString(R.string.confirm_time_suggestions_remaining, suggestionsRemaining, maxSuggestions)
+        findViewById<TextView>(R.id.tvCalloutNext).text =
+            getString(R.string.confirm_time_next_message, quote.businessName)
+
+        requestSummary = RequestSummaryView(findViewById(R.id.sectionRequestSummary))
+        loadRequestSummary(quote.requestId)
 
         btnConfirm = findViewById(R.id.btnConfirmTime)
         btnSuggest = findViewById(R.id.btnSuggestTime)
@@ -98,13 +104,13 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
             Log.d(
                 tag,
                 "Confirm tapped: ${quote.businessName} (${quote.id}), amount=R${quote.amount}, " +
-                    "proposedBy=$proposerName, time=$proposedAt"
+                    "time=$proposedAt"
             )
             viewModel.confirm(quote.requestId, proposedAt)
         }
 
         btnSuggest.setOnClickListener {
-            Log.d(tag, "Suggest another time tapped ($suggestionsRemaining of $maxSuggestions remaining)")
+            Log.d(tag, "Suggest another time tapped")
             // TODO: let the customer propose a different time and count it against the cap.
         }
 
@@ -134,6 +140,23 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+    private fun loadRequestSummary(requestId: String) {
+        lifecycleScope.launch {
+            requestRepository.getRequestDetail(requestId)
+                .onSuccess { detail ->
+                    requestSummary.bind(
+                        categoryName = detail.category.displayName,
+                        descriptionText = detail.description,
+                        urgencyLabel = detail.urgency?.let { getString(it.labelRes) }
+                    )
+                }
+                .onFailure {
+                    Log.w(tag, "Could not load request $requestId for the job summary", it)
+                    requestSummary.hide()
+                }
+        }
+    }
+
     private fun renderIdle() {
         btnConfirm.removeCallbacks(revealSlowHint)
         progress.visibility = View.GONE
@@ -141,7 +164,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         statusMessage.visibility = View.GONE
         btnConfirm.isEnabled = true
         btnConfirm.text = getString(R.string.confirm_time_confirm, proposedTime)
-        btnSuggest.isEnabled = suggestionsRemaining > 0
+        btnSuggest.isEnabled = true
     }
 
     private fun renderConfirming() {
