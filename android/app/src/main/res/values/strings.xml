@@ -138,12 +138,9 @@
     <string name="booked_cancel">Cancel booking</string>
 
     <!-- Live tracking -->
-    <string name="track_eta_badge">%1$d min away</string>
     <string name="track_truck_description">Provider\'s vehicle</string>
     <string name="track_call">Call</string>
     <string name="track_message">Message</string>
-    <string name="track_status_confirmed">Confirmed — %1$s</string>
-    <string name="track_status_en_route">En route — %1$d min away</string>
 
     <!-- Rate the job -->
     <string name="rate_heading">Job complete — How did %1$s do?</string>
