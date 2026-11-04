@@ -33,6 +33,7 @@ import com.quickify.app.ui.request.toDto
 import com.quickify.app.ui.sent.RequestSentActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import com.quickify.app.ui.settings.SettingsActivity
 
 @AndroidEntryPoint
 class ConfirmLocationActivity : AppCompatActivity() {
@@ -133,37 +134,59 @@ class ConfirmLocationActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Coming back from Settings after adding an address (or after a failed load): try again.
+        // The ViewModel ignores this while loading or when an address is already showing.
+        viewModel.refreshAddress()
+    }
+
     override fun onDestroy() {
         if (::btnSend.isInitialized) btnSend.removeCallbacks(revealSlowHint)
         super.onDestroy()
     }
 
     private fun renderAddress(state: AddressState) {
+        val card = findViewById<View>(R.id.cardHomeAddress)
         val label = findViewById<TextView>(R.id.tvAddressLabel)
         val address = findViewById<TextView>(R.id.tvAddress)
         val map = findViewById<LocationMapView>(R.id.mapLocation)
+
+        // The card is only tappable when there is something to do (open Settings, or retry).
+        // setOnClickListener(null) still leaves the view clickable, so switch that off explicitly.
+        card.setOnClickListener(null)
+        card.isClickable = false
+
         when (state) {
             AddressState.Loading -> {
                 label.visibility = View.INVISIBLE
                 address.setText(R.string.location_address_loading)
             }
             is AddressState.Saved -> {
-                label.visibility = View.VISIBLE
+                // The label is optional on the server: hide the line if it is blank rather than inventing one.
                 label.text = state.label
+                label.visibility = if (state.label.isBlank()) View.GONE else View.VISIBLE
                 address.text = state.address
                 // Providers only ever see the address rounded to ~1.1 km, so the map shows the same.
                 val location = state.location
                 if (location != null) map.showLocation(location.approximate(), precisionRing = true) else map.showUnavailable()
             }
-            AddressState.Placeholder -> {
-                // TODO: placeholder shown until GET /api/v1/users/me exists and returns the customer's
-                //  default address (label Home / Work / Other, plus the address); see UserRepository.
+            AddressState.NotSet -> {
                 label.visibility = View.VISIBLE
-                label.setText(R.string.location_home_label)
-                address.text = PLACEHOLDER_HOME_ADDRESS
+                label.setText(R.string.location_address_missing_title)
+                address.setText(R.string.location_address_missing_message)
                 map.showUnavailable()
+                card.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+            }
+            AddressState.Failed -> {
+                label.visibility = View.VISIBLE
+                label.setText(R.string.location_address_failed_title)
+                address.setText(R.string.location_address_failed_message)
+                map.showUnavailable()
+                card.setOnClickListener { viewModel.refreshAddress() }
             }
         }
+        updateSendEnabled()
     }
 
     private fun renderIdle() {
@@ -171,8 +194,17 @@ class ConfirmLocationActivity : AppCompatActivity() {
         progress.visibility = View.GONE
         statusTitle.visibility = View.GONE
         statusMessage.visibility = View.GONE
-        btnSend.isEnabled = true
+        updateSendEnabled()
         btnSend.setText(R.string.location_send_request)
+    }
+
+    // Send is blocked only when the server has confirmed there is no saved address, or while a send is
+    // already in flight. A failed address load does NOT block it: the request body has no address (the
+    // server uses the profile one), and Kaveer's offline queue will need to send from this screen with no network.
+    // Both states live in the ViewModel, so read them there instead of keeping copies in the Activity.
+    private fun updateSendEnabled() {
+        btnSend.isEnabled = viewModel.address.value !is AddressState.NotSet &&
+                viewModel.sendState.value !is SendState.Sending
     }
 
     private fun renderSending() {
@@ -226,8 +258,6 @@ class ConfirmLocationActivity : AppCompatActivity() {
         private const val EXTRA_INTAKE_ANSWERS = "extra_intake_answers"
         private const val SLOW_HINT_DELAY_MS = 6_000L
 
-        // TODO: placeholder only, see the address TODO in renderAddress.
-        const val PLACEHOLDER_HOME_ADDRESS = "12 Sample Street, Sandton, Johannesburg"
 
         fun createIntent(
             context: Context,

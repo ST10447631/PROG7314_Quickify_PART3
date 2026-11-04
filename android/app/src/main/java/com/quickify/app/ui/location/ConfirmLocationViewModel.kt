@@ -30,13 +30,17 @@ sealed interface AddressState {
     data object Loading : AddressState
     data class Saved(val label: String, val address: String, val location: GeoPoint?) : AddressState
 
-    data object Placeholder : AddressState
+    /** The call worked, but the user has not saved an address yet. */
+    data object NotSet : AddressState
+
+    /** The call itself failed (no network, server error). */
+    data object Failed : AddressState
 }
 
 @HiltViewModel
 class ConfirmLocationViewModel @Inject constructor(
     private val requestRepository: RequestRepository,
-    userRepository: UserRepository
+    private val userRepository: UserRepository
 ) : ViewModel() {
 
     private val _sendState = MutableStateFlow<SendState>(SendState.Idle)
@@ -46,19 +50,39 @@ class ConfirmLocationViewModel @Inject constructor(
     val address: StateFlow<AddressState> = _address.asStateFlow()
 
     init {
+        loadAddress()
+    }
+
+    private fun loadAddress() {
+        _address.value = AddressState.Loading
         viewModelScope.launch {
-            _address.value = userRepository.getDefaultAddress()
-                ?.let { AddressState.Saved(it.label, it.address, it.location) }
-                ?: AddressState.Placeholder
+            _address.value = userRepository.getDefaultAddress().fold(
+                onSuccess = { saved ->
+                    if (saved == null) AddressState.NotSet
+                    else AddressState.Saved(saved.label, saved.address, saved.location)
+                },
+                onFailure = { AddressState.Failed }
+            )
         }
     }
 
+    /**
+     * Reload only when there is nothing real on screen yet. Called from onResume (so coming back
+     * from Settings after adding an address works) and from tapping the card after a failure.
+     * Does nothing while loading or when an address is already showing.
+     */
+    fun refreshAddress() {
+        val current = _address.value
+        if (current is AddressState.NotSet || current is AddressState.Failed) loadAddress()
+    }
+
     fun submit(body: CreateServiceRequestBody, categoryName: String) {
+        // The server has confirmed there is no address, so a request could not be matched to providers.
+        if (_address.value is AddressState.NotSet) return
         if (_sendState.value is SendState.Sending ||
             _sendState.value is SendState.Sent ||
             _sendState.value is SendState.Queued
         ) return
-
         _sendState.value = SendState.Sending
         viewModelScope.launch {
             _sendState.value = requestRepository.createRequest(body, categoryName).fold(
