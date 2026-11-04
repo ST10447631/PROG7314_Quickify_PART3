@@ -79,8 +79,14 @@ class ProviderJobMappingTest {
         assertNull(job.customerPhone)
     }
 
+    /**
+     * Completed is kept as well as the in-flight statuses: the provider needs it as
+     * history, and needs to reach it to rate the customer, which is what releases the
+     * other side's rating under the double-blind rule. Cancelled and Expired still
+     * drop out - there is nothing for the provider to do with them.
+     */
     @Test
-    fun onlyActiveJobsAreKept() {
+    fun jobsTheProviderCanActOnOrRateAreKept() {
         val statuses = com.quickify.app.network.dto.RequestStatusDto.entries
         val kept = statuses.filter { ProviderJobResponse(requestId = "job-1", status = it).toProviderJob() != null }
 
@@ -88,10 +94,25 @@ class ProviderJobMappingTest {
             listOf(
                 com.quickify.app.network.dto.RequestStatusDto.ACCEPTED,
                 com.quickify.app.network.dto.RequestStatusDto.CONFIRMED,
-                com.quickify.app.network.dto.RequestStatusDto.EN_ROUTE
+                com.quickify.app.network.dto.RequestStatusDto.EN_ROUTE,
+                com.quickify.app.network.dto.RequestStatusDto.COMPLETED
             ),
             kept
         )
+    }
+
+    @Test
+    fun aCompletedJobMapsThroughSoItStaysAsHistory() {
+        val job = ProviderJobResponse(
+            requestId = "job-9",
+            status = com.quickify.app.network.dto.RequestStatusDto.COMPLETED,
+            categoryName = "Plumbing",
+            customerFirstName = "Thabo"
+        ).toProviderJob()
+
+        assertNotNull(job)
+        assertEquals(RequestStatus.COMPLETED, job!!.status)
+        assertEquals("Thabo", job.customerFirstName)
     }
 
     @Test

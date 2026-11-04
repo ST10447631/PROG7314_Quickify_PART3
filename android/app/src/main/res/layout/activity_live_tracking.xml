@@ -29,6 +29,14 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp">
+
+                <include layout="@layout/view_back_button" />
+            </FrameLayout>
+
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"

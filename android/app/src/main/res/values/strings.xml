@@ -150,6 +150,7 @@
     <string name="rate_review_hint">Add a review to help other customers…</string>
     <string name="rate_double_blind_note">Your review stays hidden until both you and the provider have rated.</string>
     <string name="rate_submit">Submit rating</string>
+    <string name="rate_submitting">Sending your rating…</string>
     <string name="rate_skip">Skip for now</string>
 
     <!-- Bottom navigation -->
@@ -271,6 +272,11 @@
     <string name="location_map_description">Map of your approximate location</string>
     <string name="track_map_description">Map showing where the callout will take place</string>
     <string name="provider_jobs_title">Your jobs</string>
+    <string name="provider_jobs_active_heading">Active</string>
+    <string name="provider_jobs_completed_heading">Completed</string>
+    <string name="provider_job_action_rate">Rate the customer</string>
+    <string name="provider_job_rate_fallback_name">the customer</string>
+    <string name="rate_double_blind_note_provider">Your review stays hidden until both you and the customer have rated.</string>
     <string name="provider_jobs_loading">Loading your jobs…</string>
     <string name="provider_jobs_empty_title">No confirmed jobs</string>
     <string name="provider_jobs_empty_message">Jobs you win and the customer confirms will show up here.</string>
