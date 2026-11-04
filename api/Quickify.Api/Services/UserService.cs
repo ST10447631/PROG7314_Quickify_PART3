@@ -145,7 +145,7 @@ public class UserService : IUserService
         if (request.JobAlertsEnabled is not null) user.JobAlertsEnabled = request.JobAlertsEnabled.Value;
         if (request.MarketingNotificationsEnabled is not null) user.MarketingNotificationsEnabled = request.MarketingNotificationsEnabled.Value;
         if (request.BiometricEnabled is not null) user.BiometricEnabled = request.BiometricEnabled.Value;
-
+if (request.FcmToken is not null) user.FcmToken = request.FcmToken.Trim();
         await _db.SaveChangesAsync(ct);
         _logger.LogInformation("Settings updated for user {UserId}", uid);
 
