@@ -2,6 +2,7 @@ package com.quickify.app.ui.location
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.quickify.app.data.CreateRequestOutcome
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.RequestRepository
 import com.quickify.app.data.UserRepository
@@ -20,6 +21,9 @@ sealed interface SendState {
     data object Sending : SendState
     data class Failed(val error: LoadError) : SendState
     data class Sent(val requestId: String) : SendState
+
+    /** Saved on the device with no network; it will be sent when one returns. */
+    data object Queued : SendState
 }
 
 sealed interface AddressState {
@@ -49,12 +53,21 @@ class ConfirmLocationViewModel @Inject constructor(
         }
     }
 
-    fun submit(body: CreateServiceRequestBody) {
-        if (_sendState.value is SendState.Sending || _sendState.value is SendState.Sent) return
+    fun submit(body: CreateServiceRequestBody, categoryName: String) {
+        if (_sendState.value is SendState.Sending ||
+            _sendState.value is SendState.Sent ||
+            _sendState.value is SendState.Queued
+        ) return
+
         _sendState.value = SendState.Sending
         viewModelScope.launch {
-            _sendState.value = requestRepository.createRequest(body).fold(
-                onSuccess = { SendState.Sent(it) },
+            _sendState.value = requestRepository.createRequest(body, categoryName).fold(
+                onSuccess = { outcome ->
+                    when (outcome) {
+                        is CreateRequestOutcome.Sent -> SendState.Sent(outcome.requestId)
+                        is CreateRequestOutcome.Queued -> SendState.Queued
+                    }
+                },
                 onFailure = { SendState.Failed(it.toLoadError()) }
             )
         }
