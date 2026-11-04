@@ -161,12 +161,19 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp" />
 
-            <LinearLayout
-                android:id="@+id/privacyNote"
+            <TextView
+                style="@style/TextAppearance.Quickify.SectionLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_badge_soft"
+                android:layout_marginTop="28dp"
+                android:text="@string/confirm_time_next_title" />
+
+            <LinearLayout
+                android:id="@+id/calloutNextNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_info_box"
                 android:orientation="horizontal"
                 android:padding="16dp">
 
@@ -178,15 +185,15 @@
                     app:tint="@color/info_text" />
 
                 <TextView
-                    android:id="@+id/tvCalloutPrivacyNote"
+                    android:id="@+id/tvCalloutNext"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
-                    android:lineSpacingMultiplier="1.1"
-                    android:text="@string/confirm_time_privacy"
+                    android:lineSpacingMultiplier="1.15"
                     android:textColor="@color/info_text"
-                    android:textSize="15sp" />
+                    android:textSize="15sp"
+                    tools:text="Confirming shares your address and contact number with Swift Callout Co so they can reach you." />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
