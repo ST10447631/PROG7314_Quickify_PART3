@@ -41,6 +41,9 @@ public class User
 
     public bool BiometricEnabled { get; set; } = false;
 
+    public string? FcmToken { get; set; }
+
+
     // ---------- Default address (customer) ----------
 
     [MaxLength(20)]
