@@ -18,6 +18,9 @@ import com.quickify.app.R
 import com.quickify.app.data.AcceptOutcome
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.QuoteRepository
+import com.quickify.app.data.RequestRepository
+import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.common.RequestSummaryView
 import com.quickify.app.ui.common.setupBackButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
@@ -33,10 +36,14 @@ class QuoteDetailActivity : AppCompatActivity() {
     @Inject
     lateinit var quoteRepository: QuoteRepository
 
+    @Inject
+    lateinit var requestRepository: RequestRepository
+
     private lateinit var btnAccept: MaterialButton
     private lateinit var progress: View
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
+    private lateinit var requestSummary: RequestSummaryView
     private var acceptJob: Job? = null
 
     private val revealSlowHint = Runnable {
@@ -61,6 +68,9 @@ class QuoteDetailActivity : AppCompatActivity() {
         applyWindowInsets()
         showQuote(quote)
 
+        requestSummary = RequestSummaryView(findViewById(R.id.sectionRequestSummary))
+        loadRequestSummary(quote.requestId)
+
         btnAccept = findViewById(R.id.btnAcceptQuote)
         progress = findViewById(R.id.progressAccept)
         statusTitle = findViewById(R.id.tvAcceptStatusTitle)
@@ -79,6 +89,23 @@ class QuoteDetailActivity : AppCompatActivity() {
     override fun onDestroy() {
         if (::btnAccept.isInitialized) btnAccept.removeCallbacks(revealSlowHint)
         super.onDestroy()
+    }
+
+    private fun loadRequestSummary(requestId: String) {
+        lifecycleScope.launch {
+            requestRepository.getRequestDetail(requestId)
+                .onSuccess { detail ->
+                    requestSummary.bind(
+                        categoryName = detail.category.displayName,
+                        descriptionText = detail.description,
+                        urgencyLabel = detail.urgency?.let { getString(it.labelRes) }
+                    )
+                }
+                .onFailure {
+                    Log.w(tag, "Could not load request $requestId for the job summary", it)
+                    requestSummary.hide()
+                }
+        }
     }
 
     private fun acceptQuote(quote: Quote) {

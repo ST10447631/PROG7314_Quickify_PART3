@@ -18,7 +18,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
 import com.quickify.app.data.LoadError
+import com.quickify.app.data.RequestRepository
 import com.quickify.app.ui.booking.BookingConfirmedActivity
+import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.common.RequestSummaryView
 import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.common.setupBackButton
 import com.quickify.app.ui.common.titleRes
@@ -29,11 +32,15 @@ import java.time.Duration
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ConfirmCalloutTimeActivity : AppCompatActivity() {
 
     private val tag = "ConfirmCalloutTimeActivity"
+
+    @Inject
+    lateinit var requestRepository: RequestRepository
 
     private val viewModel: ConfirmCalloutTimeViewModel by viewModels()
 
@@ -43,6 +50,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
     private lateinit var proposedTime: String
+    private lateinit var requestSummary: RequestSummaryView
 
     private val revealSlowHint = Runnable {
         statusMessage.setText(R.string.load_slow_hint)
@@ -80,6 +88,9 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvCalloutPrice).text = price
         findViewById<TextView>(R.id.tvProposedTime).text = proposedTime
         findViewById<TextView>(R.id.tvProposedRelative).text = relativeTime(proposedAt)
+
+        requestSummary = RequestSummaryView(findViewById(R.id.sectionRequestSummary))
+        loadRequestSummary(quote.requestId)
 
         btnConfirm = findViewById(R.id.btnConfirmTime)
         btnSuggest = findViewById(R.id.btnSuggestTime)
@@ -125,6 +136,23 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
     override fun onDestroy() {
         if (::btnConfirm.isInitialized) btnConfirm.removeCallbacks(revealSlowHint)
         super.onDestroy()
+    }
+
+    private fun loadRequestSummary(requestId: String) {
+        lifecycleScope.launch {
+            requestRepository.getRequestDetail(requestId)
+                .onSuccess { detail ->
+                    requestSummary.bind(
+                        categoryName = detail.category.displayName,
+                        descriptionText = detail.description,
+                        urgencyLabel = detail.urgency?.let { getString(it.labelRes) }
+                    )
+                }
+                .onFailure {
+                    Log.w(tag, "Could not load request $requestId for the job summary", it)
+                    requestSummary.hide()
+                }
+        }
     }
 
     private fun renderIdle() {
