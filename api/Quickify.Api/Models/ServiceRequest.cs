@@ -57,6 +57,14 @@ public class ServiceRequest
 
     public DateTime? CompletedAt { get; set; }
 
+    /// <summary>
+    /// Who cancelled, when the request was cancelled. Recorded because a provider
+    /// abandoning a job they won counts against their reliability tier, while a
+    /// customer changing their mind says nothing about the provider.
+    /// </summary>
+    [MaxLength(128)]
+    public string? CancelledBy { get; set; }
+
     // ---------- Navigation ----------
 
     public User Customer { get; set; } = null!;
