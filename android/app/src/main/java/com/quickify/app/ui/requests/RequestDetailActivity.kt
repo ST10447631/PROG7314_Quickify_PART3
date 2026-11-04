@@ -28,6 +28,7 @@ import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.quotes.ConfirmCalloutTimeActivity
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.QuoteComparisonActivity
+import com.quickify.app.ui.rating.RateJobActivity
 import com.quickify.app.ui.tracking.LiveTrackingActivity
 import com.quickify.app.ui.common.StatusTimelineView
 import dagger.hilt.android.AndroidEntryPoint
@@ -225,6 +226,7 @@ class RequestDetailActivity : AppCompatActivity() {
         RequestRoute.TRACKING -> quote?.let {
             LiveTrackingActivity.createIntent(this, it, confirmedAt(detail), bookingDetails(detail))
         }
+        RequestRoute.RATE_JOB -> quote?.let { RateJobActivity.createIntent(this, it) }
     }
 
     private fun confirmedAt(detail: RequestDetail): LocalDateTime = detail.calloutLocalTime ?: LocalDateTime.now()
