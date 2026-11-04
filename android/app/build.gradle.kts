@@ -75,6 +75,7 @@ dependencies {
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.googleid)
+    implementation(libs.androidx.biometric)
 
     // Maps (MapLibre GL + OpenStreetMap raster tiles)
     implementation(libs.maplibre.android)
