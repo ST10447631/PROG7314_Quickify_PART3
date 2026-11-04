@@ -88,6 +88,8 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvCalloutPrice).text = price
         findViewById<TextView>(R.id.tvProposedTime).text = proposedTime
         findViewById<TextView>(R.id.tvProposedRelative).text = relativeTime(proposedAt)
+        findViewById<TextView>(R.id.tvCalloutNext).text =
+            getString(R.string.confirm_time_next_message, quote.businessName)
 
         requestSummary = RequestSummaryView(findViewById(R.id.sectionRequestSummary))
         loadRequestSummary(quote.requestId)

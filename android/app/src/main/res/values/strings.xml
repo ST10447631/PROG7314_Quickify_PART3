@@ -120,7 +120,8 @@
         <item quantity="other">in about %d hours</item>
     </plurals>
     <string name="request_summary_title">About this job</string>
-    <string name="confirm_time_privacy">Your address and contact number are only shared once the time is confirmed.</string>
+    <string name="confirm_time_next_title">What happens next</string>
+    <string name="confirm_time_next_message">Confirming shares your address and contact number with %1$s so they can reach you.</string>
     <string name="confirm_time_confirm">Confirm %1$s</string>
     <string name="confirm_time_suggest">Suggest another time</string>
 
