@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
+import com.quickify.app.ui.common.EmptyStateView
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.common.messageRes
@@ -38,7 +39,7 @@ class ProviderJobsActivity : AppCompatActivity() {
 
     private lateinit var loadState: LoadStateView
     private lateinit var scroll: View
-    private lateinit var empty: View
+    private lateinit var empty: EmptyStateView
     private lateinit var list: LinearLayout
     private lateinit var completedList: LinearLayout
     private lateinit var activeHeading: TextView
@@ -51,7 +52,13 @@ class ProviderJobsActivity : AppCompatActivity() {
         Log.d(tag, "onCreate")
 
         scroll = findViewById(R.id.providerJobsScroll)
-        empty = findViewById(R.id.providerJobsEmpty)
+        empty = EmptyStateView(findViewById(R.id.providerJobsEmpty)).apply {
+            bind(
+                iconRes = R.drawable.ic_build,
+                titleRes = R.string.provider_jobs_empty_title,
+                messageRes = R.string.provider_jobs_empty_message
+            )
+        }
         list = findViewById(R.id.providerJobList)
         completedList = findViewById(R.id.providerCompletedList)
         activeHeading = findViewById(R.id.tvActiveHeading)
@@ -77,18 +84,18 @@ class ProviderJobsActivity : AppCompatActivity() {
         when (state) {
             ProviderJobsUiState.Loading -> {
                 scroll.visibility = View.GONE
-                empty.visibility = View.GONE
+                empty.hide()
                 loadState.showLoading(R.string.provider_jobs_loading)
             }
             is ProviderJobsUiState.Failed -> {
                 scroll.visibility = View.GONE
-                empty.visibility = View.GONE
+                empty.hide()
                 loadState.showError(state.error)
             }
             is ProviderJobsUiState.Loaded -> {
                 loadState.hide()
                 val hasJobs = state.jobs.isNotEmpty()
-                empty.visibility = if (hasJobs) View.GONE else View.VISIBLE
+                if (hasJobs) empty.hide() else empty.show()
                 scroll.visibility = if (hasJobs) View.VISIBLE else View.GONE
                 populate(state)
             }

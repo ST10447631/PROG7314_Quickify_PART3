@@ -247,6 +247,7 @@
     <string name="requests_loading">Loading your requests…</string>
     <string name="requests_empty_title">No requests yet</string>
     <string name="requests_empty_message">When you ask for help, your requests will show up here.</string>
+    <string name="requests_empty_action">Make a request</string>
     <string name="requests_meta">%1$s · %2$s</string>
     <string name="status_cancelled">Cancelled</string>
     <string name="status_expired">Expired</string>
