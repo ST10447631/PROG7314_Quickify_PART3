@@ -129,12 +129,9 @@ class QuoteComparisonActivity : AppCompatActivity() {
             card.findViewById<TextView>(R.id.tvQuoteBusiness).text = quote.businessName
             card.findViewById<TextView>(R.id.tvQuotePrice).text =
                 getString(R.string.quote_price, priceFormat.format(quote.amount))
-            val hasRating = quote.rating > 0f
-            card.findViewById<View>(R.id.ivQuoteStar).visibility = if (hasRating) View.VISIBLE else View.GONE
-            card.findViewById<TextView>(R.id.tvQuoteRating).apply {
-                visibility = if (hasRating) View.VISIBLE else View.GONE
-                if (hasRating) showRating(quote.rating)
-            }
+            card.findViewById<View>(R.id.ivQuoteStar).visibility =
+                if (quote.rating > 0f) View.VISIBLE else View.GONE
+            card.findViewById<TextView>(R.id.tvQuoteRating).showRatingOrNewProvider(quote.rating)
             card.findViewById<TextView>(R.id.badgeQuoteTier).apply {
                 setText(quote.tier.labelRes)
                 styleAsTierBadge(quote.tier)

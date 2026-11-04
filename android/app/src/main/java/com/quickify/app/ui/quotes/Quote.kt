@@ -54,3 +54,13 @@ fun TextView.showRating(rating: Float) {
     text = context.getString(R.string.rating_value, rating)
     contentDescription = context.getString(R.string.rating_description, rating)
 }
+
+fun TextView.showRatingOrNewProvider(rating: Float) {
+    if (rating > 0f) {
+        showRating(rating)
+    } else {
+        val label = context.getString(R.string.rating_new_provider)
+        text = label
+        contentDescription = label
+    }
+}

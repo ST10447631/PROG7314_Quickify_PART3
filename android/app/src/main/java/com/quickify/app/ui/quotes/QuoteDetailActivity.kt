@@ -190,8 +190,14 @@ class QuoteDetailActivity : AppCompatActivity() {
         val jobs = quote.completedJobCount.takeIf { it > 0 }
             ?.let { resources.getQuantityString(R.plurals.quote_jobs_completed, it, it) }
         val distance = quote.distanceKm?.let { getString(R.string.quote_distance, it) }
-        val shown = listOfNotNull(if (hasRating) getString(R.string.rating_value, quote.rating) else null, jobs, distance)
-        val spoken = listOfNotNull(if (hasRating) getString(R.string.rating_description, quote.rating) else null, jobs, distance)
+        val ratingShown =
+            if (hasRating) getString(R.string.rating_value, quote.rating)
+            else getString(R.string.rating_new_provider)
+        val ratingSpoken =
+            if (hasRating) getString(R.string.rating_description, quote.rating)
+            else getString(R.string.rating_new_provider)
+        val shown = listOfNotNull(ratingShown, jobs, distance)
+        val spoken = listOfNotNull(ratingSpoken, jobs, distance)
         findViewById<View>(R.id.ivDetailStar).visibility = if (hasRating) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.tvDetailSummary).apply {
             visibility = if (shown.isEmpty()) View.GONE else View.VISIBLE
