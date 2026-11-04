@@ -27,6 +27,8 @@ import com.quickify.app.ui.provider.onboarding.providerEntryTarget
 
 import com.quickify.app.R
 import com.quickify.app.auth.AuthRepository
+import com.quickify.app.auth.BiometricHelper
+import com.quickify.app.auth.BiometricPrefs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -50,6 +52,13 @@ class SignInActivity : AppCompatActivity() {
 
     @Inject
     lateinit var providerOnboardingRepository: ProviderOnboardingRepository
+
+    @Inject
+    lateinit var biometricPrefs: BiometricPrefs
+
+    /** True once this launch has passed the biometric prompt (or just signed in with Google), so it isn't asked twice. */
+    private var gatePassed = false
+    private var promptShowing = false
 
     private lateinit var signInButton: Button
     private var signInLabel: CharSequence = ""   // original button text, restored after the loading state
@@ -105,8 +114,8 @@ class SignInActivity : AppCompatActivity() {
         signInButton.setOnClickListener {
             if (busy) return@setOnClickListener
             if (authRepository.currentUser != null) {
-                // Firebase user exists but the session call failed earlier: retry that, don't redo Google sign-in.
-                startSession()
+                // Firebase user exists but the session call failed earlier (or biometric was cancelled): retry, don't redo Google sign-in.
+                enterApp()
             } else {
                 Log.d(tag, "Google sign-in button clicked")
                 startGoogleSignIn()
@@ -118,8 +127,8 @@ class SignInActivity : AppCompatActivity() {
         super.onStart()
         val existing = authRepository.currentUser
         if (existing != null) {
-            Log.d(tag, "Already signed in as ${existing.uid}, asking the API where to send them")
-            startSession()
+            Log.d(tag, "Already signed in as ${existing.uid}")
+            enterApp()
         }
     }
 
@@ -130,6 +139,7 @@ class SignInActivity : AppCompatActivity() {
             authRepository.signInWithGoogle(idToken)
                 .onSuccess { user ->
                     Log.d(tag, "Firebase sign-in ok for ${user.email}, loading the API session")
+                    gatePassed = true // they just proved who they are with Google, no second prompt
                     loadSession()
                 }
                 .onFailure {
@@ -137,6 +147,46 @@ class SignInActivity : AppCompatActivity() {
                     setBusy(false)
                 }
         }
+    }
+
+    /**
+     * Entry point for an already signed-in user. If they turned biometric unlock on (and the phone can
+     * still do it), show the prompt first; only a pass continues to the API session.
+     * If the phone no longer has a biometric or screen lock, we let them in rather than lock them out of the app.
+     */
+    private fun enterApp() {
+        if (busy || promptShowing) return
+        val uid = authRepository.currentUser?.uid ?: return
+
+        val gateRequired = !gatePassed && biometricPrefs.isEnabled(uid)
+        if (!gateRequired) {
+            startSession()
+            return
+        }
+        if (!BiometricHelper.isAvailable(this)) {
+            Log.w(tag, "Biometric unlock is on but unavailable on this phone, skipping the gate")
+            startSession()
+            return
+        }
+
+        promptShowing = true
+        BiometricHelper.authenticate(
+            activity = this,
+            title = getString(R.string.biometric_prompt_title),
+            subtitle = getString(R.string.biometric_prompt_subtitle),
+            onSuccess = {
+                promptShowing = false
+                gatePassed = true
+                startSession()
+            },
+            onFailure = { code, message ->
+                promptShowing = false
+                // Cancelled: stay on this screen, the button runs the gate again.
+                if (!BiometricHelper.isUserCancel(code)) {
+                    Toast.makeText(this, getString(R.string.biometric_failed, message), Toast.LENGTH_LONG).show()
+                }
+            }
+        )
     }
 
     private fun startSession() {
