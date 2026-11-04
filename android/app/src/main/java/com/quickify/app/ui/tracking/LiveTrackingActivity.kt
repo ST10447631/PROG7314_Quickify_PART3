@@ -95,7 +95,8 @@ class LiveTrackingActivity : AppCompatActivity() {
         // address: the customer's saved address, which is where the request was created.
         val destinationMap = findViewById<LocationMapView>(R.id.mapDestination)
         lifecycleScope.launch {
-            val destination = userRepository.getDefaultAddress()?.location
+
+            val destination = userRepository.getDefaultAddress().getOrNull()?.location
             if (destination != null) destinationMap.showLocation(destination, precisionRing = false)
             else destinationMap.showUnavailable()
         }
