@@ -46,10 +46,11 @@ enum class RequestRoute(@StringRes val actionLabelRes: Int) {
     VIEW_QUOTES(R.string.request_action_view_quotes),
     CONFIRM_TIME(R.string.request_action_confirm_time),
     BOOKING(R.string.request_action_booking),
-    TRACKING(R.string.request_action_tracking);
+    TRACKING(R.string.request_action_tracking),
+    RATE_JOB(R.string.request_action_rate_job);
 
     val needsAcceptedQuote: Boolean
-        get() = this == CONFIRM_TIME || this == BOOKING || this == TRACKING
+        get() = this == CONFIRM_TIME || this == BOOKING || this == TRACKING || this == RATE_JOB
 }
 
 fun RequestProgress?.route(): RequestRoute? = when (this) {
@@ -59,7 +60,7 @@ fun RequestProgress?.route(): RequestRoute? = when (this) {
         RequestStatus.ACCEPTED -> RequestRoute.CONFIRM_TIME
         RequestStatus.CONFIRMED -> RequestRoute.BOOKING
         RequestStatus.EN_ROUTE -> RequestRoute.TRACKING
-        RequestStatus.COMPLETED -> null
+        RequestStatus.COMPLETED -> RequestRoute.RATE_JOB
     }
     RequestProgress.Cancelled, RequestProgress.Expired, null -> null
 }

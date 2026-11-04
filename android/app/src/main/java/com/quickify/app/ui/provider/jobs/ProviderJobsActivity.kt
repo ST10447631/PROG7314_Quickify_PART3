@@ -18,10 +18,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
+import com.quickify.app.ui.common.EmptyStateView
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.common.setupBackButton
+import com.quickify.app.ui.rating.RateJobActivity
 import com.quickify.app.ui.requests.formatDateTime
 import com.quickify.app.ui.requests.showRequestStatus
 import dagger.hilt.android.AndroidEntryPoint
@@ -37,8 +39,11 @@ class ProviderJobsActivity : AppCompatActivity() {
 
     private lateinit var loadState: LoadStateView
     private lateinit var scroll: View
-    private lateinit var empty: View
+    private lateinit var empty: EmptyStateView
     private lateinit var list: LinearLayout
+    private lateinit var completedList: LinearLayout
+    private lateinit var activeHeading: TextView
+    private lateinit var completedHeading: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,8 +52,17 @@ class ProviderJobsActivity : AppCompatActivity() {
         Log.d(tag, "onCreate")
 
         scroll = findViewById(R.id.providerJobsScroll)
-        empty = findViewById(R.id.providerJobsEmpty)
+        empty = EmptyStateView(findViewById(R.id.providerJobsEmpty)).apply {
+            bind(
+                iconRes = R.drawable.ic_build,
+                titleRes = R.string.provider_jobs_empty_title,
+                messageRes = R.string.provider_jobs_empty_message
+            )
+        }
         list = findViewById(R.id.providerJobList)
+        completedList = findViewById(R.id.providerCompletedList)
+        activeHeading = findViewById(R.id.tvActiveHeading)
+        completedHeading = findViewById(R.id.tvCompletedHeading)
         loadState = LoadStateView(findViewById(R.id.providerJobsLoadState)) { viewModel.load() }
 
         setupBackButton()
@@ -70,18 +84,18 @@ class ProviderJobsActivity : AppCompatActivity() {
         when (state) {
             ProviderJobsUiState.Loading -> {
                 scroll.visibility = View.GONE
-                empty.visibility = View.GONE
+                empty.hide()
                 loadState.showLoading(R.string.provider_jobs_loading)
             }
             is ProviderJobsUiState.Failed -> {
                 scroll.visibility = View.GONE
-                empty.visibility = View.GONE
+                empty.hide()
                 loadState.showError(state.error)
             }
             is ProviderJobsUiState.Loaded -> {
                 loadState.hide()
                 val hasJobs = state.jobs.isNotEmpty()
-                empty.visibility = if (hasJobs) View.GONE else View.VISIBLE
+                if (hasJobs) empty.hide() else empty.show()
                 scroll.visibility = if (hasJobs) View.VISIBLE else View.GONE
                 populate(state)
             }
@@ -89,23 +103,56 @@ class ProviderJobsActivity : AppCompatActivity() {
     }
 
     private fun populate(state: ProviderJobsUiState.Loaded) {
-        list.removeAllViews()
-        state.jobs.forEach { job ->
-            val card = layoutInflater.inflate(R.layout.item_provider_job, list, false)
+        val active = state.active
+        val completed = state.completed
+
+        // Headings only earn their place when both sections have something in them.
+        val showHeadings = active.isNotEmpty() && completed.isNotEmpty()
+        activeHeading.visibility = if (showHeadings) View.VISIBLE else View.GONE
+        completedHeading.visibility = if (completed.isNotEmpty()) View.VISIBLE else View.GONE
+
+        fill(list, active, state.actions)
+        fill(completedList, completed, state.actions)
+    }
+
+    private fun fill(container: LinearLayout, jobs: List<ProviderJob>, actions: Map<String, JobActionState>) {
+        container.removeAllViews()
+        jobs.forEach { job ->
+            val card = layoutInflater.inflate(R.layout.item_provider_job, container, false)
             card.findViewById<TextView>(R.id.tvJobCategory).text = job.categoryName
             card.findViewById<TextView>(R.id.badgeJobStatus).showRequestStatus(job.progress)
             card.findViewById<TextView>(R.id.tvJobMeta).text = metaLine(job)
             card.findViewById<TextView>(R.id.tvJobDescription).showIfNotBlank(job.description)
             card.findViewById<TextView>(R.id.tvJobDeal).showIfNotBlank(dealLine(job))
             card.findViewById<TextView>(R.id.tvJobDetails).showIfNotBlank(detailsText(job))
-            bindAction(card, job, state.actions[job.id])
-            list.addView(card)
+            bindAction(card, job, actions[job.id])
+            container.addView(card)
         }
     }
 
     private fun bindAction(card: View, job: ProviderJob, action: JobActionState?) {
         val button = card.findViewById<MaterialButton>(R.id.btnJobAction)
         val error = card.findViewById<TextView>(R.id.tvJobActionError)
+        error.visibility = View.GONE
+
+        // A completed job's only remaining action is rating the customer, which is
+        // what releases the other side's rating under the double-blind rule.
+        if (job.status == RequestStatus.COMPLETED) {
+            button.setText(R.string.provider_job_action_rate)
+            button.isEnabled = true
+            button.setOnClickListener {
+                Log.d(tag, "Rate customer tapped for job ${job.id}")
+                startActivity(
+                    RateJobActivity.createIntent(
+                        this,
+                        requestId = job.id,
+                        counterpartyName = job.customerFirstName
+                            ?: getString(R.string.provider_job_rate_fallback_name)
+                    )
+                )
+            }
+            return
+        }
 
         button.setText(
             when (job.status) {
@@ -116,7 +163,6 @@ class ProviderJobsActivity : AppCompatActivity() {
         )
         val actionable = job.status == RequestStatus.CONFIRMED || job.status == RequestStatus.EN_ROUTE
         button.isEnabled = actionable
-        error.visibility = View.GONE
 
         when (action) {
             null -> Unit

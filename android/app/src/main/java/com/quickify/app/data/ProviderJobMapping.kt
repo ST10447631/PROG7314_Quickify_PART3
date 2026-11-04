@@ -7,10 +7,17 @@ import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.provider.jobs.ProviderJob
 import com.quickify.app.ui.quotes.ArrivalWindow
 
-private fun RequestStatusDto?.toActiveJobStatus(): RequestStatus? = when (this) {
+/**
+ * Statuses a won job can be in on the provider's list. Completed is included so a
+ * finished job stays visible as history - and so the provider can still reach it to
+ * rate the customer, which the double-blind rating depends on.
+ * Cancelled and Expired drop out: there is nothing for the provider to do with them.
+ */
+private fun RequestStatusDto?.toJobStatus(): RequestStatus? = when (this) {
     RequestStatusDto.ACCEPTED -> RequestStatus.ACCEPTED
     RequestStatusDto.CONFIRMED -> RequestStatus.CONFIRMED
     RequestStatusDto.EN_ROUTE -> RequestStatus.EN_ROUTE
+    RequestStatusDto.COMPLETED -> RequestStatus.COMPLETED
     else -> null
 }
 
@@ -24,10 +31,10 @@ private fun ArrivalWindowDto?.toArrivalWindow(): ArrivalWindow? = when (this) {
 
 private fun String?.orNullIfBlank(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
 
-/** Only active jobs make the list: won but not yet confirmed, confirmed, or en route. */
+/** Won but not yet confirmed, confirmed, en route, or completed. */
 fun ProviderJobResponse.toProviderJob(): ProviderJob? {
     val jobId = requestId.orNullIfBlank() ?: return null
-    val jobStatus = status.toActiveJobStatus() ?: return null
+    val jobStatus = status.toJobStatus() ?: return null
     return ProviderJob(
         id = jobId,
         categoryName = categoryName.orNullIfBlank().orEmpty(),

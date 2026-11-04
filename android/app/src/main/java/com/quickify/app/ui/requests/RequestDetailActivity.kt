@@ -28,11 +28,13 @@ import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.quotes.ConfirmCalloutTimeActivity
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.QuoteComparisonActivity
+import com.quickify.app.ui.rating.RateJobActivity
 import com.quickify.app.ui.tracking.LiveTrackingActivity
 import com.quickify.app.ui.common.StatusTimelineView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
+import com.quickify.app.ui.common.setupBackButton
 
 @AndroidEntryPoint
 class RequestDetailActivity : AppCompatActivity() {
@@ -51,11 +53,13 @@ class RequestDetailActivity : AppCompatActivity() {
     private lateinit var rows: LinearLayout
 
     private var currentDetail: RequestDetail? = null
+    private var alreadyRated = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_request_detail)
+        setupBackButton()
         Log.d(tag, "onCreate")
 
         if (intent.getStringExtra(EXTRA_REQUEST_ID).isNullOrBlank()) {
@@ -104,6 +108,7 @@ class RequestDetailActivity : AppCompatActivity() {
             is DetailUiState.Loaded -> {
                 loadState.hide()
                 scroll.visibility = View.VISIBLE
+                alreadyRated = state.alreadyRated
                 showDetail(state.detail)
             }
         }
@@ -187,6 +192,12 @@ class RequestDetailActivity : AppCompatActivity() {
         actionButton.isEnabled = true
         actionButton.setText(route.actionLabelRes)
 
+        if (route == RequestRoute.RATE_JOB && alreadyRated) {
+            actionButton.isEnabled = false
+            actionButton.setText(R.string.request_action_already_rated)
+            return
+        }
+
         when (state) {
             OpenState.Idle -> Unit
             OpenState.Opening -> {
@@ -223,6 +234,7 @@ class RequestDetailActivity : AppCompatActivity() {
         RequestRoute.TRACKING -> quote?.let {
             LiveTrackingActivity.createIntent(this, it, confirmedAt(detail), bookingDetails(detail))
         }
+        RequestRoute.RATE_JOB -> quote?.let { RateJobActivity.createIntent(this, it) }
     }
 
     private fun confirmedAt(detail: RequestDetail): LocalDateTime = detail.calloutLocalTime ?: LocalDateTime.now()

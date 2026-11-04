@@ -22,6 +22,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="8dp">
+
+            <include layout="@layout/view_back_button" />
+        </FrameLayout>
+
         <TextView
             android:id="@+id/tvIntakeStepLabel"
             style="@style/TextAppearance.Quickify.Subtitle"

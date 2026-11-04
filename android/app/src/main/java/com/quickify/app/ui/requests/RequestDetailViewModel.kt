@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.QuoteRepository
+import com.quickify.app.data.RatingRepository
 import com.quickify.app.data.RequestRepository
 import com.quickify.app.data.toLoadError
 import com.quickify.app.ui.quotes.Quote
@@ -18,7 +19,7 @@ import javax.inject.Inject
 
 sealed interface DetailUiState {
     data object Loading : DetailUiState
-    data class Loaded(val detail: RequestDetail) : DetailUiState
+    data class Loaded(val detail: RequestDetail, val alreadyRated: Boolean = false) : DetailUiState
     data class Failed(val error: LoadError) : DetailUiState
 }
 
@@ -34,6 +35,7 @@ sealed interface OpenState {
 class RequestDetailViewModel @Inject constructor(
     private val requestRepository: RequestRepository,
     private val quoteRepository: QuoteRepository,
+    private val ratingRepository: RatingRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -56,25 +58,30 @@ class RequestDetailViewModel @Inject constructor(
         _state.value = DetailUiState.Loading
         loadJob = viewModelScope.launch {
             _state.value = requestRepository.getRequestDetail(requestId).fold(
-                onSuccess = { DetailUiState.Loaded(it) },
+                onSuccess = { DetailUiState.Loaded(it, hasRated(it, known = false)) },
                 onFailure = { DetailUiState.Failed(it.toLoadError()) }
             )
         }
     }
 
     fun refresh() {
-        if (_state.value !is DetailUiState.Loaded) {
+        val current = _state.value as? DetailUiState.Loaded
+        if (current == null) {
             load()
             return
         }
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            requestRepository.getRequestDetail(requestId).onSuccess { _state.value = DetailUiState.Loaded(it) }
+            requestRepository.getRequestDetail(requestId).onSuccess {
+                _state.value = DetailUiState.Loaded(it, hasRated(it, known = current.alreadyRated))
+            }
         }
     }
 
     fun open() {
-        val detail = (_state.value as? DetailUiState.Loaded)?.detail ?: return
+        val loaded = _state.value as? DetailUiState.Loaded ?: return
+        if (loaded.alreadyRated) return
+        val detail = loaded.detail
         val route = detail.progress.route() ?: return
         if (_openState.value is OpenState.Opening) return
 
@@ -93,5 +100,11 @@ class RequestDetailViewModel @Inject constructor(
 
     fun onOpened() {
         _openState.value = OpenState.Idle
+    }
+
+    private suspend fun hasRated(detail: RequestDetail, known: Boolean): Boolean {
+        if (known) return true
+        if (detail.progress.route() != RequestRoute.RATE_JOB) return false
+        return ratingRepository.getRating(detail.id).getOrNull()?.hasRated == true
     }
 }

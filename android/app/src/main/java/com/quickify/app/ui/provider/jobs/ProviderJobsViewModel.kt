@@ -31,7 +31,13 @@ sealed interface ProviderJobsUiState {
     data class Loaded(
         val jobs: List<ProviderJob>,
         val actions: Map<String, JobActionState> = emptyMap()
-    ) : ProviderJobsUiState
+    ) : ProviderJobsUiState {
+        /** Jobs still needing the provider to do something. */
+        val active: List<ProviderJob> get() = jobs.filter { it.status != RequestStatus.COMPLETED }
+
+        /** Finished work, kept as history and as the way in to rating the customer. */
+        val completed: List<ProviderJob> get() = jobs.filter { it.status == RequestStatus.COMPLETED }
+    }
 
     data class Failed(val error: LoadError) : ProviderJobsUiState
 }
@@ -98,15 +104,18 @@ class ProviderJobsViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Moves the job on in place. A completed job is kept rather than dropped: the
+     * provider needs it as history, and needs a way back to it to rate the customer.
+     */
     private fun applyDone(job: ProviderJob) {
+        val next = if (job.status == RequestStatus.CONFIRMED) RequestStatus.EN_ROUTE else RequestStatus.COMPLETED
         _state.update { state ->
             if (state !is ProviderJobsUiState.Loaded) return@update state
-            val jobs = if (job.status == RequestStatus.CONFIRMED) {
-                state.jobs.map { if (it.id == job.id) it.copy(status = RequestStatus.EN_ROUTE) else it }
-            } else {
-                state.jobs.filterNot { it.id == job.id }
-            }
-            state.copy(jobs = jobs, actions = state.actions - job.id)
+            state.copy(
+                jobs = state.jobs.map { if (it.id == job.id) it.copy(status = next) else it },
+                actions = state.actions - job.id
+            )
         }
     }
 
