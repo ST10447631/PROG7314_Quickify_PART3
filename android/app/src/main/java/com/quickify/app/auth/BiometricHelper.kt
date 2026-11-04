@@ -18,7 +18,9 @@ object BiometricHelper {
 
     // BIOMETRIC_STRONG | DEVICE_CREDENTIAL is not supported on API 28-29, so we use WEAK.
     private const val AUTHENTICATORS = BIOMETRIC_WEAK or DEVICE_CREDENTIAL
-
+    /** True when the user (or the system) just closed the prompt, which is not worth an error message. */
+    fun isUserCancel(errorCode: Int): Boolean =
+        errorCode == BiometricPrompt.ERROR_USER_CANCELED || errorCode == BiometricPrompt.ERROR_CANCELED
     /** True if the phone has a biometric or a screen lock enrolled, so the prompt can actually be shown. */
     fun isAvailable(activity: AppCompatActivity): Boolean {
         val result = BiometricManager.from(activity).canAuthenticate(AUTHENTICATORS)

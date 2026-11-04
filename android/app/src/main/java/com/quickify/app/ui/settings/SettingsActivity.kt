@@ -18,7 +18,12 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
+import androidx.biometric.BiometricPrompt
 import com.quickify.app.R
+import com.quickify.app.auth.AuthRepository
+import com.quickify.app.auth.BiometricHelper
+import com.quickify.app.auth.BiometricPrefs
+import javax.inject.Inject
 import com.quickify.app.network.dto.UserProfileResponse
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -35,6 +40,12 @@ class SettingsActivity : AppCompatActivity() {
     private val tag = "SettingsActivity"
     private val viewModel: SettingsViewModel by viewModels()
 
+    @Inject
+    lateinit var authRepository: AuthRepository
+
+    @Inject
+    lateinit var biometricPrefs: BiometricPrefs
+
     private lateinit var etDisplayName: TextInputEditText
     private lateinit var etPhone: TextInputEditText
     private lateinit var etAddress: TextInputEditText
@@ -43,6 +54,7 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var rgLanguage: RadioGroup
     private lateinit var swJobAlerts: SwitchMaterial
     private lateinit var swMarketing: SwitchMaterial
+    private lateinit var swBiometric: SwitchMaterial
     private lateinit var cgAddressLabel: ChipGroup
     private lateinit var loadingOverlay: View
 
@@ -70,6 +82,7 @@ class SettingsActivity : AppCompatActivity() {
         rgLanguage = findViewById(R.id.rgLanguage)
         swJobAlerts = findViewById(R.id.swJobAlerts)
         swMarketing = findViewById(R.id.swMarketing)
+        swBiometric = findViewById(R.id.swBiometric)
         cgAddressLabel = findViewById(R.id.cgAddressLabel)
         loadingOverlay = findViewById(R.id.loadingOverlay)
     }
@@ -98,6 +111,53 @@ class SettingsActivity : AppCompatActivity() {
         swMarketing.setOnCheckedChangeListener { _, checked ->
             if (!binding) viewModel.saveToggle(marketing = checked)
         }
+        swBiometric.setOnCheckedChangeListener { _, checked ->
+            if (!binding) onBiometricToggled(checked)
+        }
+    }
+
+    /**
+     * Turning ON needs a successful prompt first, so the user proves it works before the app
+     * starts asking for it at launch. Turning OFF applies straight away.
+     * The local flag drives the launch gate; the server copy is saved too.
+     */
+    private fun onBiometricToggled(enable: Boolean) {
+        val uid = authRepository.currentUser?.uid ?: return
+
+        if (!enable) {
+            biometricPrefs.setEnabled(uid, false)
+            viewModel.saveToggle(biometric = false)
+            return
+        }
+
+        if (!BiometricHelper.isAvailable(this)) {
+            Toast.makeText(this, R.string.biometric_unavailable, Toast.LENGTH_LONG).show()
+            setBiometricSwitch(false)
+            return
+        }
+
+        BiometricHelper.authenticate(
+            activity = this,
+            title = getString(R.string.biometric_enable_title),
+            subtitle = getString(R.string.biometric_enable_subtitle),
+            onSuccess = {
+                biometricPrefs.setEnabled(uid, true)
+                viewModel.saveToggle(biometric = true)
+            },
+            onFailure = { code, message ->
+                setBiometricSwitch(false)
+                if (!BiometricHelper.isUserCancel(code)) {
+                    Toast.makeText(this, getString(R.string.biometric_failed, message), Toast.LENGTH_LONG).show()
+                }
+            }
+        )
+    }
+
+    /** Moves the switch without triggering its listener. */
+    private fun setBiometricSwitch(checked: Boolean) {
+        binding = true
+        swBiometric.isChecked = checked
+        binding = false
     }
 
     private fun saveProfile() {
@@ -197,6 +257,8 @@ class SettingsActivity : AppCompatActivity() {
 
         swJobAlerts.isChecked = profile.jobAlertsEnabled
         swMarketing.isChecked = profile.marketingNotificationsEnabled
+        // Shows this device's setting; the gate reads the local flag, the server copy is just saved alongside.
+        swBiometric.isChecked = authRepository.currentUser?.uid?.let { biometricPrefs.isEnabled(it) } ?: false
 
         val address = profile.defaultAddress
         etAddress.setText(address?.address.orEmpty())

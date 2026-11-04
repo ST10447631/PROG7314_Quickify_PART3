@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="biometric_prompt_title">Unlock Quickify</string>
+    <string name="biometric_prompt_subtitle">Confirm it\'s you to continue</string>
+    <string name="biometric_enable_title">Turn on biometric unlock</string>
+    <string name="biometric_enable_subtitle">Confirm it\'s you to enable this</string>
+    <string name="biometric_unavailable">Set up a fingerprint, face or screen lock in your phone settings first.</string>
+    <string name="biometric_failed">Couldn\'t verify you: %1$s</string>
+    <string name="settings_security_heading">SECURITY</string>
+    <string name="settings_biometric_label">Unlock with fingerprint or face</string>
+</resources>

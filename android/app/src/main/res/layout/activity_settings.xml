@@ -163,6 +163,23 @@
                 android:textColor="#1A1A1A"
                 android:textSize="15sp" />
 
+
+
+            <!-- ============ SECURITY ============ -->
+            <TextView
+                style="@style/SettingsSectionHeading"
+                android:layout_marginTop="28dp"
+                android:text="@string/settings_security_heading" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swBiometric"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="@string/settings_biometric_label"
+                android:textColor="#1A1A1A"
+                android:textSize="15sp" />
             <!-- ============ ADDRESS ============ -->
             <TextView
                 style="@style/SettingsSectionHeading"
