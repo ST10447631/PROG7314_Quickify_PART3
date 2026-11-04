@@ -135,18 +135,9 @@
                     android:padding="20dp">
 
                     <TextView
-                        android:id="@+id/tvProposedBy"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/on_brand_text_muted"
-                        android:textSize="15sp"
-                        tools:text="Sipho proposed" />
-
-                    <TextView
                         android:id="@+id/tvProposedTime"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
                         android:textColor="@color/white"
                         android:textSize="28sp"
                         android:textStyle="bold"
@@ -162,15 +153,6 @@
                         tools:text="in about 40 minutes" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                android:id="@+id/tvSuggestionsRemaining"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textColor="@color/ink_muted"
-                android:textSize="14sp"
-                tools:text="2 of 3 suggestions remaining" />
 
             <LinearLayout
                 android:id="@+id/privacyNote"
