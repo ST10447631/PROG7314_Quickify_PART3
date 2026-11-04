@@ -32,6 +32,8 @@ public class UpdateProfileRequest
     public bool? JobAlertsEnabled { get; set; }
     public bool? MarketingNotificationsEnabled { get; set; }
     public bool? BiometricEnabled { get; set; }
+
+    public string? FcmToken { get; set; }
 }
 
 // ---------- Responses (what the API returns) ----------
