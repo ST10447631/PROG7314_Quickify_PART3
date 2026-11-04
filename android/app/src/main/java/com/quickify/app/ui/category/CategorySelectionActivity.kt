@@ -31,6 +31,7 @@ import com.quickify.app.ui.request.RequestIntakeActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.quickify.app.ui.common.setupBackButton
 
 @AndroidEntryPoint
 class CategorySelectionActivity : AppCompatActivity() {
@@ -51,6 +52,7 @@ class CategorySelectionActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_category_selection)
+        setupBackButton()
         Log.d(tag, "onCreate")
 
         selectedId = savedInstanceState?.getString(STATE_SELECTED)
