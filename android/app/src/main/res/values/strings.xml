@@ -86,6 +86,7 @@
     <string name="quote_distance">%1$.1f km away</string>
     <string name="rating_value">%1$.1f</string>
     <string name="rating_description">Rated %1$.1f out of 5</string>
+    <string name="rating_new_provider">New provider</string>
     <string name="tier_bronze">Bronze</string>
     <string name="tier_silver">Silver</string>
     <string name="tier_gold">Gold</string>

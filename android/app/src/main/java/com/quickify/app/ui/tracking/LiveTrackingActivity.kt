@@ -28,7 +28,7 @@ import com.quickify.app.ui.common.StatusTimelineView
 import com.quickify.app.ui.map.LocationMapView
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.getQuoteExtra
-import com.quickify.app.ui.quotes.showRating
+import com.quickify.app.ui.quotes.showRatingOrNewProvider
 import com.quickify.app.ui.quotes.styleAsTierBadge
 import com.quickify.app.ui.rating.RateJobActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -102,7 +102,9 @@ class LiveTrackingActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.badgeArrival).setText(quote.arrivalWindow.labelRes)
         findViewById<TextView>(R.id.tvTrackProvider).text = quote.businessName
-        findViewById<TextView>(R.id.tvTrackRating).showRating(quote.rating)
+        findViewById<View>(R.id.ivTrackStar).visibility =
+            if (quote.rating > 0f) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.tvTrackRating).showRatingOrNewProvider(quote.rating)
         findViewById<TextView>(R.id.badgeTrackTier).apply {
             text = getString(R.string.quote_detail_tier_badge, getString(quote.tier.labelRes))
             styleAsTierBadge(quote.tier)
