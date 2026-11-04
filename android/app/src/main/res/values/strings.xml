@@ -251,6 +251,7 @@
     <string name="request_action_view_quotes">Compare quotes</string>
     <string name="request_action_confirm_time">Confirm callout time</string>
     <string name="request_action_rate_job">Rate this job</string>
+    <string name="request_action_already_rated">You\'ve rated this job</string>
     <string name="request_action_booking">View booking</string>
     <string name="request_action_tracking">Track provider</string>
     <string name="request_action_opening">Opening…</string>

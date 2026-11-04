@@ -53,6 +53,7 @@ class RequestDetailActivity : AppCompatActivity() {
     private lateinit var rows: LinearLayout
 
     private var currentDetail: RequestDetail? = null
+    private var alreadyRated = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -107,6 +108,7 @@ class RequestDetailActivity : AppCompatActivity() {
             is DetailUiState.Loaded -> {
                 loadState.hide()
                 scroll.visibility = View.VISIBLE
+                alreadyRated = state.alreadyRated
                 showDetail(state.detail)
             }
         }
@@ -189,6 +191,12 @@ class RequestDetailActivity : AppCompatActivity() {
         actionError.visibility = View.GONE
         actionButton.isEnabled = true
         actionButton.setText(route.actionLabelRes)
+
+        if (route == RequestRoute.RATE_JOB && alreadyRated) {
+            actionButton.isEnabled = false
+            actionButton.setText(R.string.request_action_already_rated)
+            return
+        }
 
         when (state) {
             OpenState.Idle -> Unit
