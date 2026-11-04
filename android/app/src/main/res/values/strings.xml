@@ -119,6 +119,7 @@
         <item quantity="one">in about %d hour</item>
         <item quantity="other">in about %d hours</item>
     </plurals>
+    <string name="request_summary_title">About this job</string>
     <string name="confirm_time_privacy">Your address and contact number are only shared once the time is confirmed.</string>
     <string name="confirm_time_confirm">Confirm %1$s</string>
     <string name="confirm_time_suggest">Suggest another time</string>

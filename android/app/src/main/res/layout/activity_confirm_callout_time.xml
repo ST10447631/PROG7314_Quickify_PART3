@@ -154,6 +154,13 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <include
+                android:id="@+id/sectionRequestSummary"
+                layout="@layout/view_request_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" />
+
             <LinearLayout
                 android:id="@+id/privacyNote"
                 android:layout_width="match_parent"
