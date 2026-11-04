@@ -23,6 +23,7 @@ import com.quickify.app.network.dto.CreateServiceRequestBody
 import com.quickify.app.network.dto.IntakeAnswerDto
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
+import com.quickify.app.ui.common.setupBackButton
 import com.quickify.app.ui.customer.CustomerHomeActivity
 import com.quickify.app.ui.map.LocationMapView
 import com.quickify.app.ui.request.Urgency
@@ -77,6 +78,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
             intakeAnswers = intakeAnswers
         )
 
+        setupBackButton()
         applyWindowInsets()
 
         btnSend = findViewById(R.id.btnSendRequest)
