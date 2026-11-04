@@ -345,6 +345,10 @@ namespace Quickify.Api.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
+                    b.Property<string>("CancelledBy")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
                     b.Property<string>("CategoryId")
                         .IsRequired()
                         .HasMaxLength(50)
