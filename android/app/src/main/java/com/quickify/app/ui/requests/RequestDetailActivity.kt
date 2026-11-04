@@ -33,6 +33,7 @@ import com.quickify.app.ui.common.StatusTimelineView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
+import com.quickify.app.ui.common.setupBackButton
 
 @AndroidEntryPoint
 class RequestDetailActivity : AppCompatActivity() {
@@ -56,6 +57,7 @@ class RequestDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_request_detail)
+        setupBackButton()
         Log.d(tag, "onCreate")
 
         if (intent.getStringExtra(EXTRA_REQUEST_ID).isNullOrBlank()) {
