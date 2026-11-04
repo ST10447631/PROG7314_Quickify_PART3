@@ -108,7 +108,6 @@
     <!-- Confirm callout time -->
     <string name="confirm_time_title">Confirm callout time</string>
     <string name="confirm_time_price_label">Accepted price</string>
-    <string name="confirm_time_proposed_by">%1$s proposed</string>
     <string name="confirm_time_day_time">%1$s, %2$s</string>
     <string name="confirm_time_today">Today</string>
     <string name="confirm_time_tomorrow">Tomorrow</string>
@@ -123,7 +122,6 @@
     <string name="confirm_time_privacy">Your address and contact number are only shared once the time is confirmed.</string>
     <string name="confirm_time_confirm">Confirm %1$s</string>
     <string name="confirm_time_suggest">Suggest another time</string>
-    <string name="confirm_time_suggestions_remaining">%1$d of %2$d suggestions remaining</string>
 
     <!-- Booking confirmed -->
     <string name="booked_heading">Booked — %1$s arrives %2$s at %3$s</string>

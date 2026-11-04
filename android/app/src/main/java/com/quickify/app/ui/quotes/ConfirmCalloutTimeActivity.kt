@@ -49,13 +49,9 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         statusMessage.visibility = View.VISIBLE
     }
 
-    private val proposerName = "Sipho"
     private val proposedAt: LocalDateTime = LocalDateTime.now().plusMinutes(40).let { time ->
         time.truncatedTo(ChronoUnit.MINUTES).plusMinutes((5 - time.minute % 5) % 5L)
     }
-
-    private val maxSuggestions = 3
-    private val suggestionsRemaining = 2
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,11 +78,8 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvCalloutProvider).text = quote.businessName
         findViewById<TextView>(R.id.tvCalloutPrice).text = price
-        findViewById<TextView>(R.id.tvProposedBy).text = getString(R.string.confirm_time_proposed_by, proposerName)
         findViewById<TextView>(R.id.tvProposedTime).text = proposedTime
         findViewById<TextView>(R.id.tvProposedRelative).text = relativeTime(proposedAt)
-        findViewById<TextView>(R.id.tvSuggestionsRemaining).text =
-            getString(R.string.confirm_time_suggestions_remaining, suggestionsRemaining, maxSuggestions)
 
         btnConfirm = findViewById(R.id.btnConfirmTime)
         btnSuggest = findViewById(R.id.btnSuggestTime)
@@ -98,13 +91,13 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
             Log.d(
                 tag,
                 "Confirm tapped: ${quote.businessName} (${quote.id}), amount=R${quote.amount}, " +
-                    "proposedBy=$proposerName, time=$proposedAt"
+                    "time=$proposedAt"
             )
             viewModel.confirm(quote.requestId, proposedAt)
         }
 
         btnSuggest.setOnClickListener {
-            Log.d(tag, "Suggest another time tapped ($suggestionsRemaining of $maxSuggestions remaining)")
+            Log.d(tag, "Suggest another time tapped")
             // TODO: let the customer propose a different time and count it against the cap.
         }
 
@@ -141,7 +134,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         statusMessage.visibility = View.GONE
         btnConfirm.isEnabled = true
         btnConfirm.text = getString(R.string.confirm_time_confirm, proposedTime)
-        btnSuggest.isEnabled = suggestionsRemaining > 0
+        btnSuggest.isEnabled = true
     }
 
     private fun renderConfirming() {
