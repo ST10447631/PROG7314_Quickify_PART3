@@ -28,16 +28,16 @@ import com.quickify.app.ui.common.StatusTimelineView
 import com.quickify.app.ui.map.LocationMapView
 import com.quickify.app.ui.quotes.Quote
 import com.quickify.app.ui.quotes.getQuoteExtra
-import com.quickify.app.ui.quotes.showRating
+import com.quickify.app.ui.quotes.showRatingOrNewProvider
 import com.quickify.app.ui.quotes.styleAsTierBadge
 import com.quickify.app.ui.rating.RateJobActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import javax.inject.Inject
+import com.quickify.app.ui.common.setupBackButton
 
 @AndroidEntryPoint
 class LiveTrackingActivity : AppCompatActivity() {
@@ -52,12 +52,12 @@ class LiveTrackingActivity : AppCompatActivity() {
 
     private var openedRating = false
 
-    private val etaMinutes = 12
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_live_tracking)
+        setupBackButton()
         Log.d(tag, "onCreate")
 
         val quote = intent.getQuoteExtra(EXTRA_QUOTE)
@@ -100,21 +100,17 @@ class LiveTrackingActivity : AppCompatActivity() {
             else destinationMap.showUnavailable()
         }
 
-        findViewById<TextView>(R.id.badgeEta).text = getString(R.string.track_eta_badge, etaMinutes)
+        findViewById<TextView>(R.id.badgeArrival).setText(quote.arrivalWindow.labelRes)
         findViewById<TextView>(R.id.tvTrackProvider).text = quote.businessName
-        findViewById<TextView>(R.id.tvTrackRating).showRating(quote.rating)
+        findViewById<View>(R.id.ivTrackStar).visibility =
+            if (quote.rating > 0f) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.tvTrackRating).showRatingOrNewProvider(quote.rating)
         findViewById<TextView>(R.id.badgeTrackTier).apply {
             text = getString(R.string.quote_detail_tier_badge, getString(quote.tier.labelRes))
             styleAsTierBadge(quote.tier)
         }
         findViewById<TextView>(R.id.tvTrackPrice).text =
             getString(R.string.quote_price, NumberFormat.getIntegerInstance().format(quote.amount))
-
-        findViewById<TextView>(R.id.tvStatusConfirmed).text = getString(
-            R.string.track_status_confirmed,
-            confirmedAt.format(DateTimeFormatter.ofPattern("HH:mm"))
-        )
-        findViewById<TextView>(R.id.tvStatusEnRoute).text = getString(R.string.track_status_en_route, etaMinutes)
 
         val phone = details.providerPhone
         val btnCall = findViewById<View>(R.id.btnCall)

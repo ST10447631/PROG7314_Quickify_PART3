@@ -1,7 +1,9 @@
 ﻿package com.quickify.app.ui.booking
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -106,15 +108,23 @@ class BookingConfirmedActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) { statusWatcher.run() }
         }
 
-        findViewById<TextView>(R.id.tvBookedHeading).text = getString(
-            R.string.booked_heading,
+        findViewById<TextView>(R.id.tvBookedSubheading).text = getString(
+            R.string.booked_subheading,
             quote.businessName,
             dayPhrase(confirmedAt),
             confirmedAt.format(DateTimeFormatter.ofPattern("HH:mm"))
         )
         findViewById<TextView>(R.id.tvBookedProvider).text = quote.businessName
+
+        val phone = details.providerPhone
         findViewById<TextView>(R.id.tvBookedPhone).text =
-            details.providerPhone ?: getString(R.string.booked_phone_unavailable)
+            phone ?: getString(R.string.booked_phone_unavailable)
+        val rowCall = findViewById<View>(R.id.rowBookedCall)
+        rowCall.isEnabled = phone != null
+        rowCall.setOnClickListener {
+            Log.d(tag, "Call provider tapped: ${quote.businessName} (${quote.id})")
+            if (phone != null) dial(phone)
+        }
         findViewById<TextView>(R.id.tvBookedPrice).text =
             getString(R.string.quote_price, NumberFormat.getIntegerInstance().format(quote.amount))
 
@@ -175,6 +185,14 @@ class BookingConfirmedActivity : AppCompatActivity() {
     override fun onDestroy() {
         if (::btnCancel.isInitialized) btnCancel.removeCallbacks(revealSlowHint)
         super.onDestroy()
+    }
+
+    private fun dial(phone: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)))
+        } catch (e: ActivityNotFoundException) {
+            Log.w(tag, "No app can dial a number", e)
+        }
     }
 
     private fun askCancelReason(onConfirmed: (String) -> Unit) {

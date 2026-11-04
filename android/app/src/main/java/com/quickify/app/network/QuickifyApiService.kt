@@ -1,4 +1,4 @@
-﻿package com.quickify.app.network
+package com.quickify.app.network
 
 import com.quickify.app.network.dto.AcceptQuoteBody
 import com.quickify.app.network.dto.AcceptQuoteResponse
@@ -12,6 +12,7 @@ import com.quickify.app.network.dto.ProviderJobResponse
 import com.quickify.app.network.dto.ProviderProfileResponse
 import com.quickify.app.network.dto.QuoteDto
 import com.quickify.app.network.dto.QuoteResponse
+import com.quickify.app.network.dto.RatingResponse
 import com.quickify.app.network.dto.ServiceRequestDetailResponse
 import com.quickify.app.network.dto.ServiceRequestResponse
 import com.quickify.app.network.dto.ServiceRequestSummaryResponse
@@ -19,6 +20,7 @@ import com.quickify.app.network.dto.SessionResponse
 import com.quickify.app.network.dto.SetAddressRequest
 import com.quickify.app.network.dto.SetRoleRequest
 import com.quickify.app.network.dto.SubmitQuoteRequest
+import com.quickify.app.network.dto.SubmitRatingBody
 import com.quickify.app.network.dto.UpdateProfileRequest
 import com.quickify.app.network.dto.UpdateProviderProfileRequest
 import com.quickify.app.network.dto.UserProfileResponse
@@ -136,6 +138,27 @@ interface QuickifyApiService {
         @Path("requestId") requestId: String,
         @Body body: SubmitQuoteRequest
     ): QuoteResponse
+
+    // ---------- Ratings (UD5 - double-blind) ----------
+
+    /**
+     * The caller's rating state for a completed job. The counterparty fields are null
+     * until the blind lifts - once the caller has rated, or the API's blind window has
+     * passed - so a null there means "not released yet", not "not rated".
+     */
+    @GET("api/v1/requests/{requestId}/rating")
+    suspend fun getRating(@Path("requestId") requestId: String): RatingResponse
+
+    /**
+     * Rates the other party on a completed job. 400 for stars outside 1-5; 409 when the
+     * job is not Completed or the caller has already rated it; 404 when the caller is not
+     * the customer or the accepted provider on it.
+     */
+    @POST("api/v1/requests/{requestId}/rating")
+    suspend fun submitRating(
+        @Path("requestId") requestId: String,
+        @Body body: SubmitRatingBody
+    ): RatingResponse
 
     // ---------- Provider ----------
 

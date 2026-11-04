@@ -28,6 +28,7 @@ import com.quickify.app.network.dto.UserProfileResponse
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import android.widget.RadioGroup
+import com.quickify.app.ui.common.setupBackButton
 
 /**
  * Settings: profile (name, phone), language, notification preferences and the default address.
@@ -65,6 +66,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_settings)
+        setupBackButton()
         Log.d(tag, "onCreate")
 
         bindViews()

@@ -15,6 +15,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
+import com.quickify.app.ui.category.CategorySelectionActivity
+import com.quickify.app.ui.common.EmptyStateView
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.NavTab
 import com.quickify.app.ui.common.setupBottomNav
@@ -30,7 +32,7 @@ class RequestsActivity : AppCompatActivity() {
 
     private lateinit var loadState: LoadStateView
     private lateinit var scroll: View
-    private lateinit var empty: View
+    private lateinit var empty: EmptyStateView
     private lateinit var list: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,7 +42,14 @@ class RequestsActivity : AppCompatActivity() {
         Log.d(tag, "onCreate")
 
         scroll = findViewById(R.id.requestsScroll)
-        empty = findViewById(R.id.requestsEmpty)
+        empty = EmptyStateView(findViewById(R.id.requestsEmpty)).apply {
+            bind(
+                iconRes = R.drawable.ic_list,
+                titleRes = R.string.requests_empty_title,
+                messageRes = R.string.requests_empty_message,
+                actionLabelRes = R.string.requests_empty_action
+            ) { startActivity(CategorySelectionActivity.createIntent(this@RequestsActivity)) }
+        }
         list = findViewById(R.id.requestList)
         loadState = LoadStateView(findViewById(R.id.requestsLoadState)) { viewModel.load() }
 
@@ -63,18 +72,18 @@ class RequestsActivity : AppCompatActivity() {
         when (state) {
             RequestsUiState.Loading -> {
                 scroll.visibility = View.GONE
-                empty.visibility = View.GONE
+                empty.hide()
                 loadState.showLoading(R.string.requests_loading)
             }
             is RequestsUiState.Failed -> {
                 scroll.visibility = View.GONE
-                empty.visibility = View.GONE
+                empty.hide()
                 loadState.showError(state.error)
             }
             is RequestsUiState.Loaded -> {
                 loadState.hide()
                 val hasRequests = state.requests.isNotEmpty()
-                empty.visibility = if (hasRequests) View.GONE else View.VISIBLE
+                if (hasRequests) empty.hide() else empty.show()
                 scroll.visibility = if (hasRequests) View.VISIBLE else View.GONE
                 populate(state.requests)
             }

@@ -121,6 +121,41 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
+        <TextView
+            android:id="@+id/tvRateStatusTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:textColor="@color/ink"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="No connection"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvRateStatusMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:lineSpacingMultiplier="1.1"
+            android:textColor="@color/ink_muted"
+            android:textSize="15sp"
+            android:visibility="gone"
+            tools:text="Check your connection and try again."
+            tools:visibility="visible" />
+
+        <ProgressBar
+            android:id="@+id/progressRate"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/brand_coral"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSubmitRating"
             style="@style/Widget.Quickify.Button.Primary"
