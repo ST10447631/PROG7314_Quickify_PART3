@@ -92,6 +92,15 @@ class RequestIntakeActivity : AppCompatActivity() {
         etDescription = findViewById(R.id.etDescription)
         findViewById<TextInputLayout>(R.id.layoutDescription).helperText =
             getString(R.string.intake_description_helper, MIN_DESCRIPTION_LENGTH)
+        // Prefill from the home screen problem box. Only on a fresh launch: after rotation the
+        // view restores what the user has since edited, and we must not overwrite it.
+        // Set before the text watcher is attached so it does not fire early.
+        if (savedInstanceState == null) {
+            intent.getStringExtra(EXTRA_PROBLEM)?.trim()?.takeIf { it.isNotEmpty() }?.let {
+                etDescription.setText(it)
+                etDescription.setSelection(etDescription.length())
+            }
+        }
         etDescription.doAfterTextChanged { updateContinueEnabled() }
         populateQuestions(category.intakeQuestions.orEmpty(), restoredAnswers)
         updateContinueEnabled()
@@ -267,9 +276,12 @@ class RequestIntakeActivity : AppCompatActivity() {
         private const val ANSWER_NO = "no"
         private const val MAX_PHOTOS = 3
 
-        fun createIntent(context: Context, category: CategoryDto): Intent =
+        private const val EXTRA_PROBLEM = "extra_problem"
+
+        fun createIntent(context: Context, category: CategoryDto, problem: String? = null): Intent =
             Intent(context, RequestIntakeActivity::class.java).apply {
                 putExtra(EXTRA_CATEGORY, category)
+                problem?.let { putExtra(EXTRA_PROBLEM, it) }
             }
     }
 }
