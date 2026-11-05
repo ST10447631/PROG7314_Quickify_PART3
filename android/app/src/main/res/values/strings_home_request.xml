@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary action under the home problem box. TK: needs translating for multi-language. -->
+    <string name="home_problem_continue">Continue</string>
+</resources>

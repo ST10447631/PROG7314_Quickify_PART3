@@ -89,10 +89,8 @@ class CustomerHomeActivity : AppCompatActivity() {
             startActivity(Intent(this, NotificationsActivity::class.java))
         }
 
-        // TODO: wire the "Add photo" button (R.id.btnAddPhoto) to an image picker once request
-        //  submission exists (for now it only opens the category selection screen).
-        // TODO: submit the problem description (R.id.etProblem) plus category / photo to the
-        //  backend once the request endpoint exists (POST /requests), with loading and error states.
+        // The problem text is submitted by the existing intake -> confirm-location flow, which
+        // validates it. Photos are picked on the intake screen's photo slots, not here.
     }
 
     override fun onRestart() {
@@ -213,18 +211,19 @@ class CustomerHomeActivity : AppCompatActivity() {
     }
 
     private fun wireNewRequestEntryPoints() {
+        // The box is now a real input (it used to be non-focusable and just opened the category
+        // screen, which threw the typed text away). Both buttons start the flow with that text.
         val openWithNothingSelected = View.OnClickListener { openCategorySelection(null) }
-        findViewById<TextInputEditText>(R.id.etProblem).apply {
-            isFocusable = false
-            isFocusableInTouchMode = false
-            isCursorVisible = false
-            setOnClickListener(openWithNothingSelected)
-        }
-        findViewById<View>(R.id.layoutProblem).setOnClickListener(openWithNothingSelected)
         findViewById<View>(R.id.btnAddPhoto).setOnClickListener(openWithNothingSelected)
+        findViewById<View>(R.id.btnContinueRequest).setOnClickListener(openWithNothingSelected)
     }
 
     private fun openCategorySelection(preselected: CategoryDto?) {
-        startActivity(CategorySelectionActivity.createIntent(this, preselected))
+        // Read the text here so the category chips carry it too. Blank becomes null, and the
+        // intake screen still enforces the minimum length, so short text cannot be submitted.
+        val problem = findViewById<TextInputEditText>(R.id.etProblem).text
+            ?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+        Log.d(tag, "Starting request flow, problem text length=${problem?.length ?: 0}")
+        startActivity(CategorySelectionActivity.createIntent(this, preselected, problem))
     }
 }
