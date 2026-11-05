@@ -88,6 +88,7 @@ builder.Services.AddScoped<IProviderFeedService, ProviderFeedService>();
 builder.Services.AddScoped<ILifecycleService, LifecycleService>();
 builder.Services.AddScoped<IReliabilityService, ReliabilityService>();
 builder.Services.AddScoped<IRatingService, RatingService>();
+builder.Services.AddScoped<IPushNotificationService, PushNotificationService>();
 
 
 
