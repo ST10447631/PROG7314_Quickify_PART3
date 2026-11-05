@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_tagline">Geverifieerde vakmanne. Vinnige uitroepe.</string>
+    <string name="sign_in_feature_verified">Gesertifiseerde &amp; geverifieerde vakmanne</string>
+    <string name="sign_in_feature_tracking">Volg jou uitroep, regstreeks</string>
+    <string name="sign_in_feature_private">Jou adres bly privaat totdat dit bevestig is</string>
+    <string name="sign_in_google">Gaan voort met Google</string>
+    <string name="sign_in_terms">Deur voort te gaan, stem jy in tot Quickify se\nDiensbepalings en Privaatheidsbeleid</string>
+
+    <string name="role_title">Hoe gaan jy Quickify gebruik?</string>
+    <string name="role_subtitle">Dit kan nie later verander word nie</string>
+    <string name="role_need_help_title">Ek het hulp nodig</string>
+    <string name="role_need_help_desc">Vra loodgieters, elektrisiëns en ander vakmanne naby jou</string>
+    <string name="role_provider_title">Ek lewer dienste</string>
+    <string name="role_provider_desc">Ontvang werkversoeke naby jou en stuur kwotasies</string>
+
+    <string name="home_greeting_named">Hallo, %1$s</string>
+    <string name="home_greeting_generic">Welkom terug</string>
+    <string name="home_headline">Waarmee het jy hulp nodig?</string>
+    <string name="home_problem_hint">Beskryf die probleem</string>
+    <string name="home_problem_helper">Hoe meer besonderhede jy gee, hoe beter die kwotasies wat jy kry</string>
+    <string name="home_add_photo">Voeg foto by</string>
+    <string name="home_categories_title">Blaai volgens kategorie</string>
+    <string name="home_active_title">Aktiewe versoek</string>
+    <string name="home_active_empty_title">Geen aktiewe versoeke nie</string>
+    <string name="home_active_empty_desc">Wanneer jy hulp vra, kan jy jou uitroep hier volg.</string>
+
+    <string name="category_step_label">Nuwe versoek — Stap 1 van 4</string>
+    <string name="category_select_title">Wat het jy nodig?</string>
+    <string name="category_continue">Gaan voort</string>
+
+    <string name="intake_step_label">Nuwe versoek — Stap 2 van 4</string>
+    <string name="intake_description_hint">Wat gebeur?</string>
+    <string name="intake_photos_title">Voeg foto\'s by (opsioneel)</string>
+    <string name="intake_photos_helper">Tot 3 foto\'s help vakmanne om akkuraat te kwoteer</string>
+    <string name="intake_urgency_title">Hoe dringend is dit?</string>
+    <string name="urgency_emergency">Noodgeval</string>
+    <string name="urgency_emergency_desc">Iets dringends of onveiligs wat nie kan wag nie</string>
+    <string name="urgency_emergency_badge">Stel vakmanne dadelik in kennis</string>
+    <string name="urgency_same_day">Dieselfde dag</string>
+    <string name="urgency_same_day_desc">Jy het vandag hulp nodig</string>
+    <string name="urgency_flexible">Buigsaam</string>
+    <string name="urgency_flexible_desc">Enige tyd in die volgende paar dae werk</string>
+
+    <string name="location_step_label">Nuwe versoek — Stap 3 van 4</string>
+    <string name="location_title">Bevestig ligging</string>
+    <string name="location_home_label">Tuis</string>
+    <string name="location_precision_caption">~1,1 km-akkuraatheid word aan vakmanne gewys</string>
+    <string name="location_privacy_note">Jou presiese adres word eers gedeel sodra \'n verskaffer bevestig is.</string>
+    <string name="location_send_request">Stuur versoek</string>
+
+    <string name="sent_title">Versoek gestuur</string>
+    <string name="sent_notifying">Stel vakmanne naby %1$s in kennis</string>
+    <string name="sent_expires">Verstryk oor 24 uur</string>
+    <string name="sent_waiting">Wag vir kwotasies...</string>
+
+    <plurals name="quotes_title">
+        <item quantity="one">%d kwotasie</item>
+        <item quantity="other">%d kwotasies</item>
+    </plurals>
+    <string name="quote_distance">%1$.1f km ver</string>
+    <string name="rating_description">Gegradeer %1$.1f uit 5</string>
+    <string name="rating_new_provider">Nuwe verskaffer</string>
+    <string name="tier_bronze">Brons</string>
+    <string name="tier_silver">Silwer</string>
+    <string name="tier_gold">Goud</string>
+    <string name="arrival_within_1_hour">Arriveer binne 1 uur</string>
+    <string name="arrival_within_3_hours">Arriveer binne 3 uur</string>
+    <string name="arrival_today">Arriveer vandag</string>
+    <string name="arrival_tomorrow">Arriveer môre</string>
+
+    <plurals name="quote_reviews">
+        <item quantity="one">%d resensie</item>
+        <item quantity="other">%d resensies</item>
+    </plurals>
+    <string name="quote_detail_tier_badge">%1$s-vakman</string>
+    <string name="quote_detail_price_label">Gekwoteerde prys</string>
+    <string name="quote_detail_accept">Aanvaar hierdie kwotasie</string>
+    <string name="quote_detail_message">Stuur boodskap voor jy besluit</string>
+
+    <string name="confirm_time_title">Bevestig uitroeptyd</string>
+    <string name="confirm_time_price_label">Aanvaarde prys</string>
+    <string name="confirm_time_today">Vandag</string>
+    <string name="confirm_time_tomorrow">Môre</string>
+    <plurals name="confirm_time_in_minutes">
+        <item quantity="one">oor ongeveer %d minuut</item>
+        <item quantity="other">oor ongeveer %d minute</item>
+    </plurals>
+    <plurals name="confirm_time_in_hours">
+        <item quantity="one">oor ongeveer %d uur</item>
+        <item quantity="other">oor ongeveer %d uur</item>
+    </plurals>
+    <string name="request_summary_title">Oor hierdie werk</string>
+    <string name="confirm_time_next_title">Wat gebeur hierna</string>
+    <string name="confirm_time_next_message">As jy bevestig, word jou adres en kontaknommer met %1$s gedeel sodat hulle jou kan bereik.</string>
+    <string name="confirm_time_confirm">Bevestig %1$s</string>
+    <string name="confirm_time_suggest">Stel \'n ander tyd voor</string>
+
+    <string name="booked_title">Bespreking bevestig</string>
+    <string name="booked_subheading">%1$s arriveer %2$s om %3$s</string>
+    <string name="booked_day_today">vandag</string>
+    <string name="booked_day_tomorrow">môre</string>
+    <string name="booked_day_on">op %1$s</string>
+    <string name="booked_agreed_price">Ooreengekome prys</string>
+    <string name="booked_address_label">Uitroepadres</string>
+    <string name="booked_payment_label">Betaling</string>
+    <string name="booked_payment_note">Betaling word direk met jou verskaffer gereël. Quickify verwerk nie betalings nie.</string>
+    <string name="booked_cancel">Kanselleer bespreking</string>
+    <string name="booked_back_to_home">Terug na tuisblad</string>
+
+    <string name="track_truck_description">Verskaffer se voertuig</string>
+    <string name="track_call">Bel</string>
+    <string name="track_message">Boodskap</string>
+
+    <string name="rate_heading">Werk voltooi — Hoe het %1$s gevaar?</string>
+    <string name="rate_star_description">%1$d uit %2$d sterre</string>
+    <string name="rate_review_hint">Voeg \'n resensie by om ander kliënte te help…</string>
+    <string name="rate_double_blind_note">Jou resensie bly verborge totdat jy en die verskaffer albei gegradeer het.</string>
+    <string name="rate_submit">Dien gradering in</string>
+    <string name="rate_submitting">Stuur tans jou gradering…</string>
+    <string name="rate_skip">Slaan vir eers oor</string>
+
+    <string name="nav_home">Tuis</string>
+    <string name="nav_requests">Versoeke</string>
+    <string name="nav_account">Rekening</string>
+    <string name="nav_coming_soon">Binnekort</string>
+
+    <string name="account_title">Rekening</string>
+    <string name="account_name_fallback">Quickify-gebruiker</string>
+    <string name="account_sign_out">Meld af</string>
+
+    <string name="notifications_title">Kennisgewings</string>
+    <string name="notifications_empty">Nog geen kennisgewings nie. Opdaterings oor jou versoeke sal hier verskyn.</string>
+
+    <string name="categories_loading">Laai tans kategorieë…</string>
+    <string name="load_slow_hint">Steeds besig. Ons bediener word dalk wakker, wat tot 30 sekondes kan duur.</string>
+    <string name="load_error_no_internet_title">Geen internetverbinding nie</string>
+    <string name="load_error_no_internet_message">Gaan jou verbinding na en probeer weer.</string>
+    <string name="load_error_server_title">Iets het aan ons kant verkeerd geloop</string>
+    <string name="load_error_server_message">Ons kon nie die bediener bereik nie. Probeer asseblief binnekort weer.</string>
+    <string name="load_retry">Probeer weer</string>
+
+    <string name="intake_questions_title">\'n Paar vinnige vrae</string>
+    <string name="question_label_optional">%1$s (opsioneel)</string>
+    <string name="question_select_hint">Kies een</string>
+    <string name="question_text_hint">Tik jou antwoord</string>
+    <string name="answer_yes">Ja</string>
+    <string name="answer_no">Nee</string>
+
+    <string name="location_sending">Stuur tans…</string>
+    <string name="location_address_loading">Laai tans jou adres…</string>
+    <string name="load_error_unauthorized_title">Jy is afgemeld</string>
+    <string name="load_error_unauthorized_message">Meld weer aan en probeer dan nog een keer.</string>
+
+    <string name="status_requested">Aangevra</string>
+    <string name="status_quoted">Gekwoteer</string>
+    <string name="status_accepted">Aanvaar</string>
+    <string name="status_confirmed">Bevestig</string>
+    <string name="status_en_route">Op pad</string>
+    <string name="status_completed">Voltooi</string>
+    <string name="status_timeline_description">Status: %1$s, stap %2$d van %3$d</string>
+
+    <string name="sign_in_session_check_failed">Kon nie jou rekening nagaan nie. Gaan voort na rolkeuse.</string>
+    <string name="sign_in_checking_account">Gaan tans jou rekening na…</string>
+
+    <string name="quotes_heading">Kwotasies</string>
+    <string name="quotes_loading">Laai tans kwotasies…</string>
+    <string name="quotes_empty_title">Nog geen kwotasies nie</string>
+    <string name="quotes_empty_message">Vakmanne het nog nie vir hierdie versoek gekwoteer nie. Kom gou weer kyk.</string>
+    <plurals name="quote_jobs_completed">
+        <item quantity="one">%d werk voltooi</item>
+        <item quantity="other">%d werke voltooi</item>
+    </plurals>
+    <string name="quote_detail_accepting">Aanvaar tans…</string>
+    <string name="quote_unavailable_title">Hierdie kwotasie is nie meer beskikbaar nie</string>
+    <string name="quote_unavailable_message">Die versoek is dalk gesluit, of die vakman het die kwotasie teruggetrek. Gaan terug om die huidige kwotasies te sien.</string>
+    <string name="sent_check_trouble">Sukkel om na kwotasies te kyk. Ons sal aanhou probeer.</string>
+
+    <string name="status_notice_cancelled">Hierdie versoek is gekanselleer.</string>
+    <string name="status_notice_expired">Hierdie versoek het verstryk voordat dit bespreek is.</string>
+    <string name="status_notice_unavailable">Kon nie die jongste status laai nie. Probeer weer…</string>
+
+    <string name="confirm_time_confirming">Bevestig tans…</string>
+    <string name="lifecycle_rejected_title">Kon nie jou bespreking bywerk nie</string>
+    <string name="lifecycle_rejected_message">Hierdie bespreking kan nie nou verander word nie. Gaan terug en kyk na die status daarvan.</string>
+    <string name="booked_cancel_dialog_title">Kanselleer hierdie bespreking?</string>
+    <string name="booked_cancel_dialog_keep">Behou bespreking</string>
+    <string name="booked_cancelling">Kanselleer tans…</string>
+    <string name="booked_cancelled_toast">Bespreking gekanselleer</string>
+    <string name="booked_phone_unavailable">Foonnommer nog nie beskikbaar nie</string>
+    <string name="booked_phone_label">Bel die verskaffer</string>
+    <string name="booked_address_unavailable">Adres nog nie beskikbaar nie</string>
+    <string name="track_call_unavailable">Jou verskaffer se nommer sal hier verskyn sodra dit beskikbaar is.</string>
+    <string-array name="booked_cancel_reasons">
+        <item>Nie meer nodig nie</item>
+        <item>Het dit self opgelos</item>
+        <item>Het \'n ander verskaffer gekry</item>
+        <item>Ander</item>
+    </string-array>
+
+    <string name="requests_title">Jou versoeke</string>
+    <string name="requests_loading">Laai tans jou versoeke…</string>
+    <string name="requests_empty_title">Nog geen versoeke nie</string>
+    <string name="requests_empty_message">Wanneer jy hulp vra, sal jou versoeke hier verskyn.</string>
+    <string name="requests_empty_action">Rig \'n versoek</string>
+    <string name="status_cancelled">Gekanselleer</string>
+    <string name="status_expired">Verstryk</string>
+    <string name="status_unknown">Onbekend</string>
+    <string name="nav_requests_open_description">Versoeke</string>
+    <string name="request_detail_sent">Gestuur</string>
+    <string name="request_detail_expires">Verstryk</string>
+    <string name="request_detail_quotes">Kwotasies</string>
+    <string name="request_detail_callout">Uitroeptyd</string>
+    <string name="request_detail_address">Adres</string>
+    <string name="request_detail_description_label">Waarvoor jy gevra het</string>
+    <string name="request_detail_loading">Laai tans versoek…</string>
+    <string name="request_action_awaiting_quotes">Kyk vir kwotasies</string>
+    <string name="request_action_view_quotes">Vergelyk kwotasies</string>
+    <string name="request_action_confirm_time">Bevestig uitroeptyd</string>
+    <string name="request_action_rate_job">Gradeer hierdie werk</string>
+    <string name="request_action_already_rated">Jy het hierdie werk reeds gegradeer</string>
+    <string name="request_action_booking">Bekyk bespreking</string>
+    <string name="request_action_tracking">Volg verskaffer</string>
+    <string name="request_action_opening">Maak tans oop…</string>
+    <string name="request_action_no_quote">Ons kon nie die aanvaarde kwotasie vir hierdie versoek vind nie. Probeer binnekort weer.</string>
+    <string name="intake_description_helper">Ten minste %1$d karakters</string>
+    <string name="sent_message">Ons stel jou in kennis wanneer \'n vakman reageer</string>
+    <string name="map_location_unavailable">Ligging nie beskikbaar nie</string>
+    <string name="location_map_description">Kaart van jou benaderde ligging</string>
+    <string name="track_map_description">Kaart wat wys waar die uitroep sal plaasvind</string>
+    <string name="provider_jobs_title">Jou werke</string>
+    <string name="provider_jobs_active_heading">Aktief</string>
+    <string name="provider_jobs_completed_heading">Voltooi</string>
+    <string name="provider_job_action_rate">Gradeer die kliënt</string>
+    <string name="provider_job_rate_fallback_name">die kliënt</string>
+    <string name="rate_double_blind_note_provider">Jou resensie bly verborge totdat jy en die kliënt albei gegradeer het.</string>
+    <string name="provider_jobs_loading">Laai tans jou werke…</string>
+    <string name="provider_jobs_empty_title">Geen bevestigde werke nie</string>
+    <string name="provider_jobs_empty_message">Werke wat jy wen en die kliënt bevestig, sal hier verskyn.</string>
+    <string name="provider_job_action_en_route">Merk as op pad</string>
+    <string name="provider_job_action_complete">Merk as voltooi</string>
+    <string name="provider_job_action_working">Werk tans by…</string>
+    <string name="provider_job_rejected">Hierdie werk kan nie nou bygewerk word nie. Die status het dalk verander.</string>
+    <string name="provider_job_customer">Kliënt: %1$s</string>
+    <string name="provider_job_address">Adres: %1$s</string>
+    <string name="provider_job_access_notes">Toegangsnotas: %1$s</string>
+    <string name="provider_job_phone">Foon: %1$s</string>
+    <string name="provider_job_details_locked">Adres en kontakbesonderhede sal hier verskyn sodra die kliënt \'n tyd bevestig.</string>
+    <string name="provider_job_action_waiting">Wag vir die kliënt om te bevestig</string>
+    <string name="provider_my_jobs">My werke</string>
+    <string name="back_button_description">Terug</string>
+    <string name="quote_detail_section_quote">Kwotasie</string>
+    <string name="quote_detail_section_document">Aangehegte dokument</string>
+    <string name="quote_detail_section_note">Boodskap van die vakman</string>
+
+    <string name="provider_onb_step_business">Stap 1 van 3: Jou besigheid</string>
+    <string name="provider_onb_business_title">Vertel ons van jou besigheid</string>
+    <string name="provider_onb_business_subtitle">Kliënte sien jou besigheidsnaam op kwotasies.</string>
+    <string name="provider_onb_business_name_hint">Besigheidsnaam</string>
+    <string name="provider_onb_business_email_hint">Besigheids-e-pos (opsioneel)</string>
+    <string name="provider_onb_phone_hint">Selfoonnommer</string>
+    <string name="provider_onb_name_too_short">Voer ten minste 2 karakters in</string>
+    <string name="provider_onb_name_too_long">Hou dit onder 120 karakters</string>
+    <string name="provider_onb_email_invalid">Dit lyk nie na \'n e-posadres nie</string>
+    <string name="provider_onb_phone_invalid">Voer \'n geldige SA-selfoonnommer in, bv. 082 123 4567</string>
+    <string name="provider_onb_continue">Gaan voort</string>
+    <string name="provider_home_greeting">Welkom terug</string>
+    <string name="provider_home_headline">Werke naby jou</string>
+    <string name="provider_home_section_title">Oop versoeke</string>
+    <string name="provider_home_section_subtitle">In jou kategorieë en reisradius</string>
+    <string name="provider_home_refresh">Verfris</string>
+    <string name="provider_nav_sign_out">Meld af</string>
+    <string name="provider_sign_out_title">Meld af?</string>
+    <string name="provider_sign_out_message">Jy sal weer met Google moet aanmeld om jou werke te sien.</string>
+    <string name="provider_sign_out_confirm">Meld af</string>
+</resources>
