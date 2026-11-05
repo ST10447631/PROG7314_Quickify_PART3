@@ -27,11 +27,13 @@ public class QuoteService : IQuoteService
     private static readonly RequestStatus[] OpenStatuses = { RequestStatus.Requested, RequestStatus.Quoted };
 
     private readonly QuickifyDbContext _db;
+    private readonly IPushNotificationService _pushService;
     private readonly ILogger<QuoteService> _logger;
 
-    public QuoteService(QuickifyDbContext db, ILogger<QuoteService> logger)
+    public QuoteService(QuickifyDbContext db, IPushNotificationService pushService, ILogger<QuoteService> logger)
     {
         _db = db;
+        _pushService = pushService;
         _logger = logger;
     }
 
@@ -59,8 +61,10 @@ public class QuoteService : IQuoteService
                     return ServiceResult<QuoteDto>.Forbidden("Only provider accounts can send quotes.");
                 }
 
+                // Include Customer to get their FcmToken for the notification
                 var request = await _db.ServiceRequests
                     .Include(r => r.Category)
+                    .Include(r => r.Customer)
                     .Include(r => r.Quotes)
                     .FirstOrDefaultAsync(r => r.Id == requestId, ct);
 
@@ -132,6 +136,15 @@ public class QuoteService : IQuoteService
                 }
 
                 await _db.SaveChangesAsync(ct);
+
+                // Notify the customer that a new quote has arrived
+                var customerToken = request.Customer.FcmToken;
+                _ = _pushService.SendPushAsync(
+                    customerToken,
+                    "New Quote Received!",
+                    $"{profile.BusinessName} quoted R{quote.Amount} for your request.",
+                    requestId.ToString()
+                );
 
                 _logger.LogInformation(
                     "Provider {ProviderId} quoted R{Amount} on request {RequestId} ({Active}/{Max} slots used)",
@@ -246,6 +259,7 @@ public class QuoteService : IQuoteService
         {
             var request = await _db.ServiceRequests
                 .Include(r => r.Category)
+                .Include(r => r.Customer)
                 .Include(r => r.Quotes)
                     .ThenInclude(q => q.Provider)
                         .ThenInclude(u => u.ProviderProfile!)
@@ -287,6 +301,15 @@ public class QuoteService : IQuoteService
             request.AcceptedQuoteId = quote.Id;
 
             await _db.SaveChangesAsync(ct);
+
+            // Notify the provider that their quote was accepted
+            var providerToken = quote.Provider.FcmToken;
+            _ = _pushService.SendPushAsync(
+                providerToken,
+                "Quote Accepted!",
+                $"The customer accepted your quote for R{quote.Amount}. Get ready to confirm a time.",
+                requestId.ToString()
+            );
 
             _logger.LogInformation(
                 "Customer {UserId} accepted quote {QuoteId} (R{Amount}) on request {RequestId}; {Rejected} other quotes rejected",
