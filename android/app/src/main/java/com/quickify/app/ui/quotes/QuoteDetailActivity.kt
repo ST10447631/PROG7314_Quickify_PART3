@@ -19,7 +19,7 @@ import com.quickify.app.data.AcceptOutcome
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.QuoteRepository
 import com.quickify.app.data.RequestRepository
-import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.category.label
 import com.quickify.app.ui.common.RequestSummaryView
 import com.quickify.app.ui.common.setupBackButton
 import dagger.hilt.android.AndroidEntryPoint
@@ -96,7 +96,7 @@ class QuoteDetailActivity : AppCompatActivity() {
             requestRepository.getRequestDetail(requestId)
                 .onSuccess { detail ->
                     requestSummary.bind(
-                        categoryName = detail.category.displayName,
+                        categoryName = detail.category.label(this@QuoteDetailActivity),
                         descriptionText = detail.description,
                         urgencyLabel = detail.urgency?.let { getString(it.labelRes) }
                     )

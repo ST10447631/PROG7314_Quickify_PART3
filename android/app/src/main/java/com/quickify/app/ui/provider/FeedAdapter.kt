@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.quickify.app.R
 import com.quickify.app.network.dto.FeedItemResponse
+import com.quickify.app.ui.category.categoryLabel
 
 /**
  * Cards for the provider's job feed. Shows the suburb and distance only -
@@ -46,7 +47,7 @@ class FeedAdapter(
             tvUrgency.setText(labelRes)
             tvUrgency.setTextColor(Color.parseColor(colour))
 
-            tvTitle.text = "${job.categoryName} · ${job.suburb}"
+            tvTitle.text = "${itemView.context.categoryLabel(job.categoryId, job.categoryName)} · ${job.suburb}"
             tvDescription.text = job.descriptionPreview
             tvMeta.text = itemView.context.getString(
                 R.string.feed_job_meta, job.distanceKm, job.activeQuoteCount, job.maxQuotes
