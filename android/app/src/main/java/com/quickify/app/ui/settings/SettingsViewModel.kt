@@ -22,7 +22,7 @@ sealed interface SettingsUiState {
 
 /** One-off events the screen reacts to (toast / snackbar), separate from the screen state. */
 sealed interface SettingsEvent {
-    data object ProfileSaved : SettingsEvent
+    data class ProfileSaved(val language: String) : SettingsEvent
     data class AddressSaved(val suburb: String?) : SettingsEvent
     data class SaveFailed(@StringRes val messageRes: Int) : SettingsEvent
 }
@@ -70,7 +70,7 @@ class SettingsViewModel @Inject constructor(
                 language = language
             ).onSuccess {
                 _state.value = SettingsUiState.Ready(it)
-                _events.value = SettingsEvent.ProfileSaved
+                _events.value = SettingsEvent.ProfileSaved(language)
             }.onFailure {
                 _events.value = SettingsEvent.SaveFailed(friendlyMessageRes(it))
             }
