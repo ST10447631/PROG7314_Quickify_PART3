@@ -125,6 +125,7 @@
     <string name="booked_payment_label">Payment</string>
     <string name="booked_payment_note">Payment is arranged directly with your provider. Quickify doesn\'t process payments.</string>
     <string name="booked_cancel">Cancel booking</string>
+    <string name="booked_back_to_home">Back to home</string>
 
     <!-- Live tracking -->
     <string name="track_truck_description">Provider\'s vehicle</string>
