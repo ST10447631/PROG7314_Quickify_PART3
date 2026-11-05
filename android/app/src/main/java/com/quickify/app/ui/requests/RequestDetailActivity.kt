@@ -19,21 +19,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
-import com.quickify.app.ui.booking.BookingConfirmedActivity
-import com.quickify.app.ui.booking.BookingDetails
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestProgress
 import com.quickify.app.ui.common.messageRes
-import com.quickify.app.ui.quotes.ConfirmCalloutTimeActivity
-import com.quickify.app.ui.quotes.Quote
-import com.quickify.app.ui.quotes.QuoteComparisonActivity
-import com.quickify.app.ui.rating.RateJobActivity
-import com.quickify.app.ui.tracking.LiveTrackingActivity
 import com.quickify.app.ui.common.StatusTimelineView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import java.time.LocalDateTime
 import com.quickify.app.ui.common.setupBackButton
 
 @AndroidEntryPoint
@@ -207,7 +199,7 @@ class RequestDetailActivity : AppCompatActivity() {
             is OpenState.Failed -> showActionError(state.error.messageRes())
             OpenState.NoQuote -> showActionError(R.string.request_action_no_quote)
             is OpenState.Ready -> {
-                val target = intentFor(detail, state.route, state.quote)
+                val target = routeIntent(detail, state.route, state.quote)
                 viewModel.onOpened()
                 if (target != null) {
                     Log.d(tag, "Opening ${state.route} for request ${detail.id}")
@@ -223,26 +215,6 @@ class RequestDetailActivity : AppCompatActivity() {
         actionError.setText(messageRes)
         actionError.visibility = View.VISIBLE
     }
-
-    private fun intentFor(detail: RequestDetail, route: RequestRoute, quote: Quote?): Intent? = when (route) {
-        RequestRoute.CHECK_QUOTES, RequestRoute.VIEW_QUOTES ->
-            QuoteComparisonActivity.createIntent(this, detail.category, detail.suburb, detail.id)
-        RequestRoute.CONFIRM_TIME -> quote?.let { ConfirmCalloutTimeActivity.createIntent(this, it) }
-        RequestRoute.BOOKING -> quote?.let {
-            BookingConfirmedActivity.createIntent(this, it, confirmedAt(detail), bookingDetails(detail))
-        }
-        RequestRoute.TRACKING -> quote?.let {
-            LiveTrackingActivity.createIntent(this, it, confirmedAt(detail), bookingDetails(detail))
-        }
-        RequestRoute.RATE_JOB -> quote?.let { RateJobActivity.createIntent(this, it) }
-    }
-
-    private fun confirmedAt(detail: RequestDetail): LocalDateTime = detail.calloutLocalTime ?: LocalDateTime.now()
-
-    private fun bookingDetails(detail: RequestDetail): BookingDetails = BookingDetails.of(
-        address = detail.preciseAddress.takeIf { detail.detailsDisclosed },
-        providerPhone = null
-    )
 
     private fun applyWindowInsets() {
         val header = findViewById<View>(R.id.requestDetailHeader)
