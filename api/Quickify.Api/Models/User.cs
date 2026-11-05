@@ -43,6 +43,14 @@ public class User
 
     public string? FcmToken { get; set; }
 
+    // ---------- Authorisation ----------
+
+    /// <summary>
+    /// Can review provider verification documents. Never settable through the API:
+    /// it is switched on directly in the database for one admin/test account.
+    /// </summary>
+    public bool IsAdmin { get; set; } = false;
+
 
     // ---------- Default address (customer) ----------
 
