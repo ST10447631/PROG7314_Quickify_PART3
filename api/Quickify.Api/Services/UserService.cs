@@ -178,7 +178,8 @@ if (request.FcmToken is not null) user.FcmToken = request.FcmToken.Trim();
 
         await _db.SaveChangesAsync(ct);
 
-        // Privacy: log the suburb only, never the full street address
+        // Privacy: log the suburb only, never the full street adgit checkout main
+                                                                 git pull origin maindress
         _logger.LogInformation("Default address saved for user {UserId} in {Suburb}", uid, geo.Suburb);
 
         return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
