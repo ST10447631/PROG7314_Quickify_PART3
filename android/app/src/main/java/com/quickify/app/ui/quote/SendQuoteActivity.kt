@@ -73,7 +73,7 @@ class SendQuoteActivity : AppCompatActivity() {
         requestId = intent.getStringExtra(EXTRA_REQUEST_ID).orEmpty()
         if (requestId.isEmpty()) {
             Log.e(tag, "Opened without a request id")
-            Toast.makeText(this, "Job not found.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, R.string.send_quote_job_not_found, Toast.LENGTH_LONG).show()
             finish()
             return
         }
@@ -109,15 +109,16 @@ class SendQuoteActivity : AppCompatActivity() {
 
     /** Shows what the provider is quoting on - suburb and distance only, never the exact address. */
     private fun showJobSummary() {
-        val category = intent.getStringExtra(EXTRA_CATEGORY) ?: "Job"
+        val category = intent.getStringExtra(EXTRA_CATEGORY) ?: getString(R.string.send_quote_job_fallback)
         val suburb = intent.getStringExtra(EXTRA_SUBURB) ?: ""
         val distance = intent.getDoubleExtra(EXTRA_DISTANCE, 0.0)
         val slotsUsed = intent.getIntExtra(EXTRA_SLOTS_USED, 0)
 
         findViewById<TextView>(R.id.tvJobTitle).text = category
         findViewById<TextView>(R.id.tvJobLocation).text =
-            if (suburb.isBlank()) "Nearby" else "$suburb - ${"%.1f".format(distance)} km away"
-        findViewById<TextView>(R.id.tvSlots).text = "$slotsUsed of 5 quote slots used"
+            if (suburb.isBlank()) getString(R.string.send_quote_nearby)
+            else getString(R.string.send_quote_location, suburb, distance)
+        findViewById<TextView>(R.id.tvSlots).text = getString(R.string.send_quote_slots, slotsUsed)
     }
 
     private fun setupListeners() {
@@ -127,13 +128,13 @@ class SendQuoteActivity : AppCompatActivity() {
     private fun sendQuote() {
         val amount = etAmount.text?.toString()?.trim()?.toDoubleOrNull()
         if (amount == null || amount < 50 || amount > 100_000) {
-            etAmount.error = "Enter a price between R50 and R100 000"
+            etAmount.error = getString(R.string.send_quote_amount_error)
             return
         }
 
         val arrival = selectedArrivalWindow()
         if (arrival == null) {
-            Toast.makeText(this, "Choose when you can arrive.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.send_quote_choose_arrival, Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -168,7 +169,7 @@ class SendQuoteActivity : AppCompatActivity() {
                             Log.d(tag, "Quote ${state.quote.id} sent for R${state.quote.amount}")
                             Toast.makeText(
                                 this@SendQuoteActivity,
-                                "Quote sent - R${state.quote.amount.toInt()}. You'll hear back if the customer accepts.",
+                                getString(R.string.send_quote_sent, state.quote.amount.toInt()),
                                 Toast.LENGTH_LONG
                             ).show()
                             setResult(RESULT_OK)
@@ -177,7 +178,7 @@ class SendQuoteActivity : AppCompatActivity() {
                         is SendQuoteUiState.Failed -> {
                             loadingOverlay.visibility = View.GONE
                             btnSend.isEnabled = true
-                            Toast.makeText(this@SendQuoteActivity, state.message, Toast.LENGTH_LONG).show()
+                            Toast.makeText(this@SendQuoteActivity, state.messageRes, Toast.LENGTH_LONG).show()
                             viewModel.reset()
                         }
                     }
