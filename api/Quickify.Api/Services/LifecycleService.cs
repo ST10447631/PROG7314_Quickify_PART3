@@ -17,15 +17,18 @@ public class LifecycleService : ILifecycleService
 
     private readonly QuickifyDbContext _db;
     private readonly IReliabilityService _reliability;
+    private readonly IPushNotificationService _pushService;
     private readonly ILogger<LifecycleService> _logger;
 
     public LifecycleService(
         QuickifyDbContext db,
         IReliabilityService reliability,
+        IPushNotificationService pushService,
         ILogger<LifecycleService> logger)
     {
         _db = db;
         _reliability = reliability;
+        _pushService = pushService;
         _logger = logger;
     }
 
@@ -64,6 +67,22 @@ public class LifecycleService : ILifecycleService
 
         await _db.SaveChangesAsync(ct);
 
+        // Notify the provider that the customer confirmed the time
+        var acceptedProviderId = AcceptedProviderId(request);
+        if (acceptedProviderId is not null)
+        {
+            var provider = await _db.Users.FindAsync(new object[] { acceptedProviderId }, ct);
+            if (provider?.FcmToken is not null)
+            {
+                _ = _pushService.SendPushAsync(
+                    provider.FcmToken,
+                    "Time Confirmed!",
+                    $"The customer confirmed the callout for {calloutTime:HH:mm}. Get ready!",
+                    requestId.ToString()
+                );
+            }
+        }
+
         _logger.LogInformation(
             "Request {RequestId} confirmed for {CalloutTime} - address and contact details released to the accepted provider",
             requestId, calloutTime);
@@ -89,6 +108,14 @@ public class LifecycleService : ILifecycleService
         request.Status = RequestStatus.EnRoute;
         await _db.SaveChangesAsync(ct);
 
+        // Notify the customer that the provider is on the way
+        _ = _pushService.SendPushAsync(
+            request.Customer.FcmToken,
+            "Provider is on the way!",
+            "Your provider is en route to your location.",
+            requestId.ToString()
+        );
+
         _logger.LogInformation("Provider {ProviderId} is en route to request {RequestId}", uid, requestId);
         return Respond(request, uid);
     }
@@ -112,6 +139,14 @@ public class LifecycleService : ILifecycleService
         request.CompletedAt = DateTime.UtcNow;
 
         await _db.SaveChangesAsync(ct);
+
+        // Notify the customer to rate the job
+        _ = _pushService.SendPushAsync(
+            request.Customer.FcmToken,
+            "Job Complete!",
+            "The provider marked the job as complete. Please take a moment to rate them.",
+            requestId.ToString()
+        );
 
         // The completed count and the tier are both derived from history by the
         // reliability service, so nothing is incremented by hand here - two writers
@@ -201,7 +236,6 @@ public class LifecycleService : ILifecycleService
             disclosed,
             disclosed ? request.PreciseAddress : null,
             disclosed ? request.AccessNotes : null,
-            // Each side sees the other party's number, never their own echoed back
             disclosed && !isOwner ? request.Customer.Phone : null,
             disclosed && isOwner ? provider?.Phone : null,
             provider?.ProviderProfile?.BusinessName,
