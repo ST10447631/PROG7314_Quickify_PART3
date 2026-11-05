@@ -75,7 +75,7 @@
         <activity
             android:name=".ui.provider.ProviderFeedActivity"
             android:exported="false"
-            android:label="Nearby jobs" />
+            android:label="@string/feed_label" />
 
         <activity android:name=".ui.provider.jobs.ProviderJobsActivity" android:exported="false" />
 
