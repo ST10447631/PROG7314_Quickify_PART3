@@ -13,7 +13,8 @@ data class UpdateProfileRequest(
     val language: String? = null,
     val jobAlertsEnabled: Boolean? = null,
     val marketingNotificationsEnabled: Boolean? = null,
-    val biometricEnabled: Boolean? = null
+    val biometricEnabled: Boolean? = null,
+    val fcmToken: String? = null
 )
 
 /**
