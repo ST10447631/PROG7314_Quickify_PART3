@@ -61,6 +61,8 @@
     <string name="session_provider_unavailable">Ingxenye yabahlinzeki ayikatholakali kule nguqulo.</string>
     <string name="role_error_already_set">Enye indima isivele igciniwe kule akhawunti.</string>
 
+    <string name="home_problem_continue">Qhubeka</string>
+
     <string name="settings_title">Izilungiselelo</string>
     <string name="settings_subtitle">Phatha iphrofayela yakho, okuthandayo nekheli</string>
     <string name="settings_profile_heading">IPHROFAYELA</string>
