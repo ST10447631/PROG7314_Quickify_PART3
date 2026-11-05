@@ -43,7 +43,10 @@ class AccountActivity : AppCompatActivity() {
         setupBottomNav(NavTab.ACCOUNT)
         showIdentity()
 
-        findViewById<View>(R.id.btnSignOut).setOnClickListener { signOut() }
+        findViewById<View>(R.id.btnSignOut).setOnClickListener {
+            it.isEnabled = false
+            signOut()
+        }
     }
 
     private fun applyWindowInsets() {

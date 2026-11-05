@@ -4,44 +4,33 @@ import android.os.Bundle
 import android.text.format.DateUtils
 import android.util.Log
 import android.view.View
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
+import com.quickify.app.push.PushTokenSync
 import com.quickify.app.ui.common.setupBackButton
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class NotificationsActivity : AppCompatActivity() {
 
     private val tag = "NotificationsActivity"
 
-    private val events = listOf(
-        NotificationEvent(
-            id = "sample-1",
-            type = NotificationType.PROVIDER_EN_ROUTE,
-            title = "Provider en route",
-            description = "Swift Callout Co is on the way, about 12 min away.",
-            timestampMillis = System.currentTimeMillis() - 2 * DateUtils.MINUTE_IN_MILLIS
-        ),
-        NotificationEvent(
-            id = "sample-2",
-            type = NotificationType.JOB_CONFIRMED,
-            title = "Job confirmed",
-            description = "Swift Callout Co confirmed your callout for today.",
-            timestampMillis = System.currentTimeMillis() - 65 * DateUtils.MINUTE_IN_MILLIS
-        ),
-        NotificationEvent(
-            id = "sample-3",
-            type = NotificationType.NEW_QUOTE,
-            title = "New quote received",
-            description = "Reliable Trades quoted R720 for your request.",
-            timestampMillis = System.currentTimeMillis() - 3 * DateUtils.HOUR_IN_MILLIS
-        )
-    )
+    @Inject
+    lateinit var pushTokenSync: PushTokenSync
+
+    private val viewModel: NotificationsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,7 +40,13 @@ class NotificationsActivity : AppCompatActivity() {
 
         setupBackButton()
         applyWindowInsets()
-        populateEvents()
+        pushTokenSync.logTokenIfDebuggable()
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.events.collect { events -> if (events != null) render(events) }
+            }
+        }
     }
 
     private fun applyWindowInsets() {
@@ -68,26 +63,27 @@ class NotificationsActivity : AppCompatActivity() {
         }
     }
 
-    private fun populateEvents() {
-        if (events.isEmpty()) {
-            findViewById<View>(R.id.tvNotificationsEmpty).visibility = View.VISIBLE
-            return
-        }
+    private fun render(events: List<NotificationEvent>) {
+        findViewById<View>(R.id.tvNotificationsEmpty).visibility = if (events.isEmpty()) View.VISIBLE else View.GONE
 
         val container = findViewById<LinearLayout>(R.id.notificationList)
+        container.removeAllViews()
         val now = System.currentTimeMillis()
-        events.sortedByDescending { it.timestampMillis }.forEach { event ->
+        events.forEach { event ->
             val card = layoutInflater.inflate(R.layout.item_notification, container, false)
-            card.findViewById<ImageView>(R.id.iconNotification).setImageResource(event.type.iconRes)
             card.findViewById<TextView>(R.id.tvNotificationTitle).text = event.title
             card.findViewById<TextView>(R.id.tvNotificationDesc).text = event.description
             card.findViewById<TextView>(R.id.tvNotificationTime).text = DateUtils.getRelativeTimeSpanString(
                 event.timestampMillis, now, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE
             )
-            card.setOnClickListener {
-                Log.d(tag, "Notification tapped: ${event.type} (${event.id}) \"${event.title}\"")
-                // TODO: deep-link to the screen this notification refers to (quotes, booking or
-                //  live tracking) once real notifications carry the request / quote id.
+            val requestId = event.requestId
+            if (requestId != null) {
+                card.setOnClickListener {
+                    startActivity(NotificationRouteActivity.createIntent(this, requestId, unlocked = true))
+                }
+            } else {
+                card.isClickable = false
+                card.isFocusable = false
             }
             container.addView(card)
         }
