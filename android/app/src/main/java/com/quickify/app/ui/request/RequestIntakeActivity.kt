@@ -28,6 +28,9 @@ import com.quickify.app.network.dto.IntakeQuestionDto
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.ui.category.displayName
 import com.quickify.app.ui.category.getCategoryExtra
+import com.quickify.app.ui.category.intakeOptionLabel
+import com.quickify.app.ui.category.intakeQuestionLabel
+import com.quickify.app.ui.category.label
 import com.quickify.app.ui.common.applySelectedStyle
 import com.quickify.app.ui.location.ConfirmLocationActivity
 import com.quickify.app.ui.common.setupBackButton
@@ -77,7 +80,7 @@ class RequestIntakeActivity : AppCompatActivity() {
             finish()
             return
         }
-        findViewById<TextView>(R.id.tvIntakeCategory).text = category.displayName
+        findViewById<TextView>(R.id.tvIntakeCategory).text = category.label(this)
 
         selectedUrgency = savedInstanceState?.getString(STATE_URGENCY)?.let { Urgency.valueOf(it) }
         val restoredAnswers = savedInstanceState?.getBundle(STATE_ANSWERS)
@@ -191,8 +194,9 @@ class RequestIntakeActivity : AppCompatActivity() {
         val container = findViewById<LinearLayout>(R.id.intakeQuestionsContainer)
         questions.forEach { question ->
             val key = question.key
-            val label = question.label
-            if (key.isNullOrBlank() || label.isNullOrBlank()) return@forEach
+            val apiLabel = question.label
+            if (key.isNullOrBlank() || apiLabel.isNullOrBlank()) return@forEach
+            val label = intakeQuestionLabel(key, apiLabel)
 
             val view = when (question.type) {
                 TYPE_YES_NO -> createYesNoQuestion(container, key, restored[key])
@@ -233,10 +237,11 @@ class RequestIntakeActivity : AppCompatActivity() {
     private fun createSelectQuestion(parent: ViewGroup, key: String, options: List<String>, restored: String?): View {
         val view = layoutInflater.inflate(R.layout.item_question_select, parent, false)
         val dropdown = view.findViewById<MaterialAutoCompleteTextView>(R.id.dropdownAnswer)
-        dropdown.setAdapter(ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, options))
+        val optionLabels = options.map { intakeOptionLabel(it) }
+        dropdown.setAdapter(ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, optionLabels))
         restored?.takeIf { it in options }?.let {
             answers[key] = it
-            dropdown.setText(it, false)
+            dropdown.setText(intakeOptionLabel(it), false)
         }
         dropdown.setOnItemClickListener { _, _, position, _ ->
             answers[key] = options[position]

@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.quickify.app.R
 import com.quickify.app.ui.category.CategorySelectionActivity
+import com.quickify.app.ui.category.categoryLabel
 import com.quickify.app.ui.common.EmptyStateView
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.NavTab
@@ -94,7 +95,7 @@ class RequestsActivity : AppCompatActivity() {
         list.removeAllViews()
         requests.forEach { request ->
             val card = layoutInflater.inflate(R.layout.item_request, list, false)
-            card.findViewById<TextView>(R.id.tvRequestCategory).text = request.categoryName
+            card.findViewById<TextView>(R.id.tvRequestCategory).text = card.context.categoryLabel(request.categoryId, request.categoryName)
             card.findViewById<TextView>(R.id.badgeRequestStatus).showRequestStatus(request.progress)
             card.findViewById<TextView>(R.id.tvRequestDescription).apply {
                 text = request.description

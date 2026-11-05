@@ -1,5 +1,6 @@
 ﻿package com.quickify.app.ui.quote
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.quickify.app.data.QuoteRepository
@@ -16,7 +17,7 @@ sealed interface SendQuoteUiState {
     data object Ready : SendQuoteUiState
     data object Sending : SendQuoteUiState
     data class Sent(val quote: QuoteResponse) : SendQuoteUiState
-    data class Failed(val message: String) : SendQuoteUiState
+    data class Failed(@StringRes val messageRes: Int) : SendQuoteUiState
 }
 
 /**
@@ -43,7 +44,7 @@ class SendQuoteViewModel @Inject constructor(
         viewModelScope.launch {
             repository.submitQuote(requestId, amount, arrivalWindow, note)
                 .onSuccess { _state.value = SendQuoteUiState.Sent(it) }
-                .onFailure { _state.value = SendQuoteUiState.Failed(repository.messageFor(it)) }
+                .onFailure { _state.value = SendQuoteUiState.Failed(repository.messageResFor(it)) }
         }
     }
 

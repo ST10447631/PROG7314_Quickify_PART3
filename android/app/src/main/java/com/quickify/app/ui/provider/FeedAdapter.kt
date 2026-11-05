@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.quickify.app.R
 import com.quickify.app.network.dto.FeedItemResponse
+import com.quickify.app.ui.category.categoryLabel
 
 /**
  * Cards for the provider's job feed. Shows the suburb and distance only -
@@ -38,26 +39,28 @@ class FeedAdapter(
 
         fun bind(job: FeedItemResponse) {
             // Emergencies stand out so providers can prioritise them
-            val (label, colour) = when (job.urgency) {
-                "Emergency" -> "EMERGENCY" to "#D32F2F"
-                "SameDay" -> "SAME DAY" to "#F57C00"
-                else -> "FLEXIBLE" to "#388E3C"
+            val (labelRes, colour) = when (job.urgency) {
+                "Emergency" -> R.string.feed_urgency_emergency to "#D32F2F"
+                "SameDay" -> R.string.feed_urgency_same_day to "#F57C00"
+                else -> R.string.feed_urgency_flexible to "#388E3C"
             }
-            tvUrgency.text = label
+            tvUrgency.setText(labelRes)
             tvUrgency.setTextColor(Color.parseColor(colour))
 
-            tvTitle.text = "${job.categoryName} · ${job.suburb}"
+            tvTitle.text = "${itemView.context.categoryLabel(job.categoryId, job.categoryName)} · ${job.suburb}"
             tvDescription.text = job.descriptionPreview
-            tvMeta.text = "%.1f km away · %d of %d quotes".format(job.distanceKm, job.activeQuoteCount, job.maxQuotes)
+            tvMeta.text = itemView.context.getString(
+                R.string.feed_job_meta, job.distanceKm, job.activeQuoteCount, job.maxQuotes
+            )
 
-            val badge = when {
-                job.myQuoteStatus == "Pending" -> "You quoted"
-                job.myQuoteStatus == "Accepted" -> "Accepted"
-                job.quoteSlotsFull -> "Full"
+            val badgeRes = when {
+                job.myQuoteStatus == "Pending" -> R.string.feed_badge_quoted
+                job.myQuoteStatus == "Accepted" -> R.string.feed_badge_accepted
+                job.quoteSlotsFull -> R.string.feed_badge_full
                 else -> null
             }
-            tvBadge.text = badge
-            tvBadge.visibility = if (badge == null) View.GONE else View.VISIBLE
+            badgeRes?.let { tvBadge.setText(it) }
+            tvBadge.visibility = if (badgeRes == null) View.GONE else View.VISIBLE
 
             itemView.setOnClickListener { onJobClick(job) }
         }

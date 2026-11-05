@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="send_quote_title">Send quote</string>
+    <string name="send_quote_price_heading">YOUR PRICE</string>
+    <string name="send_quote_amount_hint">Amount</string>
+    <string name="send_quote_amount_helper">This is what the customer compares and accepts</string>
+    <string name="send_quote_arrival_heading">WHEN CAN YOU ARRIVE?</string>
+    <string name="send_quote_within_1_hour">Within 1 hr</string>
+    <string name="send_quote_within_3_hours">Within 3 hrs</string>
+    <string name="send_quote_today">Today</string>
+    <string name="send_quote_tomorrow">Tomorrow</string>
+    <string name="send_quote_note_heading">NOTE TO CUSTOMER (OPTIONAL)</string>
+    <string name="send_quote_note_hint">What the price covers</string>
+    <string name="send_quote_privacy">Your business name and quote are visible to the customer. Their exact address and phone number are only shared with you if they accept and confirm a time.</string>
+    <string name="send_quote_job_not_found">Job not found.</string>
+    <string name="send_quote_job_fallback">Job</string>
+    <string name="send_quote_nearby">Nearby</string>
+    <string name="send_quote_location">%1$s - %2$.1f km away</string>
+    <string name="send_quote_slots">%1$d of 5 quote slots used</string>
+    <string name="send_quote_amount_error">Enter a price between R50 and R100 000</string>
+    <string name="send_quote_choose_arrival">Choose when you can arrive.</string>
+    <string name="send_quote_sent">Quote sent - R%1$d. You\'ll hear back if the customer accepts.</string>
+    <string name="send_quote_error_conflict">This job already has the maximum of 5 quotes, or you\'ve already quoted on it.</string>
+    <string name="send_quote_error_forbidden">You can\'t quote on this job - check your categories and travel radius.</string>
+    <string name="send_quote_error_gone">This job is no longer available.</string>
+    <string name="send_quote_error_sign_in">Please sign in again.</string>
+    <string name="send_quote_error_generic">Couldn\'t send your quote. Check your connection and try again.</string>
+</resources>

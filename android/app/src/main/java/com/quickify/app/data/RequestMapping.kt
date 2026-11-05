@@ -59,7 +59,8 @@ fun ServiceRequestSummaryResponse.toSummary(): RequestSummary? {
         progress = status.toProgress(),
         suburb = suburb.orEmpty().trim(),
         quoteCount = quoteCount,
-        createdAt = parseServerInstant(createdAt)
+        createdAt = parseServerInstant(createdAt),
+        categoryId = categoryId?.takeIf { it.isNotBlank() }
     )
 }
 

@@ -8,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -20,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
 import com.quickify.app.network.dto.FeedItemResponse
+import com.quickify.app.ui.category.categoryLabel
 import com.quickify.app.ui.provider.jobs.ProviderJobsActivity
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.ui.quote.SendQuoteActivity
@@ -103,33 +105,33 @@ class ProviderFeedActivity : AppCompatActivity() {
                             adapter.submitList(state.jobs)
                             Log.d(tag, "Showing ${state.jobs.size} nearby jobs")
                         }
-                        is FeedUiState.Empty -> showMessage(state.message)
-                        is FeedUiState.Error -> showMessage(state.message)
+                        is FeedUiState.Empty -> showMessage(state.messageRes)
+                        is FeedUiState.Error -> showMessage(state.messageRes)
                     }
                 }
             }
         }
     }
 
-    private fun showMessage(message: String) {
+    private fun showMessage(@StringRes messageRes: Int) {
         adapter.submitList(emptyList())
-        tvEmpty.text = message
+        tvEmpty.setText(messageRes)
         tvEmpty.visibility = View.VISIBLE
     }
 
     private fun onJobClicked(job: FeedItemResponse) {
         when {
             job.myQuoteStatus == "Pending" ->
-                Toast.makeText(this, "You've already quoted on this job.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.feed_already_quoted, Toast.LENGTH_SHORT).show()
             job.quoteSlotsFull ->
-                Toast.makeText(this, "This job already has the maximum of 5 quotes.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.feed_slots_full, Toast.LENGTH_SHORT).show()
             else -> {
                 Log.d(tag, "Opening Send Quote for request ${job.requestId}")
                 startActivity(
                     SendQuoteActivity.intent(
                         this,
                         requestId = job.requestId,
-                        categoryName = job.categoryName,
+                        categoryName = categoryLabel(job.categoryId, job.categoryName),
                         suburb = job.suburb,
                         distanceKm = job.distanceKm,
                         slotsUsed = job.activeQuoteCount

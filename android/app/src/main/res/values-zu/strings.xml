@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_tagline">Ochwepheshe abaqinisekisiwe. Ukufika ngokushesha.</string>
+    <string name="sign_in_feature_verified">Ochwepheshe abanezitifiketi &amp; abaqinisekisiwe</string>
+    <string name="sign_in_feature_tracking">Landela umsebenzi wakho bukhoma</string>
+    <string name="sign_in_feature_private">Ikheli lakho liyimfihlo kuze kuqinisekiswe</string>
+    <string name="sign_in_google">Qhubeka nge-Google</string>
+    <string name="sign_in_terms">Ngokuqhubeka uyavuma\nImigomo Yesevisi neNqubomgomo Yobumfihlo ye-Quickify</string>
+
+    <string name="role_title">Uzoyisebenzisa kanjani i-Quickify?</string>
+    <string name="role_subtitle">Lokhu ngeke kushintshwe kamuva</string>
+    <string name="role_need_help_title">Ngidinga usizo</string>
+    <string name="role_need_help_desc">Cela opulamba, osogesi nabanye ochwepheshe abaseduze nawe</string>
+    <string name="role_provider_title">Nginikeza izinsiza</string>
+    <string name="role_provider_desc">Thola izicelo zomsebenzi eziseduze bese uthumela amakhotheshini</string>
+
+    <string name="home_greeting_named">Sawubona, %1$s</string>
+    <string name="home_greeting_generic">Siyakwamukela futhi</string>
+    <string name="home_headline">Udinga usizo ngani?</string>
+    <string name="home_problem_hint">Chaza inkinga</string>
+    <string name="home_problem_helper">Uma unikeza imininingwane eminingi, uthola amakhotheshini angcono</string>
+    <string name="home_add_photo">Engeza isithombe</string>
+    <string name="home_categories_title">Bheka ngezigaba</string>
+    <string name="home_active_title">Isicelo esisebenzayo</string>
+    <string name="home_active_empty_title">Azikho izicelo ezisebenzayo</string>
+    <string name="home_active_empty_desc">Uma ucela usizo, ungalandela umsebenzi wakho lapha.</string>
+
+    <string name="category_step_label">Isicelo esisha — Isinyathelo 1 kwezi-4</string>
+    <string name="category_select_title">Udingani?</string>
+    <string name="category_continue">Qhubeka</string>
+
+    <string name="intake_step_label">Isicelo esisha — Isinyathelo 2 kwezi-4</string>
+    <string name="intake_description_hint">Kwenzakalani?</string>
+    <string name="intake_photos_title">Engeza izithombe (uma uthanda)</string>
+    <string name="intake_photos_helper">Izithombe ezifika ku-3 zisiza ochwepheshe banikeze intengo enembile</string>
+    <string name="intake_urgency_title">Kuphuthuma kangakanani?</string>
+    <string name="urgency_emergency">Isimo esiphuthumayo</string>
+    <string name="urgency_emergency_desc">Okuthile okuphuthumayo noma okuyingozi okungeke kulinde</string>
+    <string name="urgency_emergency_badge">Yazisa ochwepheshe ngokushesha</string>
+    <string name="urgency_same_day">Namuhla</string>
+    <string name="urgency_same_day_desc">Udinga usizo namuhla</string>
+    <string name="urgency_flexible">Noma nini</string>
+    <string name="urgency_flexible_desc">Noma yisiphi isikhathi ezinsukwini ezimbalwa ezizayo</string>
+
+    <string name="location_step_label">Isicelo esisha — Isinyathelo 3 kwezi-4</string>
+    <string name="location_title">Qinisekisa indawo</string>
+    <string name="location_home_label">Ekhaya</string>
+    <string name="location_precision_caption">Ochwepheshe babona indawo cishe ngaphakathi kuka-1,1 km</string>
+    <string name="location_privacy_note">Ikheli lakho eliqondile lidalulwa kuphela uma umhlinzeki eseqinisekisiwe.</string>
+    <string name="location_send_request">Thumela isicelo</string>
+
+    <string name="sent_title">Isicelo sithunyelwe</string>
+    <string name="sent_notifying">Yazisa ochwepheshe abaseduze e-%1$s</string>
+    <string name="sent_expires">Siphelelwa yisikhathi emahoreni angu-24</string>
+    <string name="sent_waiting">Silinde amakhotheshini...</string>
+
+    <plurals name="quotes_title">
+        <item quantity="one">%d ikhotheshini</item>
+        <item quantity="other">%d amakhotheshini</item>
+    </plurals>
+    <string name="quote_distance">%1$.1f km kude</string>
+    <string name="rating_description">Isilinganiso %1$.1f kwezi-5</string>
+    <string name="rating_new_provider">Umhlinzeki omusha</string>
+    <string name="tier_bronze">Ithusi</string>
+    <string name="tier_silver">Isiliva</string>
+    <string name="tier_gold">Igolide</string>
+    <string name="arrival_within_1_hour">Ufika kungakapheli ihora eli-1</string>
+    <string name="arrival_within_3_hours">Ufika kungakapheli amahora ama-3</string>
+    <string name="arrival_today">Ufika namuhla</string>
+    <string name="arrival_tomorrow">Ufika kusasa</string>
+
+    <plurals name="quote_reviews">
+        <item quantity="one">%d umbono</item>
+        <item quantity="other">%d imibono</item>
+    </plurals>
+    <string name="quote_detail_tier_badge">Uchwepheshe: %1$s</string>
+    <string name="quote_detail_price_label">Intengo ekhotheshiwe</string>
+    <string name="quote_detail_accept">Yamukela le khotheshini</string>
+    <string name="quote_detail_message">Thumela umlayezo ngaphambi kokunquma</string>
+
+    <string name="confirm_time_title">Qinisekisa isikhathi sokufika</string>
+    <string name="confirm_time_price_label">Intengo eyamukelwe</string>
+    <string name="confirm_time_today">Namuhla</string>
+    <string name="confirm_time_tomorrow">Kusasa</string>
+    <plurals name="confirm_time_in_minutes">
+        <item quantity="one">cishe emzuzwini ongu-%d</item>
+        <item quantity="other">cishe emizuzwini engu-%d</item>
+    </plurals>
+    <plurals name="confirm_time_in_hours">
+        <item quantity="one">cishe ehoreni elingu-%d</item>
+        <item quantity="other">cishe emahoreni angu-%d</item>
+    </plurals>
+    <string name="request_summary_title">Mayelana nalo msebenzi</string>
+    <string name="confirm_time_next_title">Okulandelayo</string>
+    <string name="confirm_time_next_message">Ukuqinisekisa kudalula ikheli lakho nenombolo yokuxhumana ku-%1$s ukuze bakwazi ukukuthola.</string>
+    <string name="confirm_time_confirm">Qinisekisa %1$s</string>
+    <string name="confirm_time_suggest">Phakamisa esinye isikhathi</string>
+
+    <string name="booked_title">Ukubhuka kuqinisekisiwe</string>
+    <string name="booked_subheading">%1$s ufika %2$s ngo-%3$s</string>
+    <string name="booked_day_today">namuhla</string>
+    <string name="booked_day_tomorrow">kusasa</string>
+    <string name="booked_day_on">ngo-%1$s</string>
+    <string name="booked_agreed_price">Intengo okuvunyelwene ngayo</string>
+    <string name="booked_address_label">Ikheli lokufika</string>
+    <string name="booked_payment_label">Inkokhelo</string>
+    <string name="booked_payment_note">Inkokhelo ihlelwa ngqo nomhlinzeki wakho. I-Quickify ayiphathi izinkokhelo.</string>
+    <string name="booked_cancel">Khansela ukubhuka</string>
+    <string name="booked_back_to_home">Buyela ekhaya</string>
+
+    <string name="track_truck_description">Imoto yomhlinzeki</string>
+    <string name="track_call">Shaya ucingo</string>
+    <string name="track_message">Umlayezo</string>
+
+    <string name="rate_heading">Umsebenzi uphelile — %1$s wenze kanjani?</string>
+    <string name="rate_star_description">Izinkanyezi %1$d kwezingu-%2$d</string>
+    <string name="rate_review_hint">Engeza umbono ukusiza amanye amakhasimende…</string>
+    <string name="rate_double_blind_note">Umbono wakho uhlala ufihliwe kuze kube wena nomhlinzeki senilinganisile.</string>
+    <string name="rate_submit">Thumela isilinganiso</string>
+    <string name="rate_submitting">Ithumela isilinganiso sakho…</string>
+    <string name="rate_skip">Yeqa okwamanje</string>
+
+    <string name="nav_home">Ikhaya</string>
+    <string name="nav_requests">Izicelo</string>
+    <string name="nav_account">I-akhawunti</string>
+    <string name="nav_coming_soon">Maduze</string>
+
+    <string name="account_title">I-akhawunti</string>
+    <string name="account_name_fallback">Umsebenzisi we-Quickify</string>
+    <string name="account_sign_out">Phuma</string>
+
+    <string name="notifications_title">Izaziso</string>
+    <string name="notifications_empty">Azikho izaziso okwamanje. Izibuyekezo zezicelo zakho zizovela lapha.</string>
+
+    <string name="categories_loading">Ilayisha izigaba…</string>
+    <string name="load_slow_hint">Isasebenza. Iseva yethu kungenzeka ivuka, okungathatha kufika emasekhondini angu-30.</string>
+    <string name="load_error_no_internet_title">Akukho ukuxhumana ne-inthanethi</string>
+    <string name="load_error_no_internet_message">Hlola ukuxhumana kwakho bese uzama futhi.</string>
+    <string name="load_error_server_title">Kukhona okungahambanga kahle ngasohlangothini lwethu</string>
+    <string name="load_error_server_message">Asikwazanga ukufinyelela iseva. Sicela uzame futhi emva kwesikhashana.</string>
+    <string name="load_retry">Zama futhi</string>
+
+    <string name="intake_questions_title">Imibuzo embalwa esheshayo</string>
+    <string name="question_label_optional">%1$s (uma uthanda)</string>
+    <string name="question_select_hint">Khetha okukodwa</string>
+    <string name="question_text_hint">Bhala impendulo yakho</string>
+    <string name="answer_yes">Yebo</string>
+    <string name="answer_no">Cha</string>
+
+    <string name="location_sending">Iyathumela…</string>
+    <string name="location_address_loading">Ilayisha ikheli lakho…</string>
+    <string name="load_error_unauthorized_title">Uphumile ku-akhawunti</string>
+    <string name="load_error_unauthorized_message">Ngena futhi, bese uzama futhi.</string>
+
+    <string name="status_requested">Kucelwe</string>
+    <string name="status_quoted">Kunikezwe ikhotheshini</string>
+    <string name="status_accepted">Kwamukelwe</string>
+    <string name="status_confirmed">Kuqinisekisiwe</string>
+    <string name="status_en_route">Usendleleni</string>
+    <string name="status_completed">Kuqediwe</string>
+    <string name="status_timeline_description">Isimo: %1$s, isinyathelo %2$d kwezingu-%3$d</string>
+
+    <string name="sign_in_session_check_failed">Asikwazanga ukuhlola i-akhawunti yakho. Siqhubeka ekukhetheni indima.</string>
+    <string name="sign_in_checking_account">Ihlola i-akhawunti yakho…</string>
+
+    <string name="quotes_heading">Amakhotheshini</string>
+    <string name="quotes_loading">Ilayisha amakhotheshini…</string>
+    <string name="quotes_empty_title">Awekho amakhotheshini okwamanje</string>
+    <string name="quotes_empty_message">Ochwepheshe abakathumeli ikhotheshini yalesi sicelo. Buya ubheke maduze.</string>
+    <plurals name="quote_jobs_completed">
+        <item quantity="one">%d umsebenzi uqediwe</item>
+        <item quantity="other">%d imisebenzi iqediwe</item>
+    </plurals>
+    <string name="quote_detail_accepting">Iyamukela…</string>
+    <string name="quote_unavailable_title">Le khotheshini ayisatholakali</string>
+    <string name="quote_unavailable_message">Isicelo kungenzeka sivaliwe, noma uchwepheshe uhoxise ikhotheshini yakhe. Buyela emuva ukuze ubone amakhotheshini akhona.</string>
+    <string name="sent_check_trouble">Kunenkinga yokuhlola amakhotheshini. Sizoqhubeka sizama.</string>
+
+    <string name="status_notice_cancelled">Lesi sicelo sikhanseliwe.</string>
+    <string name="status_notice_expired">Lesi sicelo siphelelwe yisikhathi ngaphambi kokubhukwa.</string>
+    <string name="status_notice_unavailable">Asikwazanga ukulayisha isimo sakamuva. Siyazama futhi…</string>
+
+    <string name="confirm_time_confirming">Iyaqinisekisa…</string>
+    <string name="lifecycle_rejected_title">Asikwazanga ukubuyekeza ukubhuka kwakho</string>
+    <string name="lifecycle_rejected_message">Lokhu kubhuka ngeke kushintshwe njengamanje. Buyela emuva uhlole isimo sakho.</string>
+    <string name="booked_cancel_dialog_title">Khansela lokhu kubhuka?</string>
+    <string name="booked_cancel_dialog_keep">Gcina ukubhuka</string>
+    <string name="booked_cancelling">Iyakhansela…</string>
+    <string name="booked_cancelled_toast">Ukubhuka kukhanseliwe</string>
+    <string name="booked_phone_unavailable">Inombolo yocingo ayikatholakali</string>
+    <string name="booked_phone_label">Shayela umhlinzeki</string>
+    <string name="booked_address_unavailable">Ikheli alikatholakali</string>
+    <string name="track_call_unavailable">Inombolo yomhlinzeki wakho izovela lapha uma isitholakala.</string>
+    <string-array name="booked_cancel_reasons">
+        <item>Akusadingeki</item>
+        <item>Ngikuxazulule ngokwami</item>
+        <item>Ngithole omunye umhlinzeki</item>
+        <item>Okunye</item>
+    </string-array>
+
+    <string name="requests_title">Izicelo zakho</string>
+    <string name="requests_loading">Ilayisha izicelo zakho…</string>
+    <string name="requests_empty_title">Azikho izicelo okwamanje</string>
+    <string name="requests_empty_message">Uma ucela usizo, izicelo zakho zizovela lapha.</string>
+    <string name="requests_empty_action">Yenza isicelo</string>
+    <string name="status_cancelled">Kukhanseliwe</string>
+    <string name="status_expired">Kuphelelwe yisikhathi</string>
+    <string name="status_unknown">Akwaziwa</string>
+    <string name="nav_requests_open_description">Izicelo</string>
+    <string name="request_detail_sent">Kuthunyelwe</string>
+    <string name="request_detail_expires">Kuphelelwa yisikhathi</string>
+    <string name="request_detail_quotes">Amakhotheshini</string>
+    <string name="request_detail_callout">Isikhathi sokufika</string>
+    <string name="request_detail_address">Ikheli</string>
+    <string name="request_detail_description_label">Okucelile</string>
+    <string name="request_detail_loading">Ilayisha isicelo…</string>
+    <string name="request_action_awaiting_quotes">Hlola amakhotheshini</string>
+    <string name="request_action_view_quotes">Qhathanisa amakhotheshini</string>
+    <string name="request_action_confirm_time">Qinisekisa isikhathi sokufika</string>
+    <string name="request_action_rate_job">Linganisa lo msebenzi</string>
+    <string name="request_action_already_rated">Usuwulinganisile lo msebenzi</string>
+    <string name="request_action_booking">Bheka ukubhuka</string>
+    <string name="request_action_tracking">Landela umhlinzeki</string>
+    <string name="request_action_opening">Iyavula…</string>
+    <string name="request_action_no_quote">Asikwazanga ukuthola ikhotheshini eyamukelwe yalesi sicelo. Zama futhi emva kwesikhashana.</string>
+    <string name="intake_description_helper">Okungenani izinhlamvu ezingu-%1$d</string>
+    <string name="sent_message">Sizokwazisa uma uchwepheshe ephendula</string>
+    <string name="map_location_unavailable">Indawo ayitholakali</string>
+    <string name="location_map_description">Imephu yendawo yakho elinganiselwayo</string>
+    <string name="track_map_description">Imephu ebonisa lapho umsebenzi uzokwenzelwa khona</string>
+    <string name="provider_jobs_title">Imisebenzi yakho</string>
+    <string name="provider_jobs_active_heading">Esebenzayo</string>
+    <string name="provider_jobs_completed_heading">Eqediwe</string>
+    <string name="provider_job_action_rate">Linganisa ikhasimende</string>
+    <string name="provider_job_rate_fallback_name">ikhasimende</string>
+    <string name="rate_double_blind_note_provider">Umbono wakho uhlala ufihliwe kuze kube wena nekhasimende senilinganisile.</string>
+    <string name="provider_jobs_loading">Ilayisha imisebenzi yakho…</string>
+    <string name="provider_jobs_empty_title">Ayikho imisebenzi eqinisekisiwe</string>
+    <string name="provider_jobs_empty_message">Imisebenzi oyitholayo futhi ikhasimende liyiqinisekise izovela lapha.</string>
+    <string name="provider_job_action_en_route">Maka usendleleni</string>
+    <string name="provider_job_action_complete">Maka kuqediwe</string>
+    <string name="provider_job_action_working">Iyabuyekeza…</string>
+    <string name="provider_job_rejected">Lo msebenzi ngeke ubuyekezwe njengamanje. Isimo sawo kungenzeka sishintshile.</string>
+    <string name="provider_job_customer">Ikhasimende: %1$s</string>
+    <string name="provider_job_address">Ikheli: %1$s</string>
+    <string name="provider_job_access_notes">Amanothi okungena: %1$s</string>
+    <string name="provider_job_phone">Ucingo: %1$s</string>
+    <string name="provider_job_details_locked">Ikheli nemininingwane yokuxhumana kuzovela lapha uma ikhasimende seliqinisekisa isikhathi.</string>
+    <string name="provider_job_action_waiting">Kulindwe ukuthi ikhasimende liqinisekise</string>
+    <string name="provider_my_jobs">Imisebenzi yami</string>
+    <string name="back_button_description">Emuva</string>
+    <string name="quote_detail_section_quote">Ikhotheshini</string>
+    <string name="quote_detail_section_document">Idokhumenti enamathiselwe</string>
+    <string name="quote_detail_section_note">Umlayezo ovela kuchwepheshe</string>
+
+    <string name="provider_onb_step_business">Isinyathelo 1 kwezi-3: Ibhizinisi lakho</string>
+    <string name="provider_onb_business_title">Sitshele ngebhizinisi lakho</string>
+    <string name="provider_onb_business_subtitle">Amakhasimende abona igama lebhizinisi lakho kumakhotheshini.</string>
+    <string name="provider_onb_business_name_hint">Igama lebhizinisi</string>
+    <string name="provider_onb_business_email_hint">I-imeyili yebhizinisi (uma uthanda)</string>
+    <string name="provider_onb_phone_hint">Inombolo yeselula</string>
+    <string name="provider_onb_name_too_short">Faka okungenani izinhlamvu ezi-2</string>
+    <string name="provider_onb_name_too_long">Makube ngaphansi kwezinhlamvu ezingu-120</string>
+    <string name="provider_onb_email_invalid">Lokho akubukeki njengekheli le-imeyili</string>
+    <string name="provider_onb_phone_invalid">Faka inombolo yeselula yaseNingizimu Afrika evumelekile, isb. 082 123 4567</string>
+    <string name="provider_onb_continue">Qhubeka</string>
+    <string name="provider_home_greeting">Siyakwamukela futhi</string>
+    <string name="provider_home_headline">Imisebenzi eseduze nawe</string>
+    <string name="provider_home_section_title">Izicelo ezivuliwe</string>
+    <string name="provider_home_section_subtitle">Ezigabeni zakho nasebangeni lokuhamba</string>
+    <string name="provider_home_refresh">Vuselela</string>
+    <string name="provider_nav_sign_out">Phuma</string>
+    <string name="provider_sign_out_title">Uyaphuma?</string>
+    <string name="provider_sign_out_message">Kuzodingeka ungene nge-Google futhi ukuze ubone imisebenzi yakho.</string>
+    <string name="provider_sign_out_confirm">Phuma</string>
+</resources>
