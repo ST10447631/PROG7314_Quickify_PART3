@@ -61,6 +61,8 @@
     <string name="session_provider_unavailable">Die verskafferervaring is nog nie in hierdie weergawe beskikbaar nie.</string>
     <string name="role_error_already_set">\'n Ander rol is reeds op hierdie rekening gestoor.</string>
 
+    <string name="home_problem_continue">Gaan voort</string>
+
     <string name="settings_title">Instellings</string>
     <string name="settings_subtitle">Bestuur jou profiel, voorkeure en adres</string>
     <string name="settings_profile_heading">PROFIEL</string>
