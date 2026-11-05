@@ -11,6 +11,8 @@ using Microsoft.OpenApi;
 using Quickify.Api.Data;
 using Quickify.Api.Services;
 using Quickify.Api.Services.Geocoding;
+using FirebaseAdmin;
+using Google.Apis.Auth.OAuth2;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -89,7 +91,15 @@ builder.Services.AddScoped<ILifecycleService, LifecycleService>();
 builder.Services.AddScoped<IReliabilityService, ReliabilityService>();
 builder.Services.AddScoped<IRatingService, RatingService>();
 builder.Services.AddScoped<IPushNotificationService, PushNotificationService>();
-
+// Initialize Firebase Admin for push notifications
+var firebaseKeyPath = Path.Combine(builder.Environment.ContentRootPath, "firebase-service-account.json");
+if (File.Exists(firebaseKeyPath))
+{
+    FirebaseApp.Create(new AppOptions()
+    {
+        Credential = GoogleCredential.FromFile(firebaseKeyPath)
+    });
+}
 
 
 // Swagger / OpenAPI - interactive documentation used for testing and for Person 3's integration

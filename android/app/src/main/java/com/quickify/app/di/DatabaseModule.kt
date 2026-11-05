@@ -22,7 +22,7 @@ object DatabaseModule {
             // The outbox is a transient queue, not a record of truth: if a future
             // schema change makes the old table unreadable, losing undrained rows
             // is better than crashing on launch.
-            .fallbackToDestructiveMigration()
+
             .build()
 
     @Provides
