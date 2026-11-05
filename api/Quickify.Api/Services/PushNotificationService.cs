@@ -1,3 +1,4 @@
+using FirebaseAdmin.Messaging;
 using Microsoft.Extensions.Logging;
 
 namespace Quickify.Api.Services;
@@ -19,10 +20,21 @@ public class PushNotificationService : IPushNotificationService
             return;
         }
 
-        // For the POE demo, we log this to prove the trigger works!
-        _logger.LogInformation("🔔 [PUSH SENT] To Token: {Token} | {Title}: {Body} | RequestId: {RequestId}",
-            fcmToken, title, body, requestId);
+        try
+        {
+            var message = new Message()
+            {
+                Token = fcmToken,
+                Notification = new Notification() { Title = title, Body = body },
+                Data = new Dictionary<string, string>() { { "requestId", requestId } }
+            };
 
-        await Task.CompletedTask;
+            string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
+            _logger.LogInformation("Successfully sent push message: {Response}", response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to send push notification to {Token}", fcmToken);
+        }
     }
 }
