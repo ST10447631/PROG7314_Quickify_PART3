@@ -6,8 +6,21 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.auth.GoogleSignInHelper
+import com.quickify.app.push.PushTokenSync
 import com.quickify.app.ui.signin.SignInActivity
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface SignOutEntryPoint {
+    fun pushTokenSync(): PushTokenSync
+}
 
 /**
  * Full sign-out, role-agnostic (customer Account tab and provider nav both use it).
@@ -19,14 +32,20 @@ import kotlinx.coroutines.launch
  */
 fun AppCompatActivity.signOutToSignIn(authRepository: AuthRepository) {
     Log.d("SignOut", "Signing out of Firebase and clearing Google credential state")
-    authRepository.signOut()
+    val pushTokens = EntryPointAccessors
+        .fromApplication(applicationContext, SignOutEntryPoint::class.java)
+        .pushTokenSync()
 
-    // Navigate after the clear finishes (it never throws), so the sign-in screen can't race it.
     lifecycleScope.launch {
-        GoogleSignInHelper.clear(this@signOutToSignIn)
-        startActivity(
-            Intent(this@signOutToSignIn, SignInActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        )
+        withContext(NonCancellable) {
+            pushTokens.clearBeforeSignOut()
+            authRepository.signOut()
+            // Navigate after the clear finishes (it never throws), so the sign-in screen can't race it.
+            GoogleSignInHelper.clear(this@signOutToSignIn)
+            startActivity(
+                Intent(this@signOutToSignIn, SignInActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            )
+        }
     }
 }
