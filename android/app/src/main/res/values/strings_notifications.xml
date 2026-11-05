@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_channel_id" translatable="false">quickify_updates</string>
+    <string name="notification_channel_name">Request updates</string>
+    <string name="notification_channel_description">Quotes, confirmations and provider arrival updates for your requests.</string>
+    <string name="notification_route_loading">Opening your request…</string>
+</resources>
