@@ -95,6 +95,7 @@ builder.Services.AddScoped<IPushNotificationService, PushNotificationService>();
 // Blob storage - PRIVATE containers. Connection string comes from user-secrets (local) / App Service settings (Azure), never from the repo.
 builder.Services.Configure<BlobStorageOptions>(builder.Configuration.GetSection(BlobStorageOptions.SectionName));
 builder.Services.AddSingleton<IBlobService, BlobService>();
+builder.Services.AddScoped<IDocumentService, DocumentService>();
 // Initialize Firebase Admin for push notifications
 var firebaseKeyPath = Path.Combine(builder.Environment.ContentRootPath, "firebase-service-account.json");
 if (File.Exists(firebaseKeyPath))
