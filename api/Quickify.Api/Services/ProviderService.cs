@@ -8,7 +8,7 @@ namespace Quickify.Api.Services;
 
 /// <summary>
 /// Provider onboarding: business details, work area (geocoded base + radius) and offered categories.
-/// Part 2 prototype: category verification is auto-approved (no manual review queue yet).
+/// Regulated categories start PendingVerification; VerificationService activates them once the trade certificate is approved.
 /// </summary>
 public class ProviderService : IProviderService
 {
@@ -82,13 +82,13 @@ public class ProviderService : IProviderService
                 ProviderId = profile.UserId,
                 CategoryId = category.Id,
                 Category = category,
-                // Prototype: regulated categories are auto-approved. Production would set
-                // PendingVerification until the certification document is reviewed.
-                Status = ProviderCategoryStatus.Active
+                // Regulated trades wait for an admin to approve the trade certificate
+                // (VerificationService flips them to Active). Everything else starts live.
+                Status = category.IsRegulated
+                    ? ProviderCategoryStatus.PendingVerification
+                    : ProviderCategoryStatus.Active
             });
         }
-
-        profile.IsVerified = true; // prototype auto-approval (see README)
 
         await _db.SaveChangesAsync(ct);
 
