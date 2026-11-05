@@ -19,7 +19,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
-import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.category.label
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestProgress
 import com.quickify.app.ui.common.messageRes
@@ -109,7 +109,7 @@ class RequestDetailActivity : AppCompatActivity() {
     private fun showDetail(detail: RequestDetail) {
         currentDetail = detail
 
-        findViewById<TextView>(R.id.tvRequestDetailTitle).text = detail.category.displayName
+        findViewById<TextView>(R.id.tvRequestDetailTitle).text = detail.category.label(this)
         findViewById<TextView>(R.id.tvRequestDetailSubtitle).apply {
             val urgency = detail.urgency?.let { getString(it.labelRes) }
             val parts = listOfNotNull(detail.suburb.takeIf { it.isNotBlank() }, urgency)

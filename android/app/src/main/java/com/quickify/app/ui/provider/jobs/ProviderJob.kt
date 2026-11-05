@@ -18,7 +18,8 @@ data class ProviderJob(
     val detailsDisclosed: Boolean = false,
     val preciseAddress: String? = null,
     val accessNotes: String? = null,
-    val customerPhone: String? = null
+    val customerPhone: String? = null,
+    val categoryId: String? = null
 ) {
     val progress: RequestProgress
         get() = RequestProgress.Step(status)

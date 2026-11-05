@@ -17,7 +17,7 @@ import com.quickify.app.R
 import com.quickify.app.data.QuoteRepository
 import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.CategoryDto
-import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.category.label
 import com.quickify.app.ui.category.getCategoryExtra
 import com.quickify.app.ui.common.EmptyStateView
 import com.quickify.app.ui.common.LoadStateView
@@ -61,7 +61,7 @@ class QuoteComparisonActivity : AppCompatActivity() {
         applyWindowInsets()
 
         findViewById<TextView>(R.id.tvQuotesSubtitle).text =
-            getString(R.string.quotes_subtitle, category.displayName, suburb)
+            getString(R.string.quotes_subtitle, category.label(this@QuoteComparisonActivity), suburb)
         loadState = LoadStateView(findViewById(R.id.quotesLoadState)) { loadQuotes() }
         empty = EmptyStateView(findViewById(R.id.quotesEmpty)).apply {
             bind(

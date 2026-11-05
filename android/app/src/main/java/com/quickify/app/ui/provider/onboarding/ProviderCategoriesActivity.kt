@@ -25,7 +25,7 @@ import com.quickify.app.data.CategoryRepository
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.CategoryDto
-import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.category.label
 import com.quickify.app.ui.category.iconRes
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.applySelectedStyle
@@ -168,7 +168,7 @@ class ProviderCategoriesActivity : AppCompatActivity() {
             val category = categories[position]
             val context = holder.card.context
 
-            holder.name.text = category.displayName
+            holder.name.text = category.label(holder.name.context)
             val iconRes = category.iconRes
             if (iconRes != null) {
                 holder.icon.setImageDrawable(ContextCompat.getDrawable(context, iconRes))

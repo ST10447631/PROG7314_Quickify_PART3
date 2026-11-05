@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
+import com.quickify.app.ui.category.categoryLabel
 import com.quickify.app.ui.common.EmptyStateView
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestStatus
@@ -121,7 +122,7 @@ class ProviderJobsActivity : AppCompatActivity() {
         container.removeAllViews()
         jobs.forEach { job ->
             val card = layoutInflater.inflate(R.layout.item_provider_job, container, false)
-            card.findViewById<TextView>(R.id.tvJobCategory).text = job.categoryName
+            card.findViewById<TextView>(R.id.tvJobCategory).text = card.context.categoryLabel(job.categoryId, job.categoryName)
             card.findViewById<TextView>(R.id.badgeJobStatus).showRequestStatus(job.progress)
             card.findViewById<TextView>(R.id.tvJobMeta).text = metaLine(job)
             card.findViewById<TextView>(R.id.tvJobDescription).showIfNotBlank(job.description)

@@ -48,6 +48,7 @@ fun ProviderJobResponse.toProviderJob(): ProviderJob? {
         detailsDisclosed = detailsDisclosed,
         preciseAddress = preciseAddress.orNullIfBlank(),
         accessNotes = accessNotes.orNullIfBlank(),
-        customerPhone = customerPhone.orNullIfBlank()
+        customerPhone = customerPhone.orNullIfBlank(),
+        categoryId = categoryId.orNullIfBlank()
     )
 }

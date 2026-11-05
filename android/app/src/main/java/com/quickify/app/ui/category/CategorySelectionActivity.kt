@@ -157,7 +157,7 @@ class CategorySelectionActivity : AppCompatActivity() {
             val selected = category.id == selectedId
             val context = holder.card.context
 
-            holder.name.text = category.displayName
+            holder.name.text = category.label(holder.name.context)
             val iconRes = category.iconRes
             if (iconRes != null) {
                 holder.icon.setImageDrawable(ContextCompat.getDrawable(context, iconRes))

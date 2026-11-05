@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
 import com.quickify.app.network.dto.FeedItemResponse
+import com.quickify.app.ui.category.categoryLabel
 import com.quickify.app.ui.provider.jobs.ProviderJobsActivity
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.ui.quote.SendQuoteActivity
@@ -130,7 +131,7 @@ class ProviderFeedActivity : AppCompatActivity() {
                     SendQuoteActivity.intent(
                         this,
                         requestId = job.requestId,
-                        categoryName = job.categoryName,
+                        categoryName = categoryLabel(job.categoryId, job.categoryName),
                         suburb = job.suburb,
                         distanceKm = job.distanceKm,
                         slotsUsed = job.activeQuoteCount
