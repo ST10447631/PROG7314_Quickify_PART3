@@ -12,7 +12,7 @@ import androidx.room.RoomDatabase
  */
 @Database(
     entities = [PendingRequestEntity::class],
-    version = 2,
+    version = 1,
     exportSchema = false
 )
 abstract class QuickifyDatabase : RoomDatabase() {
