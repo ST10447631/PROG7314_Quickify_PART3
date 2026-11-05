@@ -76,6 +76,7 @@ dependencies {
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.messaging)
     // Credential Manager (replaces the deprecated GoogleSignIn API)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services)
