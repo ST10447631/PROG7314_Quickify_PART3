@@ -11,6 +11,7 @@ using Microsoft.OpenApi;
 using Quickify.Api.Data;
 using Quickify.Api.Services;
 using Quickify.Api.Services.Geocoding;
+using Quickify.Api.Services.Storage;
 using FirebaseAdmin;
 using Google.Apis.Auth.OAuth2;
 
@@ -91,6 +92,9 @@ builder.Services.AddScoped<ILifecycleService, LifecycleService>();
 builder.Services.AddScoped<IReliabilityService, ReliabilityService>();
 builder.Services.AddScoped<IRatingService, RatingService>();
 builder.Services.AddScoped<IPushNotificationService, PushNotificationService>();
+// Blob storage - PRIVATE containers. Connection string comes from user-secrets (local) / App Service settings (Azure), never from the repo.
+builder.Services.Configure<BlobStorageOptions>(builder.Configuration.GetSection(BlobStorageOptions.SectionName));
+builder.Services.AddSingleton<IBlobService, BlobService>();
 // Initialize Firebase Admin for push notifications
 var firebaseKeyPath = Path.Combine(builder.Environment.ContentRootPath, "firebase-service-account.json");
 if (File.Exists(firebaseKeyPath))
