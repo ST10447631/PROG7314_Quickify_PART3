@@ -28,6 +28,7 @@ import com.quickify.app.network.dto.UserProfileResponse
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import android.widget.RadioGroup
+import com.quickify.app.ui.common.AppLocale
 import com.quickify.app.ui.common.setupBackButton
 
 /**
@@ -230,8 +231,10 @@ class SettingsActivity : AppCompatActivity() {
                 launch {
                     viewModel.events.collect { event ->
                         when (event) {
-                            is SettingsEvent.ProfileSaved ->
+                            is SettingsEvent.ProfileSaved -> {
                                 Toast.makeText(this@SettingsActivity, R.string.settings_saved, Toast.LENGTH_SHORT).show()
+                                AppLocale.apply(event.language)
+                            }
                             is SettingsEvent.AddressSaved ->
                                 Toast.makeText(this@SettingsActivity, addressSavedMessage(event.suburb), Toast.LENGTH_SHORT).show()
                             is SettingsEvent.SaveFailed ->
