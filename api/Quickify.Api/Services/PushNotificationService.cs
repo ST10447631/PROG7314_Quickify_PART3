@@ -25,8 +25,17 @@ public class PushNotificationService : IPushNotificationService
             var message = new Message()
             {
                 Token = fcmToken,
-                Notification = new Notification() { Title = title, Body = body },
-                Data = new Dictionary<string, string>() { { "requestId", requestId } }
+                // Data-only payload so Android intercepts it in FirebaseMessagingService
+                Data = new Dictionary<string, string>()
+                {
+                    { "requestId", requestId },
+                    { "title", title },
+                    { "body", body }
+                },
+                Android = new AndroidConfig()
+                {
+                    Priority = Priority.High // Ensures delivery even if the app is killed
+                }
             };
 
             string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
