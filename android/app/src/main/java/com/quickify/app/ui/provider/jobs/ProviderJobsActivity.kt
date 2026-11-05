@@ -23,6 +23,7 @@ import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestStatus
 import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.common.setupBackButton
+import com.quickify.app.ui.notifications.askForNotificationsOnce
 import com.quickify.app.ui.rating.RateJobActivity
 import com.quickify.app.ui.requests.formatDateTime
 import com.quickify.app.ui.requests.showRequestStatus
@@ -67,6 +68,7 @@ class ProviderJobsActivity : AppCompatActivity() {
 
         setupBackButton()
         applyWindowInsets()
+        askForNotificationsOnce()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
