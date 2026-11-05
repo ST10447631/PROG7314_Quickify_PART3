@@ -223,6 +223,12 @@
     <string name="booked_address_unavailable">Address not available yet</string>
     <string name="track_call_unavailable">Your provider\'s number will appear here once it\'s available.</string>
     <!-- Sent to the API as the cancel reason (3-60 characters), so keep these short. -->
+    <string-array name="booked_cancel_reason_values" translatable="false">
+        <item>No longer required</item>
+        <item>Resolved it myself</item>
+        <item>Found another provider</item>
+        <item>Other</item>
+    </string-array>
     <string-array name="booked_cancel_reasons">
         <item>No longer required</item>
         <item>Resolved it myself</item>

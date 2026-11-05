@@ -197,11 +197,12 @@ class BookingConfirmedActivity : AppCompatActivity() {
 
     private fun askCancelReason(onConfirmed: (String) -> Unit) {
         val reasons = resources.getStringArray(R.array.booked_cancel_reasons)
+        val reasonValues = resources.getStringArray(R.array.booked_cancel_reason_values)
         var selected = 0
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.booked_cancel_dialog_title)
             .setSingleChoiceItems(reasons, selected) { _, which -> selected = which }
-            .setPositiveButton(R.string.booked_cancel) { _, _ -> onConfirmed(reasons[selected]) }
+            .setPositiveButton(R.string.booked_cancel) { _, _ -> onConfirmed(reasonValues[selected]) }
             .setNegativeButton(R.string.booked_cancel_dialog_keep, null)
             .show()
     }
