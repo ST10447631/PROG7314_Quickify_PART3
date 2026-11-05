@@ -76,7 +76,8 @@ class CategorySelectionActivity : AppCompatActivity() {
         btnContinue.setOnClickListener {
             val selected = categories.firstOrNull { it.id == selectedId } ?: return@setOnClickListener
             Log.d(tag, "Continue tapped, selected category: ${selected.displayName} (${selected.id})")
-            startActivity(RequestIntakeActivity.createIntent(this, selected))
+            // Forward whatever the customer typed on the home screen so the intake box can prefill it
+            startActivity(RequestIntakeActivity.createIntent(this, selected, intent.getStringExtra(EXTRA_PROBLEM)))
         }
 
         loadState = LoadStateView(findViewById(R.id.categoriesLoadState)) { loadCategories() }
@@ -174,10 +175,13 @@ class CategorySelectionActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_CATEGORY = "extra_category"
         private const val STATE_SELECTED = "state_selected_category"
+        private const val EXTRA_PROBLEM = "extra_problem"
 
-        fun createIntent(context: Context, preselected: CategoryDto? = null): Intent =
+        // problem is optional so the existing callers (home chips) still compile unchanged
+        fun createIntent(context: Context, preselected: CategoryDto? = null, problem: String? = null): Intent =
             Intent(context, CategorySelectionActivity::class.java).apply {
                 preselected?.let { putExtra(EXTRA_CATEGORY, it) }
+                problem?.let { putExtra(EXTRA_PROBLEM, it) }
             }
     }
 }
