@@ -2,11 +2,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Quickify.Api.Services;
 
-public interface IPushNotificationService
-{
-    Task SendPushAsync(string? fcmToken, string title, string body, string requestId);
-}
-
 public class PushNotificationService : IPushNotificationService
 {
     private readonly ILogger<PushNotificationService> _logger;
@@ -30,9 +25,4 @@ public class PushNotificationService : IPushNotificationService
 
         await Task.CompletedTask;
     }
-}namespace Quickify.Api.Services;
-
- public interface IPushNotificationService
- {
-     Task SendPushAsync(string? fcmToken, string title, string body, string requestId);
- }
+}

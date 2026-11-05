@@ -145,7 +145,8 @@ public class UserService : IUserService
         if (request.JobAlertsEnabled is not null) user.JobAlertsEnabled = request.JobAlertsEnabled.Value;
         if (request.MarketingNotificationsEnabled is not null) user.MarketingNotificationsEnabled = request.MarketingNotificationsEnabled.Value;
         if (request.BiometricEnabled is not null) user.BiometricEnabled = request.BiometricEnabled.Value;
-if (request.FcmToken is not null) user.FcmToken = request.FcmToken.Trim();
+        if (request.FcmToken is not null) user.FcmToken = request.FcmToken.Trim();
+
         await _db.SaveChangesAsync(ct);
         _logger.LogInformation("Settings updated for user {UserId}", uid);
 
@@ -178,8 +179,7 @@ if (request.FcmToken is not null) user.FcmToken = request.FcmToken.Trim();
 
         await _db.SaveChangesAsync(ct);
 
-        // Privacy: log the suburb only, never the full street adgit checkout main
-                                                                 git pull origin maindress
+        // Privacy: log the suburb only, never the full street address
         _logger.LogInformation("Default address saved for user {UserId} in {Suburb}", uid, geo.Suburb);
 
         return ServiceResult<UserProfileDto>.Ok(ToProfileDto(user));
