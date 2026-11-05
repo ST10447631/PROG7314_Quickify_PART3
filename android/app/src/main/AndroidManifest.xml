@@ -61,7 +61,7 @@
         <activity
             android:name=".ui.settings.SettingsActivity"
             android:exported="false"
-            android:label="Settings" />
+            android:label="@string/settings_title" />
         <activity
             android:name=".ui.signin.SignInActivity"
             android:exported="true">

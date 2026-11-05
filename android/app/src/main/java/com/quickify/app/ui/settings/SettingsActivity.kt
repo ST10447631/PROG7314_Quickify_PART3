@@ -165,13 +165,13 @@ class SettingsActivity : AppCompatActivity() {
     private fun saveProfile() {
         val name = etDisplayName.text?.toString()?.trim().orEmpty()
         if (name.length < 2) {
-            etDisplayName.error = "Enter your name"
+            etDisplayName.error = getString(R.string.settings_error_name)
             return
         }
 
         val phone = etPhone.text?.toString()?.trim()
         if (!phone.isNullOrBlank() && !phone.matches(Regex("^(\\+27|0)[6-8]\\d{8}$"))) {
-            etPhone.error = "Enter a valid SA mobile number, e.g. 0821234567"
+            etPhone.error = getString(R.string.settings_error_phone)
             return
         }
 
@@ -182,7 +182,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun saveAddress() {
         val address = etAddress.text?.toString()?.trim().orEmpty()
         if (address.length < 5) {
-            etAddress.error = "Enter a street address, suburb and city"
+            etAddress.error = getString(R.string.settings_error_address)
             return
         }
 
@@ -215,7 +215,7 @@ class SettingsActivity : AppCompatActivity() {
                             }
                             is SettingsUiState.Error -> {
                                 loadingOverlay.visibility = View.GONE
-                                Toast.makeText(this@SettingsActivity, state.message, Toast.LENGTH_LONG).show()
+                                Toast.makeText(this@SettingsActivity, state.messageRes, Toast.LENGTH_LONG).show()
                             }
                         }
                     }
@@ -230,10 +230,12 @@ class SettingsActivity : AppCompatActivity() {
                 launch {
                     viewModel.events.collect { event ->
                         when (event) {
-                            is SettingsEvent.Saved ->
-                                Toast.makeText(this@SettingsActivity, event.message, Toast.LENGTH_SHORT).show()
+                            is SettingsEvent.ProfileSaved ->
+                                Toast.makeText(this@SettingsActivity, R.string.settings_saved, Toast.LENGTH_SHORT).show()
+                            is SettingsEvent.AddressSaved ->
+                                Toast.makeText(this@SettingsActivity, addressSavedMessage(event.suburb), Toast.LENGTH_SHORT).show()
                             is SettingsEvent.SaveFailed ->
-                                Toast.makeText(this@SettingsActivity, event.message, Toast.LENGTH_LONG).show()
+                                Toast.makeText(this@SettingsActivity, event.messageRes, Toast.LENGTH_LONG).show()
                             null -> return@collect
                         }
                         viewModel.consumeEvent()
@@ -243,13 +245,17 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
+    private fun addressSavedMessage(suburb: String?): String =
+        if (suburb.isNullOrBlank()) getString(R.string.settings_address_saved)
+        else getString(R.string.settings_address_saved_suburb, suburb)
+
     /** Fills the form from the API response without triggering the save listeners. */
     private fun showProfile(profile: UserProfileResponse) {
         binding = true
 
         etDisplayName.setText(profile.displayName.orEmpty())
         etPhone.setText(profile.phone.orEmpty())
-        tvEmail.text = profile.email?.let { "Signed in as $it" }.orEmpty()
+        tvEmail.text = profile.email?.let { getString(R.string.settings_signed_in_as, it) }.orEmpty()
 
         when (profile.language) {
             "zu" -> rgLanguage.check(R.id.rbZulu)
@@ -276,7 +282,7 @@ class SettingsActivity : AppCompatActivity() {
         if (suburb.isNullOrBlank()) {
             tvSuburb.visibility = View.GONE
         } else {
-            tvSuburb.text = "Providers will see: $suburb"
+            tvSuburb.text = getString(R.string.settings_providers_will_see, suburb)
             tvSuburb.visibility = View.VISIBLE
         }
 

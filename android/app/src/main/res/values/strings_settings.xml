@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Manage your profile, preferences and address</string>
+    <string name="settings_profile_heading">PROFILE</string>
+    <string name="settings_name_hint">Full name</string>
+    <string name="settings_phone_hint">Mobile number</string>
+    <string name="settings_phone_helper">Only shared with a provider once you accept their quote</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="settings_language_heading">LANGUAGE</string>
+    <string name="settings_language_english" translatable="false">English</string>
+    <string name="settings_language_zulu" translatable="false">isiZulu</string>
+    <string name="settings_language_afrikaans" translatable="false">Afrikaans</string>
+    <string name="settings_save_changes">Save changes</string>
+    <string name="settings_notifications_heading">NOTIFICATIONS</string>
+    <string name="settings_job_alerts">Job updates and new quotes</string>
+    <string name="settings_marketing">Tips and promotions</string>
+    <string name="settings_address_heading">DEFAULT ADDRESS</string>
+    <string name="settings_address_note">Used to find providers near you. Your exact address stays private until a job is confirmed.</string>
+    <string name="settings_address_hint">Street address, suburb, city</string>
+    <string name="settings_label_home">Home</string>
+    <string name="settings_label_work">Work</string>
+    <string name="settings_label_other">Other</string>
+    <string name="settings_providers_will_see">Providers will see: %1$s</string>
+    <string name="settings_save_address">Save address</string>
+    <string name="settings_error_name">Enter your name</string>
+    <string name="settings_error_phone">Enter a valid SA mobile number, e.g. 0821234567</string>
+    <string name="settings_error_address">Enter a street address, suburb and city</string>
+    <string name="settings_error_load">Couldn\'t load your settings. Check your connection and try again.</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="settings_toggle_failed">Couldn\'t save that change.</string>
+    <string name="settings_address_required">Enter an address first.</string>
+    <string name="settings_address_saved">Address saved</string>
+    <string name="settings_address_saved_suburb">Address saved - %1$s</string>
+    <string name="settings_address_not_found">We couldn\'t find that address. Try adding the suburb and city.</string>
+    <string name="settings_error_details">Check the details you entered and try again.</string>
+    <string name="settings_error_sign_in">Please sign in again.</string>
+    <string name="settings_error_save">Couldn\'t save your settings. Check your connection and try again.</string>
+</resources>

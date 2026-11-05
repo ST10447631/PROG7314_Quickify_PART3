@@ -34,7 +34,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Settings"
+                android:text="@string/settings_title"
                 android:textColor="#1A1A1A"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -44,20 +44,20 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="20dp"
-                android:text="Manage your profile, preferences and address"
+                android:text="@string/settings_subtitle"
                 android:textColor="#6B6B6B"
                 android:textSize="14sp" />
 
             <!-- ============ PROFILE ============ -->
             <TextView
                 style="@style/SettingsSectionHeading"
-                android:text="PROFILE" />
+                android:text="@string/settings_profile_heading" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Full name"
+                android:hint="@string/settings_name_hint"
                 app:boxStrokeColor="#FF5A3C"
                 app:hintTextColor="#FF5A3C"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
@@ -74,8 +74,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="Mobile number"
-                app:helperText="Only shared with a provider once you accept their quote"
+                android:hint="@string/settings_phone_hint"
+                app:helperText="@string/settings_phone_helper"
                 app:boxStrokeColor="#FF5A3C"
                 app:hintTextColor="#FF5A3C"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
@@ -101,7 +101,7 @@
             <TextView
                 style="@style/SettingsSectionHeading"
                 android:layout_marginTop="24dp"
-                android:text="LANGUAGE" />
+                android:text="@string/settings_language_heading" />
 
             <RadioGroup
                 android:id="@+id/rgLanguage"
@@ -115,7 +115,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:buttonTint="#FF5A3C"
-                    android:text="English"
+                    android:text="@string/settings_language_english"
                     android:textColor="#1A1A1A" />
 
                 <RadioButton
@@ -123,7 +123,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:buttonTint="#FF5A3C"
-                    android:text="isiZulu"
+                    android:text="@string/settings_language_zulu"
                     android:textColor="#1A1A1A" />
 
                 <RadioButton
@@ -131,7 +131,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:buttonTint="#FF5A3C"
-                    android:text="Afrikaans"
+                    android:text="@string/settings_language_afrikaans"
                     android:textColor="#1A1A1A" />
             </RadioGroup>
 
@@ -141,7 +141,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="16dp"
                 android:backgroundTint="#FF5A3C"
-                android:text="Save changes"
+                android:text="@string/settings_save_changes"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 app:cornerRadius="12dp" />
@@ -150,7 +150,7 @@
             <TextView
                 style="@style/SettingsSectionHeading"
                 android:layout_marginTop="28dp"
-                android:text="NOTIFICATIONS" />
+                android:text="@string/settings_notifications_heading" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/swJobAlerts"
@@ -158,7 +158,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:minHeight="48dp"
-                android:text="Job updates and new quotes"
+                android:text="@string/settings_job_alerts"
                 android:textColor="#1A1A1A"
                 android:textSize="15sp" />
 
@@ -167,7 +167,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="Tips and promotions"
+                android:text="@string/settings_marketing"
                 android:textColor="#1A1A1A"
                 android:textSize="15sp" />
 
@@ -192,13 +192,13 @@
             <TextView
                 style="@style/SettingsSectionHeading"
                 android:layout_marginTop="28dp"
-                android:text="DEFAULT ADDRESS" />
+                android:text="@string/settings_address_heading" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Used to find providers near you. Your exact address stays private until a job is confirmed."
+                android:text="@string/settings_address_note"
                 android:textColor="#6B6B6B"
                 android:textSize="13sp" />
 
@@ -206,7 +206,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="Street address, suburb, city"
+                android:hint="@string/settings_address_hint"
                 app:boxStrokeColor="#FF5A3C"
                 app:hintTextColor="#FF5A3C"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
@@ -233,21 +233,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="Home" />
+                    android:text="@string/settings_label_home" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipWork"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Work" />
+                    android:text="@string/settings_label_work" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipOther"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Other" />
+                    android:text="@string/settings_label_other" />
             </com.google.android.material.chip.ChipGroup>
 
             <TextView
@@ -268,7 +268,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="32dp"
                 android:backgroundTint="#FF5A3C"
-                android:text="Save address"
+                android:text="@string/settings_save_address"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 app:cornerRadius="12dp" />
