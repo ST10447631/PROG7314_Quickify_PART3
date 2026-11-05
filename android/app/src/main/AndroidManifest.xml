@@ -79,6 +79,10 @@
 
         <activity android:name=".ui.provider.jobs.ProviderJobsActivity" android:exported="false" />
 
+        <activity
+            android:name="com.quickify.app.ui.provider.verification.VerificationActivity"
+            android:exported="false" />
+
 
         <activity
             android:name=".ui.quote.SendQuoteActivity"
