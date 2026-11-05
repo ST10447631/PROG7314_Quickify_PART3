@@ -32,6 +32,7 @@ import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.NavTab
 import com.quickify.app.ui.common.setupBottomNav
 import com.quickify.app.ui.notifications.NotificationsActivity
+import com.quickify.app.ui.notifications.askForNotificationsOnce
 import com.quickify.app.ui.requests.RequestDetailActivity
 import com.quickify.app.ui.requests.RequestSummary
 import com.quickify.app.ui.requests.formatDate
@@ -67,6 +68,7 @@ class CustomerHomeActivity : AppCompatActivity() {
         applyWindowInsets()
         setupBottomNav(NavTab.HOME)
         showGreeting()
+        askForNotificationsOnce()
 
         categoriesLoadState = LoadStateView(findViewById(R.id.categoriesLoadState)) { loadCategories() }
         loadCategories()
