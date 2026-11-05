@@ -9,6 +9,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.quickify.app.R
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.ui.common.signOutToSignIn
+import com.quickify.app.ui.provider.verification.VerificationActivity
 
 /** Provider bottom nav: Home (this screen) and Sign out. Mirrors setupBottomNav's inset handling. */
 fun AppCompatActivity.setupProviderBottomNav(authRepository: AuthRepository) {
@@ -24,6 +25,10 @@ fun AppCompatActivity.setupProviderBottomNav(authRepository: AuthRepository) {
 
     // Home is the only destination and this screen is it, so it is just shown as selected.
     findViewById<View>(R.id.navHome).isSelected = true
+
+    findViewById<View>(R.id.navVerification).setOnClickListener {
+        startActivity(VerificationActivity.createIntent(this))
+    }
 
     findViewById<View>(R.id.navSignOut).setOnClickListener { confirmSignOut(authRepository) }
 }
