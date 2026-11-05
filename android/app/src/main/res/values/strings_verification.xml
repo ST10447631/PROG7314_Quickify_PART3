@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="verification_title">Verification</string>
+    <string name="verification_intro">Upload your documents so we can verify you. Regulated trades are switched on once your certificate is approved.</string>
+    <string name="verification_loading">Loading your documents…</string>
+    <string name="verification_add_heading">Add a document</string>
+    <string name="verification_category_label">Which trade is this certificate for?</string>
+    <string name="verification_choose_file">Choose a file (PDF, PNG or JPG)</string>
+    <string name="verification_uploading">Uploading…</string>
+    <string name="verification_upload_done">Uploaded. We will review it shortly.</string>
+    <string name="verification_documents_heading">Your documents</string>
+    <string name="verification_no_documents">You have not uploaded anything yet.</string>
+    <string name="verification_no_category">Add a regulated trade to your profile before uploading a trade certificate.</string>
+    <string name="verification_review_note">Reviewer note: %1$s</string>
+    <string name="verification_doc_meta">%1$s · %2$s</string>
+    <string name="verification_entry">Verification</string>
+
+    <string name="verification_type_identity">Identity document</string>
+    <string name="verification_type_address">Proof of business address</string>
+    <string name="verification_type_trade">Trade certification</string>
+    <string name="verification_type_insurance">Public liability insurance</string>
+
+    <string name="verification_status_pending">Pending review</string>
+    <string name="verification_status_approved">Approved</string>
+    <string name="verification_status_rejected">Rejected</string>
+    <string name="verification_status_expired">Expired</string>
+
+    <string name="verification_problem_empty">That file is empty. Please choose another one.</string>
+    <string name="verification_problem_too_large">That file is larger than 5 MB. Please choose a smaller one.</string>
+    <string name="verification_problem_type">Only PDF, PNG or JPG files are accepted.</string>
+    <string name="verification_problem_unreadable">We could not read that file. Please try another one.</string>
+    <string name="verification_rejected_generic">The server did not accept this upload.</string>
+</resources>
