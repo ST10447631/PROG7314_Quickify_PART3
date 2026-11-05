@@ -1,7 +1,9 @@
 ﻿package com.quickify.app.ui.provider
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.quickify.app.R
 import com.quickify.app.data.QuoteRepository
 import com.quickify.app.network.dto.FeedItemResponse
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,8 +18,8 @@ import javax.inject.Inject
 sealed interface FeedUiState {
     data object Loading : FeedUiState
     data class Loaded(val jobs: List<FeedItemResponse>) : FeedUiState
-    data class Empty(val message: String) : FeedUiState
-    data class Error(val message: String) : FeedUiState
+    data class Empty(@StringRes val messageRes: Int) : FeedUiState
+    data class Error(@StringRes val messageRes: Int) : FeedUiState
 }
 
 /**
@@ -39,20 +41,21 @@ class ProviderFeedViewModel @Inject constructor(
             repository.getFeed()
                 .onSuccess { jobs ->
                     _state.value = if (jobs.isEmpty()) {
-                        FeedUiState.Empty("No open jobs near you right now. Tap Refresh to check again.")
+                        FeedUiState.Empty(R.string.feed_empty)
                     } else {
                         FeedUiState.Loaded(jobs)
                     }
                 }
-                .onFailure { _state.value = FeedUiState.Error(messageFor(it)) }
+                .onFailure { _state.value = FeedUiState.Error(messageResFor(it)) }
         }
     }
 
     /** Turns an API failure into something the provider can act on. */
-    private fun messageFor(error: Throwable): String = when ((error as? HttpException)?.code()) {
-        400 -> "Finish setting up your provider profile (base address and categories) to see nearby jobs."
-        403 -> "Only provider accounts have a job feed."
-        401 -> "Please sign in again."
-        else -> "Couldn't load nearby jobs. Check your connection and tap Refresh."
+    @StringRes
+    private fun messageResFor(error: Throwable): Int = when ((error as? HttpException)?.code()) {
+        400 -> R.string.feed_error_setup
+        403 -> R.string.feed_error_not_provider
+        401 -> R.string.feed_error_sign_in
+        else -> R.string.feed_error_generic
     }
 }

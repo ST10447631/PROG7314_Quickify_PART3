@@ -19,7 +19,8 @@ data class RequestSummary(
     val progress: RequestProgress?,
     val suburb: String,
     val quoteCount: Int,
-    val createdAt: Instant?
+    val createdAt: Instant?,
+    val categoryId: String? = null
 )
 
 data class RequestDetail(

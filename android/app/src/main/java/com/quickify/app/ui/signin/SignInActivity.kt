@@ -18,6 +18,7 @@ import com.quickify.app.data.SessionRepository
 import com.quickify.app.data.apiMessage
 import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.SessionResponse
+import com.quickify.app.ui.common.AppLocale
 import retrofit2.HttpException
 import com.quickify.app.data.OnboardingRepository
 import com.quickify.app.ui.onboarding.customerEntryTarget
@@ -59,6 +60,7 @@ class SignInActivity : AppCompatActivity() {
     /** True once this launch has passed the biometric prompt (or just signed in with Google), so it isn't asked twice. */
     private var gatePassed = false
     private var promptShowing = false
+    private var savedLanguage: String? = null
 
     private lateinit var signInButton: Button
     private var signInLabel: CharSequence = ""   // original button text, restored after the loading state
@@ -198,7 +200,10 @@ class SignInActivity : AppCompatActivity() {
     /** POST /auth/session, then route on the result. The API can cold-start (20-30 s), hence the busy state. */
     private suspend fun loadSession() {
         sessionRepository.createSession()
-            .onSuccess { route(it) }
+            .onSuccess {
+                savedLanguage = onboardingRepository.fetchProfile().getOrNull()?.language
+                route(it)
+            }
             .onFailure {
                 showSessionError(it)
                 setBusy(false)
@@ -240,6 +245,7 @@ class SignInActivity : AppCompatActivity() {
 
     private fun goTo(target: Class<*>) {
         Log.d(tag, "Navigating to ${target.simpleName}")
+        AppLocale.apply(savedLanguage)
         startActivity(Intent(this, target))
         finish()
     }

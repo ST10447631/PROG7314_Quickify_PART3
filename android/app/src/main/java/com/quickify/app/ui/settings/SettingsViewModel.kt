@@ -1,7 +1,9 @@
 package com.quickify.app.ui.settings
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.quickify.app.R
 import com.quickify.app.data.SettingsRepository
 import com.quickify.app.network.dto.UserProfileResponse
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,13 +17,14 @@ import javax.inject.Inject
 sealed interface SettingsUiState {
     data object Loading : SettingsUiState
     data class Ready(val profile: UserProfileResponse) : SettingsUiState
-    data class Error(val message: String) : SettingsUiState
+    data class Error(@StringRes val messageRes: Int) : SettingsUiState
 }
 
 /** One-off events the screen reacts to (toast / snackbar), separate from the screen state. */
 sealed interface SettingsEvent {
-    data class Saved(val message: String) : SettingsEvent
-    data class SaveFailed(val message: String) : SettingsEvent
+    data class ProfileSaved(val language: String) : SettingsEvent
+    data class AddressSaved(val suburb: String?) : SettingsEvent
+    data class SaveFailed(@StringRes val messageRes: Int) : SettingsEvent
 }
 
 /**
@@ -52,9 +55,7 @@ class SettingsViewModel @Inject constructor(
             repository.getProfile()
                 .onSuccess { _state.value = SettingsUiState.Ready(it) }
                 .onFailure {
-                    _state.value = SettingsUiState.Error(
-                        "Couldn't load your settings. Check your connection and try again."
-                    )
+                    _state.value = SettingsUiState.Error(R.string.settings_error_load)
                 }
         }
     }
@@ -69,9 +70,9 @@ class SettingsViewModel @Inject constructor(
                 language = language
             ).onSuccess {
                 _state.value = SettingsUiState.Ready(it)
-                _events.value = SettingsEvent.Saved("Settings saved")
+                _events.value = SettingsEvent.ProfileSaved(language)
             }.onFailure {
-                _events.value = SettingsEvent.SaveFailed(friendlyMessage(it))
+                _events.value = SettingsEvent.SaveFailed(friendlyMessageRes(it))
             }
             _saving.value = false
         }
@@ -87,7 +88,7 @@ class SettingsViewModel @Inject constructor(
             ).onSuccess {
                 _state.value = SettingsUiState.Ready(it)
             }.onFailure {
-                _events.value = SettingsEvent.SaveFailed("Couldn't save that change.")
+                _events.value = SettingsEvent.SaveFailed(R.string.settings_toggle_failed)
             }
         }
     }
@@ -95,7 +96,7 @@ class SettingsViewModel @Inject constructor(
     /** Saves the default address; the API geocodes it to a suburb + coordinates. */
     fun saveAddress(address: String, label: String) {
         if (address.isBlank()) {
-            _events.value = SettingsEvent.SaveFailed("Enter an address first.")
+            _events.value = SettingsEvent.SaveFailed(R.string.settings_address_required)
             return
         }
 
@@ -104,15 +105,10 @@ class SettingsViewModel @Inject constructor(
             repository.setAddress(address, label)
                 .onSuccess {
                     _state.value = SettingsUiState.Ready(it)
-                    val suburb = it.defaultAddress?.suburb
-                    _events.value = SettingsEvent.Saved(
-                        if (suburb.isNullOrBlank()) "Address saved" else "Address saved - $suburb"
-                    )
+                    _events.value = SettingsEvent.AddressSaved(it.defaultAddress?.suburb)
                 }
                 .onFailure {
-                    _events.value = SettingsEvent.SaveFailed(
-                        "We couldn't find that address. Try adding the suburb and city."
-                    )
+                    _events.value = SettingsEvent.SaveFailed(R.string.settings_address_not_found)
                 }
             _saving.value = false
         }
@@ -123,9 +119,10 @@ class SettingsViewModel @Inject constructor(
     }
 
     /** Turns an API failure into something worth showing the user. */
-    private fun friendlyMessage(error: Throwable): String = when {
-        error.message?.contains("400") == true -> "Check the details you entered and try again."
-        error.message?.contains("401") == true -> "Please sign in again."
-        else -> "Couldn't save your settings. Check your connection and try again."
+    @StringRes
+    private fun friendlyMessageRes(error: Throwable): Int = when {
+        error.message?.contains("400") == true -> R.string.settings_error_details
+        error.message?.contains("401") == true -> R.string.settings_error_sign_in
+        else -> R.string.settings_error_save
     }
 }

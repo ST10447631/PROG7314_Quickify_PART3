@@ -25,7 +25,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Send quote"
+                android:text="@string/send_quote_title"
                 android:textColor="#1A1A1A"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -72,15 +72,15 @@
             <TextView
                 style="@style/SettingsSectionHeading"
                 android:layout_marginTop="24dp"
-                android:text="YOUR PRICE" />
+                android:text="@string/send_quote_price_heading" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Amount"
+                android:hint="@string/send_quote_amount_hint"
                 app:prefixText="R "
-                app:helperText="This is what the customer compares and accepts"
+                app:helperText="@string/send_quote_amount_helper"
                 app:boxStrokeColor="#FF5A3C"
                 app:hintTextColor="#FF5A3C"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
@@ -97,7 +97,7 @@
             <TextView
                 style="@style/SettingsSectionHeading"
                 android:layout_marginTop="24dp"
-                android:text="WHEN CAN YOU ARRIVE?" />
+                android:text="@string/send_quote_arrival_heading" />
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/cgArrival"
@@ -113,41 +113,41 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="Within 1 hr" />
+                    android:text="@string/send_quote_within_1_hour" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipWithin3Hours"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Within 3 hrs" />
+                    android:text="@string/send_quote_within_3_hours" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipToday"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Today" />
+                    android:text="@string/send_quote_today" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipTomorrow"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tomorrow" />
+                    android:text="@string/send_quote_tomorrow" />
             </com.google.android.material.chip.ChipGroup>
 
             <!-- Note -->
             <TextView
                 style="@style/SettingsSectionHeading"
                 android:layout_marginTop="24dp"
-                android:text="NOTE TO CUSTOMER (OPTIONAL)" />
+                android:text="@string/send_quote_note_heading" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="What the price covers"
+                android:hint="@string/send_quote_note_hint"
                 app:counterEnabled="true"
                 app:counterMaxLength="500"
                 app:boxStrokeColor="#FF5A3C"
@@ -168,7 +168,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Your business name and quote are visible to the customer. Their exact address and phone number are only shared with you if they accept and confirm a time."
+                android:text="@string/send_quote_privacy"
                 android:textColor="#6B6B6B"
                 android:textSize="13sp" />
 
@@ -179,7 +179,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="32dp"
                 android:backgroundTint="#FF5A3C"
-                android:text="Send quote"
+                android:text="@string/send_quote_title"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 app:cornerRadius="12dp" />

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feed_label">Nearby jobs</string>
+    <string name="feed_urgency_emergency">EMERGENCY</string>
+    <string name="feed_urgency_same_day">SAME DAY</string>
+    <string name="feed_urgency_flexible">FLEXIBLE</string>
+    <string name="feed_job_meta">%1$.1f km away · %2$d of %3$d quotes</string>
+    <string name="feed_badge_quoted">You quoted</string>
+    <string name="feed_badge_accepted">Accepted</string>
+    <string name="feed_badge_full">Full</string>
+    <string name="feed_already_quoted">You\'ve already quoted on this job.</string>
+    <string name="feed_slots_full">This job already has the maximum of 5 quotes.</string>
+    <string name="feed_empty">No open jobs near you right now. Tap Refresh to check again.</string>
+    <string name="feed_error_setup">Finish setting up your provider profile (base address and categories) to see nearby jobs.</string>
+    <string name="feed_error_not_provider">Only provider accounts have a job feed.</string>
+    <string name="feed_error_sign_in">Please sign in again.</string>
+    <string name="feed_error_generic">Couldn\'t load nearby jobs. Check your connection and tap Refresh.</string>
+</resources>

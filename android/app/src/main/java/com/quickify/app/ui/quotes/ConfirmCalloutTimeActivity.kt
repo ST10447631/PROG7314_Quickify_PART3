@@ -20,7 +20,7 @@ import com.quickify.app.R
 import com.quickify.app.data.LoadError
 import com.quickify.app.data.RequestRepository
 import com.quickify.app.ui.booking.BookingConfirmedActivity
-import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.category.label
 import com.quickify.app.ui.common.RequestSummaryView
 import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.common.setupBackButton
@@ -145,7 +145,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
             requestRepository.getRequestDetail(requestId)
                 .onSuccess { detail ->
                     requestSummary.bind(
-                        categoryName = detail.category.displayName,
+                        categoryName = detail.category.label(this@ConfirmCalloutTimeActivity),
                         descriptionText = detail.description,
                         urgencyLabel = detail.urgency?.let { getString(it.labelRes) }
                     )

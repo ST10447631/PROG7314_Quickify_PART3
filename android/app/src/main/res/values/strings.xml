@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Quickify</string>
-    <string name="default_web_client_id">434758783347-0gff9ktqlt93oi2jr38legvv5khjindl.apps.googleusercontent.com</string>
+    <string name="app_name" translatable="false">Quickify</string>
+    <string name="default_web_client_id" translatable="false">434758783347-0gff9ktqlt93oi2jr38legvv5khjindl.apps.googleusercontent.com</string>
 
     <!-- Sign in / landing -->
     <string name="sign_in_tagline">Verified trades. Fast callouts.</string>
@@ -68,11 +68,11 @@
         <item quantity="one">%d quote</item>
         <item quantity="other">%d quotes</item>
     </plurals>
-    <string name="quotes_subtitle">%1$s · %2$s</string>
-    <string name="quote_price">R%1$s</string>
-    <string name="quote_rating">★ %1$.1f</string>
+    <string name="quotes_subtitle" translatable="false">%1$s · %2$s</string>
+    <string name="quote_price" translatable="false">R%1$s</string>
+    <string name="quote_rating" translatable="false">★ %1$.1f</string>
     <string name="quote_distance">%1$.1f km away</string>
-    <string name="rating_value">%1$.1f</string>
+    <string name="rating_value" translatable="false">%1$.1f</string>
     <string name="rating_description">Rated %1$.1f out of 5</string>
     <string name="rating_new_provider">New provider</string>
     <string name="tier_bronze">Bronze</string>
@@ -90,14 +90,14 @@
     </plurals>
     <string name="quote_detail_tier_badge">%1$s pro</string>
     <string name="quote_detail_price_label">Quoted price</string>
-    <string name="quote_detail_note">“%1$s”</string>
+    <string name="quote_detail_note" translatable="false">“%1$s”</string>
     <string name="quote_detail_accept">Accept this quote</string>
     <string name="quote_detail_message">Message before deciding</string>
 
     <!-- Confirm callout time -->
     <string name="confirm_time_title">Confirm callout time</string>
     <string name="confirm_time_price_label">Accepted price</string>
-    <string name="confirm_time_day_time">%1$s, %2$s</string>
+    <string name="confirm_time_day_time" translatable="false">%1$s, %2$s</string>
     <string name="confirm_time_today">Today</string>
     <string name="confirm_time_tomorrow">Tomorrow</string>
     <plurals name="confirm_time_in_minutes">
@@ -125,6 +125,7 @@
     <string name="booked_payment_label">Payment</string>
     <string name="booked_payment_note">Payment is arranged directly with your provider. Quickify doesn\'t process payments.</string>
     <string name="booked_cancel">Cancel booking</string>
+    <string name="booked_back_to_home">Back to home</string>
 
     <!-- Live tracking -->
     <string name="track_truck_description">Provider\'s vehicle</string>
@@ -223,6 +224,12 @@
     <string name="booked_address_unavailable">Address not available yet</string>
     <string name="track_call_unavailable">Your provider\'s number will appear here once it\'s available.</string>
     <!-- Sent to the API as the cancel reason (3-60 characters), so keep these short. -->
+    <string-array name="booked_cancel_reason_values" translatable="false">
+        <item>No longer required</item>
+        <item>Resolved it myself</item>
+        <item>Found another provider</item>
+        <item>Other</item>
+    </string-array>
     <string-array name="booked_cancel_reasons">
         <item>No longer required</item>
         <item>Resolved it myself</item>
@@ -235,7 +242,7 @@
     <string name="requests_empty_title">No requests yet</string>
     <string name="requests_empty_message">When you ask for help, your requests will show up here.</string>
     <string name="requests_empty_action">Make a request</string>
-    <string name="requests_meta">%1$s · %2$s</string>
+    <string name="requests_meta" translatable="false">%1$s · %2$s</string>
     <string name="status_cancelled">Cancelled</string>
     <string name="status_expired">Expired</string>
     <string name="status_unknown">Unknown</string>

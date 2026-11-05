@@ -26,7 +26,8 @@ import com.quickify.app.data.LoadError
 import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.ui.category.CategorySelectionActivity
-import com.quickify.app.ui.category.displayName
+import com.quickify.app.ui.category.categoryLabel
+import com.quickify.app.ui.category.label
 import com.quickify.app.ui.category.iconRes
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.NavTab
@@ -127,7 +128,7 @@ class CustomerHomeActivity : AppCompatActivity() {
     private fun bindActiveRequest(request: RequestSummary) {
         activeRequestContainer.removeAllViews()
         val card = layoutInflater.inflate(R.layout.item_request, activeRequestContainer, false)
-        card.findViewById<TextView>(R.id.tvRequestCategory).text = request.categoryName
+        card.findViewById<TextView>(R.id.tvRequestCategory).text = card.context.categoryLabel(request.categoryId, request.categoryName)
         card.findViewById<TextView>(R.id.badgeRequestStatus).showRequestStatus(request.progress)
         card.findViewById<TextView>(R.id.tvRequestDescription).apply {
             text = request.description
@@ -199,7 +200,7 @@ class CustomerHomeActivity : AppCompatActivity() {
         group.removeAllViews()
         categories.forEach { category ->
             val chip = layoutInflater.inflate(R.layout.item_category_chip, group, false) as Chip
-            chip.text = category.displayName
+            chip.text = category.label(chip.context)
             category.iconRes?.let {
                 chip.chipIcon = ContextCompat.getDrawable(this, it)
                 chip.isChipIconVisible = true
