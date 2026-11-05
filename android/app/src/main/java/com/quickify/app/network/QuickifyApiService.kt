@@ -177,4 +177,25 @@ interface QuickifyApiService {
     /** Creates or updates the whole profile in one call; the API geocodes baseAddress to a suburb + coordinates. */
     @PUT("api/v1/provider/profile")
     suspend fun saveProviderProfile(@Body body: UpdateProviderProfileRequest): ProviderProfileResponse
+
+
+    // ---------- Provider verification documents (UD5) ----------
+
+    /**
+     * Uploads one verification document as multipart (file, type, optional categoryId). 400 for a bad
+     * file or a missing/unknown category; 403 for a non-provider; 409 when the same document is already
+     * pending or approved; 413 when the request is over the API's size cap.
+     */
+    @Multipart
+    @POST("api/v1/provider/documents")
+    suspend fun uploadDocument(
+        @Part file: MultipartBody.Part,
+        @Part("type") type: RequestBody,
+        @Part("categoryId") categoryId: RequestBody?
+    ): VerificationDocumentDto
+
+    /** The caller's own documents with their review status, newest first. */
+    @GET("api/v1/provider/documents")
+    suspend fun getDocuments(): List<VerificationDocumentDto>
+
 }
