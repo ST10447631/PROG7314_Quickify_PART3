@@ -456,6 +456,9 @@ namespace Quickify.Api.Migrations
                     b.Property<string>("FcmToken")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsAdmin")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("JobAlertsEnabled")
                         .HasColumnType("bit");
 
