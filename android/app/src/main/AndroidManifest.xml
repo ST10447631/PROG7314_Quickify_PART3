@@ -83,7 +83,7 @@
         <activity
             android:name=".ui.quote.SendQuoteActivity"
             android:exported="false"
-            android:label="Send quote" />
+            android:label="@string/send_quote_title" />
         <!-- WorkManager initialises itself through androidx.startup by default,
              which would bypass Hilt's worker factory. Removing that initializer
              hands initialisation to QuickifyApp, which supplies the factory. -->

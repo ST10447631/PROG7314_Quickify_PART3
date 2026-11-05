@@ -1,6 +1,8 @@
 package com.quickify.app.data
 
 import android.util.Log
+import androidx.annotation.StringRes
+import com.quickify.app.R
 import com.quickify.app.network.QuickifyApiService
 import com.quickify.app.network.dto.AcceptQuoteBody
 import com.quickify.app.network.dto.ArrivalWindowDto
@@ -116,12 +118,13 @@ class QuoteRepository @Inject constructor(
         }
 
     /** Turns an API failure into something worth showing the provider. */
-    fun messageFor(error: Throwable): String = when ((error as? HttpException)?.code()) {
-        409 -> "This job already has the maximum of 5 quotes, or you've already quoted on it."
-        403 -> "You can't quote on this job - check your categories and travel radius."
-        404 -> "This job is no longer available."
-        401 -> "Please sign in again."
-        else -> "Couldn't send your quote. Check your connection and try again."
+    @StringRes
+    fun messageResFor(error: Throwable): Int = when ((error as? HttpException)?.code()) {
+        409 -> R.string.send_quote_error_conflict
+        403 -> R.string.send_quote_error_forbidden
+        404 -> R.string.send_quote_error_gone
+        401 -> R.string.send_quote_error_sign_in
+        else -> R.string.send_quote_error_generic
     }
 
     private fun QuoteDto.toQuote(fallbackRequestId: String): Quote? {
