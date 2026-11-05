@@ -8,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -103,26 +104,26 @@ class ProviderFeedActivity : AppCompatActivity() {
                             adapter.submitList(state.jobs)
                             Log.d(tag, "Showing ${state.jobs.size} nearby jobs")
                         }
-                        is FeedUiState.Empty -> showMessage(state.message)
-                        is FeedUiState.Error -> showMessage(state.message)
+                        is FeedUiState.Empty -> showMessage(state.messageRes)
+                        is FeedUiState.Error -> showMessage(state.messageRes)
                     }
                 }
             }
         }
     }
 
-    private fun showMessage(message: String) {
+    private fun showMessage(@StringRes messageRes: Int) {
         adapter.submitList(emptyList())
-        tvEmpty.text = message
+        tvEmpty.setText(messageRes)
         tvEmpty.visibility = View.VISIBLE
     }
 
     private fun onJobClicked(job: FeedItemResponse) {
         when {
             job.myQuoteStatus == "Pending" ->
-                Toast.makeText(this, "You've already quoted on this job.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.feed_already_quoted, Toast.LENGTH_SHORT).show()
             job.quoteSlotsFull ->
-                Toast.makeText(this, "This job already has the maximum of 5 quotes.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.feed_slots_full, Toast.LENGTH_SHORT).show()
             else -> {
                 Log.d(tag, "Opening Send Quote for request ${job.requestId}")
                 startActivity(
