@@ -19,12 +19,15 @@ public class RequestService : IRequestService
 
     private readonly QuickifyDbContext _db;
     private readonly ICategoryService _categoryService;
+    private readonly IRequestPhotoService _photos;
     private readonly ILogger<RequestService> _logger;
 
-    public RequestService(QuickifyDbContext db, ICategoryService categoryService, ILogger<RequestService> logger)
+    public RequestService(
+        QuickifyDbContext db, ICategoryService categoryService, IRequestPhotoService photos, ILogger<RequestService> logger)
     {
         _db = db;
         _categoryService = categoryService;
+        _photos = photos;
         _logger = logger;
     }
 
@@ -214,6 +217,10 @@ public class RequestService : IRequestService
             .Select(i => new IntakeAnswerDto(i.QuestionKey, labels.GetValueOrDefault(i.QuestionKey, i.QuestionKey), i.AnswerValue))
             .ToList();
 
+
+        // Reached only after the canView check above, so links are never built for someone who can't see the request
+        var photoUrls = await _photos.GetReadUrlsAsync(request.Id, ct);
+
         _logger.LogInformation("Request {RequestId} viewed by {UserId} (owner={IsOwner}, disclosed={Disclosed})",
             requestId, uid, isOwner, disclosed);
 
@@ -235,7 +242,8 @@ public class RequestService : IRequestService
             disclosed,
             disclosed ? request.PreciseAddress : null,
             disclosed ? request.AccessNotes : null,
-            disclosed && !isOwner ? request.Customer.Phone : null));
+            disclosed && !isOwner ? request.Customer.Phone : null,
+            photoUrls));
     }
 
     // ---------- Helpers ----------
