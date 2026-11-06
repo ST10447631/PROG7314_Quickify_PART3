@@ -22,7 +22,6 @@ import com.google.android.material.textfield.TextInputEditText
 import com.quickify.app.R
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.data.CategoryRepository
-import com.quickify.app.data.LoadError
 import com.quickify.app.data.toLoadError
 import com.quickify.app.network.dto.CategoryDto
 import com.quickify.app.ui.category.CategorySelectionActivity
@@ -181,7 +180,10 @@ class CustomerHomeActivity : AppCompatActivity() {
             categoryRepository.getCategories()
                 .onSuccess { categories ->
                     if (categories.isEmpty()) {
-                        categoriesLoadState.showError(LoadError.SERVER)
+                        categoriesLoadState.showMessage(
+                            R.string.home_categories_empty_title,
+                            R.string.home_categories_empty_message
+                        )
                     } else {
                         populateCategoryChips(categories)
                         chipRow.visibility = View.VISIBLE

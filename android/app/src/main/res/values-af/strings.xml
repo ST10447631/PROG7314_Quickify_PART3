@@ -21,6 +21,8 @@
     <string name="home_problem_helper">Hoe meer besonderhede jy gee, hoe beter die kwotasies wat jy kry</string>
     <string name="home_add_photo">Voeg foto by</string>
     <string name="home_categories_title">Blaai volgens kategorie</string>
+    <string name="home_categories_empty_title">Geen kategorieë beskikbaar nie</string>
+    <string name="home_categories_empty_message">Daar is tans geen dienste om van te kies nie. Probeer oor \'n rukkie weer.</string>
     <string name="home_active_title">Aktiewe versoek</string>
     <string name="home_active_empty_title">Geen aktiewe versoeke nie</string>
     <string name="home_active_empty_desc">Wanneer jy hulp vra, kan jy jou uitroep hier volg.</string>

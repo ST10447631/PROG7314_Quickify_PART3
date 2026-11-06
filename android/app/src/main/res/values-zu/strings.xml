@@ -21,6 +21,8 @@
     <string name="home_problem_helper">Uma unikeza imininingwane eminingi, uthola amakhotheshini angcono</string>
     <string name="home_add_photo">Engeza isithombe</string>
     <string name="home_categories_title">Bheka ngezigaba</string>
+    <string name="home_categories_empty_title">Azikho izigaba ezitholakalayo</string>
+    <string name="home_categories_empty_message">Azikho izinsiza ongakhetha kuzo okwamanje. Zama futhi emva kwesikhashana.</string>
     <string name="home_active_title">Isicelo esisebenzayo</string>
     <string name="home_active_empty_title">Azikho izicelo ezisebenzayo</string>
     <string name="home_active_empty_desc">Uma ucela usizo, ungalandela umsebenzi wakho lapha.</string>

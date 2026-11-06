@@ -31,6 +31,15 @@ class LoadStateView(private val root: View, onRetry: () -> Unit) {
         root.postDelayed(revealSlowHint, SLOW_HINT_DELAY_MS)
     }
 
+    fun showMessage(@StringRes titleRes: Int, @StringRes messageRes: Int) {
+        root.removeCallbacks(revealSlowHint)
+        root.visibility = View.VISIBLE
+        loadingGroup.visibility = View.GONE
+        errorGroup.visibility = View.VISIBLE
+        errorTitle.setText(titleRes)
+        errorMessage.setText(messageRes)
+    }
+
     fun showError(error: LoadError) {
         root.removeCallbacks(revealSlowHint)
         root.visibility = View.VISIBLE

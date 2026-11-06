@@ -26,6 +26,8 @@
     <string name="home_problem_helper">The more detail you give, the better the quotes you\'ll get</string>
     <string name="home_add_photo">Add photo</string>
     <string name="home_categories_title">Browse by category</string>
+    <string name="home_categories_empty_title">No categories available</string>
+    <string name="home_categories_empty_message">There are no services to choose from right now. Try again in a little while.</string>
     <string name="home_active_title">Active request</string>
     <string name="home_active_empty_title">No active requests</string>
     <string name="home_active_empty_desc">When you request help, you can follow your callout here.</string>
