@@ -8,7 +8,9 @@ Request lifecycle: `REQUESTED → QUOTED → ACCEPTED → CONFIRMED → EN_ROUTE
 
 ## Demo video
 
-[NOT YET ADDED — paste the unlisted YouTube link here before submission]
+> **TODO (Imraan):** replace the link below with the unlisted YouTube link before submission.
+
+[Watch the demo](PASTE_YOUTUBE_LINK_HERE)
 
 ## Team
 
@@ -185,5 +187,3 @@ Everything below was added or changed after the Part 2 submission.
 - The tracking screen shows the job's destination as a fixed pin. The API has no endpoint for a provider's live position, so this is not live GPS tracking.
 - Verification review is done through Swagger with an admin account rather than a dedicated admin screen; an admin portal was out of scope.
 - A debug-only "16 KB page size" dialog appears on launch because `libmaplibre.so` is not 16 KB-aligned. It is a build warning, not a crash, and does not affect release behaviour.
-
-
