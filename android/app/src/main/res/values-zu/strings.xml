@@ -238,7 +238,7 @@
     <string name="provider_job_phone">Ucingo: %1$s</string>
     <string name="provider_job_details_locked">Ikheli nemininingwane yokuxhumana kuzovela lapha uma ikhasimende seliqinisekisa isikhathi.</string>
     <string name="provider_job_action_waiting">Kulindwe ukuthi ikhasimende liqinisekise</string>
-    <string name="provider_my_jobs">Imisebenzi yami</string>
+    <string name="provider_my_jobs">Imisebenzi</string>
     <string name="back_button_description">Emuva</string>
     <string name="quote_detail_section_quote">Ikhotheshini</string>
     <string name="quote_detail_section_document">Idokhumenti enamathiselwe</string>

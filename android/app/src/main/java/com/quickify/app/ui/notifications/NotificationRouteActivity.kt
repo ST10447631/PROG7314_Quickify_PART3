@@ -15,6 +15,7 @@ import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.customer.CustomerHomeActivity
 import com.quickify.app.ui.provider.ProviderFeedActivity
 import com.quickify.app.ui.provider.jobs.ProviderJobsActivity
+import com.quickify.app.ui.provider.verification.VerificationActivity
 import com.quickify.app.ui.requests.RequestDetailActivity
 import com.quickify.app.ui.requests.routeIntent
 import com.quickify.app.ui.signin.SignInActivity
@@ -62,6 +63,10 @@ class NotificationRouteActivity : AppCompatActivity() {
             NotificationDestination.ProviderJobs -> launch(
                 Intent(this, ProviderFeedActivity::class.java),
                 Intent(this, ProviderJobsActivity::class.java)
+            )
+            NotificationDestination.ProviderVerification -> launch(
+                Intent(this, ProviderFeedActivity::class.java),
+                VerificationActivity.createIntent(this)
             )
             NotificationDestination.History -> launch(customerHome, Intent(this, NotificationsActivity::class.java))
             is NotificationDestination.Details -> launch(

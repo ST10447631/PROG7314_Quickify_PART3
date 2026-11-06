@@ -62,6 +62,18 @@
                     android:textColor="@color/white"
                     app:cornerRadius="20dp"
                     app:strokeColor="@color/white" />
+
+                <ImageView
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_icon_button_on_brand"
+                    android:clickable="true"
+                    android:contentDescription="@string/notifications_title"
+                    android:focusable="true"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_bell" />
             </LinearLayout>
 
             <TextView

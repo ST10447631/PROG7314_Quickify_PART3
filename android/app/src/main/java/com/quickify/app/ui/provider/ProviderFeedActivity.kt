@@ -1,5 +1,6 @@
 ﻿package com.quickify.app.ui.provider
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -22,6 +23,8 @@ import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
 import com.quickify.app.network.dto.FeedItemResponse
 import com.quickify.app.ui.category.categoryLabel
+import com.quickify.app.ui.notifications.NotificationsActivity
+import com.quickify.app.ui.notifications.askForNotificationsOnce
 import com.quickify.app.ui.provider.jobs.ProviderJobsActivity
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.ui.quote.SendQuoteActivity
@@ -68,9 +71,13 @@ class ProviderFeedActivity : AppCompatActivity() {
         }
 
         findViewById<MaterialButton>(R.id.btnMyJobs).setOnClickListener { startActivity(ProviderJobsActivity.createIntent(this)) }
+        findViewById<View>(R.id.btnNotifications).setOnClickListener {
+            startActivity(Intent(this, NotificationsActivity::class.java))
+        }
 
         applyWindowInsets()
         setupProviderBottomNav(authRepository)
+        askForNotificationsOnce()
         observeViewModel()
     }
 

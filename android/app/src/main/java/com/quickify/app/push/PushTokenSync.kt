@@ -42,6 +42,12 @@ class PushTokenSync @Inject constructor(
             .enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.REPLACE, work)
     }
 
+    fun uploadCurrentToken() {
+        FirebaseMessaging.getInstance().token
+            .addOnSuccessListener { upload(it) }
+            .addOnFailureListener { Log.w(TAG, "Could not read the FCM token", it) }
+    }
+
     suspend fun clearBeforeSignOut() {
         WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME)
         attempt("clear the server token") { api.updateProfile(UpdateProfileRequest(fcmToken = "")) }

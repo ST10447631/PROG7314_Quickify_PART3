@@ -89,6 +89,13 @@ class NotificationRouterTest {
     }
 
     @Test
+    fun aProviderPushWithoutARequestOpensVerification() = runTest {
+        coEvery { settings.getProfile() } returns Result.success(UserProfileResponse(role = UserRole.PROVIDER))
+
+        assertEquals(NotificationDestination.ProviderVerification, router.resolve(null, unlocked = false).getOrThrow())
+    }
+
+    @Test
     fun laterStatusesRouteWithTheAcceptedQuote() = runTest {
         val cases = mapOf(
             RequestStatus.ACCEPTED to RequestRoute.CONFIRM_TIME,

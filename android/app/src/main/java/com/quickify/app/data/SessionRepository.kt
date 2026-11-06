@@ -6,6 +6,7 @@ import com.quickify.app.network.dto.SessionResponse
 import com.quickify.app.network.dto.SetRoleRequest
 import com.quickify.app.network.dto.UserProfileResponse
 import com.quickify.app.network.dto.UserRole
+import com.quickify.app.push.PushTokenSync
 import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -13,7 +14,8 @@ import javax.inject.Singleton
 /** Account-session calls: who the API thinks the signed-in user is, and saving their role. */
 @Singleton
 class SessionRepository @Inject constructor(
-    private val api: QuickifyApiService
+    private val api: QuickifyApiService,
+    private val pushTokenSync: PushTokenSync
 ) {
     private val tag = "SessionRepository"
 
@@ -21,6 +23,7 @@ class SessionRepository @Inject constructor(
     suspend fun createSession(): Result<SessionResponse> = call("createSession") {
         api.createSession().also {
             Log.d(tag, "Session ok: isNewUser=${it.isNewUser}, roleSelected=${it.roleSelected}, role=${it.role}")
+            pushTokenSync.uploadCurrentToken()
         }
     }
 
