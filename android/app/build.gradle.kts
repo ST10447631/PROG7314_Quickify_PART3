@@ -22,8 +22,21 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            val storePath = providers.gradleProperty("QUICKIFY_STORE_FILE").orNull
+            if (storePath != null) {
+                storeFile = file(storePath)
+                storePassword = providers.gradleProperty("QUICKIFY_STORE_PASSWORD").orNull
+                keyAlias = providers.gradleProperty("QUICKIFY_KEY_ALIAS").orNull
+                keyPassword = providers.gradleProperty("QUICKIFY_KEY_PASSWORD").orNull
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
