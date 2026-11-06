@@ -1,5 +1,6 @@
 package com.quickify.app.ui.quotes
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.quickify.app.data.LifecycleOutcome
@@ -26,11 +27,19 @@ sealed interface ConfirmState {
 
 @HiltViewModel
 class ConfirmCalloutTimeViewModel @Inject constructor(
-    private val lifecycleRepository: LifecycleRepository
+    private val lifecycleRepository: LifecycleRepository,
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ConfirmState>(ConfirmState.Idle)
     val state: StateFlow<ConfirmState> = _state.asStateFlow()
+
+    fun proposedTime(window: ArrivalWindow): LocalDateTime {
+        val now = LocalDateTime.now()
+        val saved = savedStateHandle.get<String>(KEY_PROPOSED_AT)?.let(LocalDateTime::parse)
+        if (saved != null && !saved.isBefore(now)) return saved
+        return window.proposedCalloutTime(now).also { savedStateHandle[KEY_PROPOSED_AT] = it.toString() }
+    }
 
     fun confirm(requestId: String, calloutTime: LocalDateTime) {
         if (_state.value is ConfirmState.Confirming || _state.value is ConfirmState.Confirmed) return
@@ -42,5 +51,9 @@ class ConfirmCalloutTimeViewModel @Inject constructor(
                 is LifecycleOutcome.Failed -> ConfirmState.Failed(outcome.error)
             }
         }
+    }
+
+    private companion object {
+        const val KEY_PROPOSED_AT = "proposed_at"
     }
 }

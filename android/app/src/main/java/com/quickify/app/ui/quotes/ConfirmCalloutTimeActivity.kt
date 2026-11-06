@@ -31,7 +31,6 @@ import java.text.NumberFormat
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -57,9 +56,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         statusMessage.visibility = View.VISIBLE
     }
 
-    private val proposedAt: LocalDateTime = LocalDateTime.now().plusMinutes(40).let { time ->
-        time.truncatedTo(ChronoUnit.MINUTES).plusMinutes((5 - time.minute % 5) % 5L)
-    }
+    private lateinit var proposedAt: LocalDateTime
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,6 +74,7 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         setupBackButton()
         applyWindowInsets()
 
+        proposedAt = viewModel.proposedTime(quote.arrivalWindow)
         val price = getString(R.string.quote_price, NumberFormat.getIntegerInstance().format(quote.amount))
         proposedTime = getString(
             R.string.confirm_time_day_time,
