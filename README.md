@@ -6,9 +6,13 @@ Built for **PROG7314 / OPSC7312 — Portfolio of Evidence (Final)**.
 
 Request lifecycle: `REQUESTED → QUOTED → ACCEPTED → CONFIRMED → EN_ROUTE → COMPLETED`, with `CANCELLED` and `EXPIRED` as terminal side-exits.
 
+## Download
+
+Signed APK, Play Store icon and screenshots: [Final POE release](https://github.com/ST10447631/PROG7314_Quickify_PART3/releases/tag/final-poe)
+
 ## Demo video
 
-https://youtu.be/Qxh2oD7Y944
+https://youtu.be/wGcaXSF0RbI
 
 
 ## Team
@@ -16,7 +20,7 @@ https://youtu.be/Qxh2oD7Y944
 | Name | Student number | Main areas |
 | --- | --- | --- |
 | Kaveer Lala | ST10442012 | REST API, database, offline sync, reliability tiers, double-blind ratings |
-| Imraan Moolla | ST10447631 | Structured quoting, BIotmetric Authentication/ Google Sign in, provider verification, blob storage, photo upload |
+| Imraan Moolla | ST10447631 | Structured quoting, BIotmetric Authentication/ Google Sign in, provider verification, blob storage, photo upload, APK Release |
 | Takalani Nemuhuyuni | ST10440111 | Push notifications, job lifecycle, localisation |
 
 ## Architecture
@@ -55,7 +59,7 @@ Also implemented from the Part 1 design: proximity broadcasting (providers see j
 | Real-time notifications | FCM data-only payloads, handled in-app and deep-linked to the relevant screen |
 | Multi-language | English, Afrikaans and isiZulu, switchable in Settings |
 | Blob storage | Verification documents and request photos |
-| Play Store readiness | Signed release APK in `release/`, built from a keystore held outside the repository |
+| Play Store readiness | Signed release APK attached to the final-poe GitHub Release (also in release/), built from a keystore held outside the repository |
 
 ## Project structure
 
@@ -180,6 +184,7 @@ Everything below was added or changed after the Part 2 submission.
 - The emergency badge wording now matches what the API actually does.
 - Messaging and suggest-time buttons removed — they were not implemented.
 - Visual Studio workspace cache removed from version control.
+- Get-verified banner.A provider who is not verified yet, or whose regulated trade is still pending, now sees what they must upload on the home screen instead of an empty job list, with a button to the Verification screen.
 
 ### Known limitations
 
