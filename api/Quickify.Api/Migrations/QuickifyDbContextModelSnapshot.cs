@@ -210,6 +210,30 @@ namespace Quickify.Api.Migrations
                     b.ToTable("Quotes");
                 });
 
+            modelBuilder.Entity("Quickify.Api.Models.RequestPhoto", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BlobName")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RequestId");
+
+                    b.ToTable("RequestPhotos");
+                });
+
             modelBuilder.Entity("Quickify.Api.Models.ServiceCategory", b =>
                 {
                     b.Property<string>("Id")
@@ -628,6 +652,17 @@ namespace Quickify.Api.Migrations
                     b.Navigation("Request");
                 });
 
+            modelBuilder.Entity("Quickify.Api.Models.RequestPhoto", b =>
+                {
+                    b.HasOne("Quickify.Api.Models.ServiceRequest", "Request")
+                        .WithMany("Photos")
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Request");
+                });
+
             modelBuilder.Entity("Quickify.Api.Models.ServiceRequest", b =>
                 {
                     b.HasOne("Quickify.Api.Models.ServiceCategory", "Category")
@@ -680,6 +715,8 @@ namespace Quickify.Api.Migrations
             modelBuilder.Entity("Quickify.Api.Models.ServiceRequest", b =>
                 {
                     b.Navigation("IntakeResponses");
+
+                    b.Navigation("Photos");
 
                     b.Navigation("Quotes");
                 });

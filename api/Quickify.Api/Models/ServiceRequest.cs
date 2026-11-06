@@ -71,4 +71,7 @@ public class ServiceRequest
     public ServiceCategory Category { get; set; } = null!;
     public ICollection<IntakeResponse> IntakeResponses { get; set; } = new List<IntakeResponse>();
     public ICollection<Quote> Quotes { get; set; } = new List<Quote>();
+
+    // Customer photos (max 3, enforced by RequestPhotoService)
+    public ICollection<RequestPhoto> Photos { get; set; } = new List<RequestPhoto>();
 }
