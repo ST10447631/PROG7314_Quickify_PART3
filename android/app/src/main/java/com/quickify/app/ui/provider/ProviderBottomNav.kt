@@ -1,5 +1,6 @@
 package com.quickify.app.ui.provider
 
+import android.content.Intent
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,8 +11,13 @@ import com.quickify.app.R
 import com.quickify.app.auth.AuthRepository
 import com.quickify.app.ui.common.signOutToSignIn
 import com.quickify.app.ui.provider.verification.VerificationActivity
+import com.quickify.app.ui.settings.SettingsActivity
 
-/** Provider bottom nav: Home (this screen) and Sign out. Mirrors setupBottomNav's inset handling. */
+/**
+ * Provider bottom nav: Home (this screen), Verification, Settings and Sign out.
+ * Mirrors setupBottomNav's inset handling. Settings is the same screen the customer
+ * uses - profile, language, notifications and biometrics apply to both roles.
+ */
 fun AppCompatActivity.setupProviderBottomNav(authRepository: AuthRepository) {
     val nav = findViewById<View>(R.id.bottomNav)
 
@@ -23,11 +29,18 @@ fun AppCompatActivity.setupProviderBottomNav(authRepository: AuthRepository) {
         insets
     }
 
-    // Home is the only destination and this screen is it, so it is just shown as selected.
+    // Home is the provider's landing screen and this is it, so it is just shown as selected.
     findViewById<View>(R.id.navHome).isSelected = true
 
     findViewById<View>(R.id.navVerification).setOnClickListener {
         startActivity(VerificationActivity.createIntent(this))
+    }
+
+    findViewById<View>(R.id.navSettings).setOnClickListener {
+        startActivity(
+            Intent(this, SettingsActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        )
     }
 
     findViewById<View>(R.id.navSignOut).setOnClickListener { confirmSignOut(authRepository) }

@@ -224,7 +224,7 @@ class SettingsActivity : AppCompatActivity() {
 
                 launch {
                     viewModel.saving.collect { saving ->
-                        if (saving) loadingOverlay.visibility = View.VISIBLE
+                        loadingOverlay.visibility = if (saving) View.VISIBLE else View.GONE
                     }
                 }
 
