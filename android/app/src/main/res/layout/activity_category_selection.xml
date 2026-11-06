@@ -6,16 +6,17 @@
     android:id="@+id/categoryRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/surface_card"
     tools:context=".ui.category.CategorySelectionActivity">
 
     <LinearLayout
         android:id="@+id/categoryHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_bordered"
         android:orientation="vertical"
         android:paddingStart="24dp"
-        android:paddingTop="24dp"
+        android:paddingTop="16dp"
         android:paddingEnd="24dp"
         android:paddingBottom="16dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -24,8 +25,20 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="8dp">
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvCategoryTitle"
+                style="@style/TextAppearance.Quickify.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:text="@string/category_select_title" />
 
             <include layout="@layout/view_back_button" />
         </FrameLayout>
@@ -35,27 +48,21 @@
             style="@style/TextAppearance.Quickify.Subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
             android:text="@string/category_step_label" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progressSteps"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:max="4"
             android:progress="1"
             app:indicatorColor="@color/brand_coral"
             app:trackColor="@color/progress_track"
             app:trackCornerRadius="4dp"
             app:trackThickness="6dp" />
-
-        <TextView
-            android:id="@+id/tvCategoryTitle"
-            style="@style/TextAppearance.Quickify.Title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/category_select_title" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -65,7 +72,7 @@
         android:clipToPadding="false"
         android:overScrollMode="ifContentScrolls"
         android:paddingStart="18dp"
-        android:paddingTop="4dp"
+        android:paddingTop="16dp"
         android:paddingEnd="18dp"
         android:paddingBottom="8dp"
         app:layout_constraintBottom_toTopOf="@id/categoryFooter"

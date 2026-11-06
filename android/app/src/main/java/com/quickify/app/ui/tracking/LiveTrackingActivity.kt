@@ -137,13 +137,15 @@ class LiveTrackingActivity : AppCompatActivity() {
     }
 
     private fun applyWindowInsets() {
+        val header = findViewById<View>(R.id.trackHeader)
         val scroll = findViewById<View>(R.id.trackScroll)
-        val scrollTop = scroll.paddingTop
+        val headerTop = header.paddingTop
         val scrollBottom = scroll.paddingBottom
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.trackRoot)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            scroll.updatePadding(top = scrollTop + bars.top, bottom = scrollBottom + bars.bottom)
+            header.updatePadding(top = headerTop + bars.top)
+            scroll.updatePadding(bottom = scrollBottom + bars.bottom)
             insets
         }
     }

@@ -11,7 +11,7 @@
     android:clickable="true"
     android:contentDescription="@string/home_add_photo"
     android:focusable="true"
-    app:cardBackgroundColor="@color/surface_card"
+    app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/border_subtle"

@@ -6,36 +6,42 @@
     android:id="@+id/requestDetailRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/surface_card"
     tools:context=".ui.requests.RequestDetailActivity">
 
     <LinearLayout
         android:id="@+id/requestDetailHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_bordered"
         android:orientation="vertical"
         android:paddingStart="24dp"
-        android:paddingTop="24dp"
+        android:paddingTop="16dp"
         android:paddingEnd="24dp"
-        android:paddingBottom="8dp"
+        android:paddingBottom="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="8dp">
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvRequestDetailTitle"
+                style="@style/TextAppearance.Quickify.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                tools:text="Plumbing" />
 
             <include layout="@layout/view_back_button" />
         </FrameLayout>
-
-        <TextView
-            android:id="@+id/tvRequestDetailTitle"
-            style="@style/TextAppearance.Quickify.Title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:text="Plumbing" />
 
         <TextView
             android:id="@+id/tvRequestDetailSubtitle"
@@ -43,6 +49,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:gravity="center"
             tools:text="Sandton · Same day" />
     </LinearLayout>
 
@@ -62,7 +69,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="24dp"
-            android:paddingTop="16dp"
+            android:paddingTop="24dp"
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 

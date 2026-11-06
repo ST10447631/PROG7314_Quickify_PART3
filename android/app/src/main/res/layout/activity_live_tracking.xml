@@ -6,8 +6,42 @@
     android:id="@+id/trackRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/surface_card"
     tools:context=".ui.tracking.LiveTrackingActivity">
+
+    <LinearLayout
+        android:id="@+id/trackHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_bordered"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvTrackTitle"
+                style="@style/TextAppearance.Quickify.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:accessibilityHeading="true"
+                android:gravity="center"
+                android:text="@string/track_title" />
+
+            <include layout="@layout/view_back_button" />
+        </FrameLayout>
+    </LinearLayout>
 
     <ScrollView
         android:id="@+id/trackScroll"
@@ -19,7 +53,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/trackHeader">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,23 +63,6 @@
             android:paddingTop="24dp"
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginBottom="8dp">
-
-                <include layout="@layout/view_back_button" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/tvTrackTitle"
-                style="@style/TextAppearance.Quickify.Title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:accessibilityHeading="true"
-                android:text="@string/track_title" />
 
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
@@ -95,7 +112,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/surface_card"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/border_subtle"
