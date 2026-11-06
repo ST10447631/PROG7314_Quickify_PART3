@@ -94,7 +94,11 @@ class CategorySelectionActivity : AppCompatActivity() {
         lifecycleScope.launch {
             categoryRepository.getCategories()
                 .onSuccess { loaded ->
-                    if (loaded.isEmpty()) showLoadError(LoadError.SERVER) else showCategories(loaded)
+                    if (loaded.isEmpty()) {
+                        loadState.showMessage(R.string.home_categories_empty_title, R.string.home_categories_empty_message)
+                    } else {
+                        showCategories(loaded)
+                    }
                 }
                 .onFailure { showLoadError(it.toLoadError()) }
         }
