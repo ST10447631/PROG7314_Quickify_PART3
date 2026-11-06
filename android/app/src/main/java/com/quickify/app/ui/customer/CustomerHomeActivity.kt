@@ -213,9 +213,7 @@ class CustomerHomeActivity : AppCompatActivity() {
     private fun wireNewRequestEntryPoints() {
         // The box is now a real input (it used to be non-focusable and just opened the category
         // screen, which threw the typed text away). Both buttons start the flow with that text.
-        val openWithNothingSelected = View.OnClickListener { openCategorySelection(null) }
-        findViewById<View>(R.id.btnAddPhoto).setOnClickListener(openWithNothingSelected)
-        findViewById<View>(R.id.btnContinueRequest).setOnClickListener(openWithNothingSelected)
+        findViewById<View>(R.id.btnContinueRequest).setOnClickListener { openCategorySelection(null) }
     }
 
     private fun openCategorySelection(preselected: CategoryDto?) {
