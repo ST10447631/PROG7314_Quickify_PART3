@@ -134,13 +134,6 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAddPhoto"
-                style="@style/Widget.Quickify.Button.Secondary"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/home_add_photo" />
 
             <!-- Starts the request flow with whatever was typed above -->
             <com.google.android.material.button.MaterialButton
