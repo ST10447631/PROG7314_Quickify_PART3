@@ -4,6 +4,5 @@
     <string name="session_error_no_internet">No internet connection. Check your connection and try again.</string>
     <string name="session_error_server">We couldn\'t reach Quickify right now. Please try again in a moment.</string>
     <string name="session_error_unauthorized">Your sign-in expired. Please sign in again.</string>
-    <string name="session_provider_unavailable">The provider experience isn\'t available in this version yet.</string>
     <string name="role_error_already_set">A different role is already saved on this account.</string>
 </resources>

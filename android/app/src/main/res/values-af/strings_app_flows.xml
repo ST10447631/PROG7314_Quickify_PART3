@@ -58,7 +58,6 @@
     <string name="session_error_no_internet">Geen internetverbinding nie. Gaan jou verbinding na en probeer weer.</string>
     <string name="session_error_server">Ons kon nie nou Quickify bereik nie. Probeer asseblief binnekort weer.</string>
     <string name="session_error_unauthorized">Jou aanmelding het verstryk. Meld asseblief weer aan.</string>
-    <string name="session_provider_unavailable">Die verskafferervaring is nog nie in hierdie weergawe beskikbaar nie.</string>
     <string name="role_error_already_set">\'n Ander rol is reeds op hierdie rekening gestoor.</string>
 
     <string name="home_problem_continue">Gaan voort</string>

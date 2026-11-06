@@ -61,9 +61,7 @@
 
     <!-- New request: request sent -->
     <string name="sent_title">Request sent</string>
-    <string name="sent_notifying">Notifying nearby pros in %1$s</string>
     <string name="sent_expires">Expires in 24 hours</string>
-    <string name="sent_waiting">Waiting for quotes...</string>
 
     <!-- Quote comparison -->
     <plurals name="quotes_title">
@@ -72,7 +70,6 @@
     </plurals>
     <string name="quotes_subtitle" translatable="false">%1$s · %2$s</string>
     <string name="quote_price" translatable="false">R%1$s</string>
-    <string name="quote_rating" translatable="false">★ %1$.1f</string>
     <string name="quote_distance">%1$.1f km away</string>
     <string name="rating_value" translatable="false">%1$.1f</string>
     <string name="rating_description">Rated %1$.1f out of 5</string>
@@ -86,10 +83,6 @@
     <string name="arrival_tomorrow">Arrives tomorrow</string>
 
     <!-- Quote detail -->
-    <plurals name="quote_reviews">
-        <item quantity="one">%d review</item>
-        <item quantity="other">%d reviews</item>
-    </plurals>
     <string name="quote_detail_tier_badge">%1$s pro</string>
     <string name="quote_detail_price_label">Quoted price</string>
     <string name="quote_detail_note" translatable="false">“%1$s”</string>
@@ -128,7 +121,6 @@
     <string name="booked_back_to_home">Back to home</string>
 
     <!-- Live tracking -->
-    <string name="track_truck_description">Provider\'s vehicle</string>
     <string name="track_call">Call</string>
     <string name="track_title">Your booking</string>
 
@@ -145,7 +137,6 @@
     <string name="nav_home">Home</string>
     <string name="nav_requests">Requests</string>
     <string name="nav_account">Account</string>
-    <string name="nav_coming_soon">Soon</string>
 
     <!-- Account -->
     <string name="account_title">Account</string>
@@ -189,7 +180,6 @@
     <string name="status_timeline_description">Status: %1$s, step %2$d of %3$d</string>
 
     <!-- Sign-in session check -->
-    <string name="sign_in_session_check_failed">Couldn\'t check your account. Continuing to role selection.</string>
     <string name="sign_in_checking_account">Checking your account…</string>
 
     <!-- Real quotes: loading, empty and accept states -->
@@ -204,7 +194,6 @@
     <string name="quote_detail_accepting">Accepting…</string>
     <string name="quote_unavailable_title">This quote is no longer available</string>
     <string name="quote_unavailable_message">The request may have closed, or the pro withdrew their quote. Go back to see the current quotes.</string>
-    <string name="sent_check_trouble">Having trouble checking for quotes. We\'ll keep trying.</string>
 
     <!-- Real request status (shown in place of the timeline) -->
     <string name="status_notice_cancelled">This request was cancelled.</string>

@@ -52,9 +52,7 @@
     <string name="location_send_request">Thumela isicelo</string>
 
     <string name="sent_title">Isicelo sithunyelwe</string>
-    <string name="sent_notifying">Yazisa ochwepheshe abaseduze e-%1$s</string>
     <string name="sent_expires">Siphelelwa yisikhathi emahoreni angu-24</string>
-    <string name="sent_waiting">Silinde amakhotheshini...</string>
 
     <plurals name="quotes_title">
         <item quantity="one">%d ikhotheshini</item>
@@ -71,10 +69,6 @@
     <string name="arrival_today">Ufika namuhla</string>
     <string name="arrival_tomorrow">Ufika kusasa</string>
 
-    <plurals name="quote_reviews">
-        <item quantity="one">%d umbono</item>
-        <item quantity="other">%d imibono</item>
-    </plurals>
     <string name="quote_detail_tier_badge">Uchwepheshe: %1$s</string>
     <string name="quote_detail_price_label">Intengo ekhotheshiwe</string>
     <string name="quote_detail_accept">Yamukela le khotheshini</string>
@@ -108,7 +102,6 @@
     <string name="booked_cancel">Khansela ukubhuka</string>
     <string name="booked_back_to_home">Buyela ekhaya</string>
 
-    <string name="track_truck_description">Imoto yomhlinzeki</string>
     <string name="track_call">Shaya ucingo</string>
     <string name="track_title">Ukubhuka kwakho</string>
 
@@ -123,7 +116,6 @@
     <string name="nav_home">Ikhaya</string>
     <string name="nav_requests">Izicelo</string>
     <string name="nav_account">I-akhawunti</string>
-    <string name="nav_coming_soon">Maduze</string>
 
     <string name="account_title">I-akhawunti</string>
     <string name="account_name_fallback">Umsebenzisi we-Quickify</string>
@@ -160,7 +152,6 @@
     <string name="status_completed">Kuqediwe</string>
     <string name="status_timeline_description">Isimo: %1$s, isinyathelo %2$d kwezingu-%3$d</string>
 
-    <string name="sign_in_session_check_failed">Asikwazanga ukuhlola i-akhawunti yakho. Siqhubeka ekukhetheni indima.</string>
     <string name="sign_in_checking_account">Ihlola i-akhawunti yakho…</string>
 
     <string name="quotes_heading">Amakhotheshini</string>
@@ -174,7 +165,6 @@
     <string name="quote_detail_accepting">Iyamukela…</string>
     <string name="quote_unavailable_title">Le khotheshini ayisatholakali</string>
     <string name="quote_unavailable_message">Isicelo kungenzeka sivaliwe, noma uchwepheshe uhoxise ikhotheshini yakhe. Buyela emuva ukuze ubone amakhotheshini akhona.</string>
-    <string name="sent_check_trouble">Kunenkinga yokuhlola amakhotheshini. Sizoqhubeka sizama.</string>
 
     <string name="status_notice_cancelled">Lesi sicelo sikhanseliwe.</string>
     <string name="status_notice_expired">Lesi sicelo siphelelwe yisikhathi ngaphambi kokubhukwa.</string>

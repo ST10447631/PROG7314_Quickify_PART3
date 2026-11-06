@@ -52,9 +52,7 @@
     <string name="location_send_request">Stuur versoek</string>
 
     <string name="sent_title">Versoek gestuur</string>
-    <string name="sent_notifying">Stel vakmanne naby %1$s in kennis</string>
     <string name="sent_expires">Verstryk oor 24 uur</string>
-    <string name="sent_waiting">Wag vir kwotasies...</string>
 
     <plurals name="quotes_title">
         <item quantity="one">%d kwotasie</item>
@@ -71,10 +69,6 @@
     <string name="arrival_today">Arriveer vandag</string>
     <string name="arrival_tomorrow">Arriveer môre</string>
 
-    <plurals name="quote_reviews">
-        <item quantity="one">%d resensie</item>
-        <item quantity="other">%d resensies</item>
-    </plurals>
     <string name="quote_detail_tier_badge">%1$s-vakman</string>
     <string name="quote_detail_price_label">Gekwoteerde prys</string>
     <string name="quote_detail_accept">Aanvaar hierdie kwotasie</string>
@@ -108,7 +102,6 @@
     <string name="booked_cancel">Kanselleer bespreking</string>
     <string name="booked_back_to_home">Terug na tuisblad</string>
 
-    <string name="track_truck_description">Verskaffer se voertuig</string>
     <string name="track_call">Bel</string>
     <string name="track_title">Jou bespreking</string>
 
@@ -123,7 +116,6 @@
     <string name="nav_home">Tuis</string>
     <string name="nav_requests">Versoeke</string>
     <string name="nav_account">Rekening</string>
-    <string name="nav_coming_soon">Binnekort</string>
 
     <string name="account_title">Rekening</string>
     <string name="account_name_fallback">Quickify-gebruiker</string>
@@ -160,7 +152,6 @@
     <string name="status_completed">Voltooi</string>
     <string name="status_timeline_description">Status: %1$s, stap %2$d van %3$d</string>
 
-    <string name="sign_in_session_check_failed">Kon nie jou rekening nagaan nie. Gaan voort na rolkeuse.</string>
     <string name="sign_in_checking_account">Gaan tans jou rekening na…</string>
 
     <string name="quotes_heading">Kwotasies</string>
@@ -174,7 +165,6 @@
     <string name="quote_detail_accepting">Aanvaar tans…</string>
     <string name="quote_unavailable_title">Hierdie kwotasie is nie meer beskikbaar nie</string>
     <string name="quote_unavailable_message">Die versoek is dalk gesluit, of die vakman het die kwotasie teruggetrek. Gaan terug om die huidige kwotasies te sien.</string>
-    <string name="sent_check_trouble">Sukkel om na kwotasies te kyk. Ons sal aanhou probeer.</string>
 
     <string name="status_notice_cancelled">Hierdie versoek is gekanselleer.</string>
     <string name="status_notice_expired">Hierdie versoek het verstryk voordat dit bespreek is.</string>
