@@ -204,6 +204,8 @@ class RequestDetailActivity : AppCompatActivity() {
                 if (target != null) {
                     Log.d(tag, "Opening ${state.route} for request ${detail.id}")
                     startActivity(target)
+                } else if (state.quote != null && detail.calloutLocalTime == null) {
+                    showActionError(R.string.request_action_no_time)
                 } else {
                     showActionError(R.string.request_action_no_quote)
                 }

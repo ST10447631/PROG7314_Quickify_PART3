@@ -260,6 +260,7 @@
     <string name="request_action_tracking">Track provider</string>
     <string name="request_action_opening">Opening…</string>
     <string name="request_action_no_quote">We couldn\'t find the accepted quote for this request. Try again in a moment.</string>
+    <string name="request_action_no_time">This booking doesn\'t have a confirmed time yet. Try again in a moment.</string>
     <string name="intake_description_helper">At least %1$d characters</string>
     <string name="sent_message">We\'ll notify you when a pro responds</string>
     <string name="map_location_unavailable">Location unavailable</string>

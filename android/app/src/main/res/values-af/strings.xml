@@ -220,6 +220,7 @@
     <string name="request_action_tracking">Volg verskaffer</string>
     <string name="request_action_opening">Maak tans oop…</string>
     <string name="request_action_no_quote">Ons kon nie die aanvaarde kwotasie vir hierdie versoek vind nie. Probeer binnekort weer.</string>
+    <string name="request_action_no_time">Hierdie bespreking het nog nie \'n bevestigde tyd nie. Probeer oor \'n oomblik weer.</string>
     <string name="intake_description_helper">Ten minste %1$d karakters</string>
     <string name="sent_message">Ons stel jou in kennis wanneer \'n vakman reageer</string>
     <string name="map_location_unavailable">Ligging nie beskikbaar nie</string>

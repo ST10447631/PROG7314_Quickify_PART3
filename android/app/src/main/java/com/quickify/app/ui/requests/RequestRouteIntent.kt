@@ -15,16 +15,23 @@ fun Context.routeIntent(detail: RequestDetail, route: RequestRoute, quote: Quote
     RequestRoute.CHECK_QUOTES, RequestRoute.VIEW_QUOTES ->
         QuoteComparisonActivity.createIntent(this, detail.category, detail.suburb, detail.id)
     RequestRoute.CONFIRM_TIME -> quote?.let { ConfirmCalloutTimeActivity.createIntent(this, it) }
-    RequestRoute.BOOKING -> quote?.let {
-        BookingConfirmedActivity.createIntent(this, it, confirmedAt(detail), bookingDetails(detail))
+    RequestRoute.BOOKING -> withConfirmedTime(detail, quote) { q, time ->
+        BookingConfirmedActivity.createIntent(this, q, time, bookingDetails(detail))
     }
-    RequestRoute.TRACKING -> quote?.let {
-        LiveTrackingActivity.createIntent(this, it, confirmedAt(detail), bookingDetails(detail))
+    RequestRoute.TRACKING -> withConfirmedTime(detail, quote) { q, time ->
+        LiveTrackingActivity.createIntent(this, q, time, bookingDetails(detail))
     }
     RequestRoute.RATE_JOB -> quote?.let { RateJobActivity.createIntent(this, it) }
 }
 
-private fun confirmedAt(detail: RequestDetail): LocalDateTime = detail.calloutLocalTime ?: LocalDateTime.now()
+private inline fun withConfirmedTime(
+    detail: RequestDetail,
+    quote: Quote?,
+    build: (Quote, LocalDateTime) -> Intent
+): Intent? {
+    val time = detail.calloutLocalTime ?: return null
+    return quote?.let { build(it, time) }
+}
 
 private fun bookingDetails(detail: RequestDetail): BookingDetails = BookingDetails.of(
     address = detail.preciseAddress.takeIf { detail.detailsDisclosed },

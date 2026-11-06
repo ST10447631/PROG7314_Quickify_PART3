@@ -220,6 +220,7 @@
     <string name="request_action_tracking">Landela umhlinzeki</string>
     <string name="request_action_opening">Iyavula…</string>
     <string name="request_action_no_quote">Asikwazanga ukuthola ikhotheshini eyamukelwe yalesi sicelo. Zama futhi emva kwesikhashana.</string>
+    <string name="request_action_no_time">Lokhu kubhuka akukabi nesikhathi esiqinisekisiwe. Zama futhi ngemuva kwesikhashana.</string>
     <string name="intake_description_helper">Okungenani izinhlamvu ezingu-%1$d</string>
     <string name="sent_message">Sizokwazisa uma uchwepheshe ephendula</string>
     <string name="map_location_unavailable">Indawo ayitholakali</string>
