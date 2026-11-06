@@ -97,6 +97,7 @@ builder.Services.Configure<BlobStorageOptions>(builder.Configuration.GetSection(
 builder.Services.AddSingleton<IBlobService, BlobService>();
 builder.Services.AddScoped<IDocumentService, DocumentService>();
 builder.Services.AddScoped<IVerificationService, VerificationService>();
+builder.Services.AddScoped<IRequestPhotoService, RequestPhotoService>();
 // Initialize Firebase Admin for push notifications
 var firebaseKeyPath = Path.Combine(builder.Environment.ContentRootPath, "firebase-service-account.json");
 if (File.Exists(firebaseKeyPath))
