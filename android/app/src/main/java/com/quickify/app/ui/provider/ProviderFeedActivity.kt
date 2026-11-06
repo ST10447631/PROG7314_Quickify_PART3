@@ -9,6 +9,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import com.quickify.app.ui.provider.verification.VerificationActivity
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -50,6 +51,7 @@ class ProviderFeedActivity : AppCompatActivity() {
 
     private lateinit var tvEmpty: TextView
     private lateinit var progress: ProgressBar
+    private lateinit var cardVerifyBanner: View
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,6 +61,8 @@ class ProviderFeedActivity : AppCompatActivity() {
 
         tvEmpty = findViewById(R.id.tvFeedEmpty)
         progress = findViewById(R.id.feedProgress)
+
+        cardVerifyBanner = findViewById(R.id.cardVerifyBanner)
 
         findViewById<RecyclerView>(R.id.rvFeed).apply {
             layoutManager = LinearLayoutManager(this@ProviderFeedActivity)
@@ -75,10 +79,15 @@ class ProviderFeedActivity : AppCompatActivity() {
             startActivity(Intent(this, NotificationsActivity::class.java))
         }
 
+        findViewById<MaterialButton>(R.id.btnGetVerified).setOnClickListener {
+            startActivity(VerificationActivity.createIntent(this))
+        }
+
         applyWindowInsets()
         setupProviderBottomNav(authRepository)
         askForNotificationsOnce()
         observeViewModel()
+        observeVerificationBanner()
     }
 
     /** Reload every time the screen is shown, e.g. after sending a quote. */
@@ -115,6 +124,17 @@ class ProviderFeedActivity : AppCompatActivity() {
                         is FeedUiState.Empty -> showMessage(state.messageRes)
                         is FeedUiState.Error -> showMessage(state.messageRes)
                     }
+                }
+            }
+        }
+    }
+
+    // Own collector: the feed collector above suspends forever, so this can't share its block.
+    private fun observeVerificationBanner() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.needsVerification.collect { needs ->
+                    cardVerifyBanner.visibility = if (needs) View.VISIBLE else View.GONE
                 }
             }
         }

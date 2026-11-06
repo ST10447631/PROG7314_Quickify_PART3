@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import javax.inject.Inject
+import com.quickify.app.data.ProviderOnboardingRepository
 
 /** What the provider's job feed is showing. */
 sealed interface FeedUiState {
@@ -29,14 +30,23 @@ sealed interface FeedUiState {
  */
 @HiltViewModel
 class ProviderFeedViewModel @Inject constructor(
-    private val repository: QuoteRepository
+    private val repository: QuoteRepository,
+    // Only used to read isVerified + category statuses for the "get verified" banner.
+    private val onboardingRepository: ProviderOnboardingRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<FeedUiState>(FeedUiState.Loading)
     val state: StateFlow<FeedUiState> = _state.asStateFlow()
 
+
+    // True while the provider can't receive jobs yet: not verified, or a regulated
+    // category is still PendingVerification. The API hides jobs in both cases but says nothing.
+    private val _needsVerification = MutableStateFlow(false)
+    val needsVerification: StateFlow<Boolean> = _needsVerification.asStateFlow()
+
     fun load() {
         _state.value = FeedUiState.Loading
+        loadVerificationStatus()
         viewModelScope.launch {
             repository.getFeed()
                 .onSuccess { jobs ->
@@ -47,6 +57,19 @@ class ProviderFeedViewModel @Inject constructor(
                     }
                 }
                 .onFailure { _state.value = FeedUiState.Error(messageResFor(it)) }
+        }
+    }
+
+    /**
+     * Separate from the feed call so a failure here never breaks the feed. If the profile can't
+     * be read we leave the banner as it was instead of guessing.
+     */
+    private fun loadVerificationStatus() {
+        viewModelScope.launch {
+            onboardingRepository.getProfile().onSuccess { profile ->
+                _needsVerification.value = !profile.isVerified ||
+                        profile.categories.any { it.status == "PendingVerification" }
+            }
         }
     }
 

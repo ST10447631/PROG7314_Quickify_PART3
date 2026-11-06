@@ -15,6 +15,12 @@
     <string name="verification_doc_meta">%1$s · %2$s</string>
     <string name="verification_entry">Verification</string>
 
+    <!-- Banner on the provider home while the provider is not verified yet. -->
+    <string name="verification_banner_title">You can\'t see jobs yet</string>
+    <string name="verification_banner_body">To start seeing and quoting on jobs you must:\n1. Upload your identity document\n2. Upload your proof of business address\n3. Upload a trade certificate for each regulated trade (plumbing, electrical, security, gas)\n\nOnce we approve your documents you\'ll be verified and jobs will appear here.</string>
+    <string name="verification_banner_button">Get verified</string>
+
+
     <string name="verification_type_identity">Identity document</string>
     <string name="verification_type_address">Proof of business address</string>
     <string name="verification_type_trade">Trade certification</string>
