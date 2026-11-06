@@ -86,4 +86,6 @@ public record ServiceRequestDetailDto(
     bool DetailsDisclosed,
     string? PreciseAddress,
     string? AccessNotes,
-    string? CustomerPhone);
+    string? CustomerPhone,
+    // Short-lived read links. Only filled for people allowed to see the request (owner, or a provider who can view it).
+    List<string>? PhotoUrls = null);
