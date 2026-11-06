@@ -86,4 +86,8 @@ dependencies {
     // Maps (MapLibre GL + OpenStreetMap raster tiles)
     implementation(libs.maplibre.android)
 
+
+    // Images (request photo thumbnails)
+    implementation(libs.coil)
+
 }
