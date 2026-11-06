@@ -43,7 +43,7 @@
     <string name="intake_urgency_title">How urgent is it?</string>
     <string name="urgency_emergency">Emergency</string>
     <string name="urgency_emergency_desc">Something urgent or unsafe that can\'t wait</string>
-    <string name="urgency_emergency_badge">Notifies pros immediately</string>
+    <string name="urgency_emergency_badge">Shown first to nearby pros</string>
     <string name="urgency_same_day">Same day</string>
     <string name="urgency_same_day_desc">You need help today</string>
     <string name="urgency_flexible">Flexible</string>

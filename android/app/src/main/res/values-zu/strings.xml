@@ -36,7 +36,7 @@
     <string name="intake_urgency_title">Kuphuthuma kangakanani?</string>
     <string name="urgency_emergency">Isimo esiphuthumayo</string>
     <string name="urgency_emergency_desc">Okuthile okuphuthumayo noma okuyingozi okungeke kulinde</string>
-    <string name="urgency_emergency_badge">Yazisa ochwepheshe ngokushesha</string>
+    <string name="urgency_emergency_badge">Kuboniswa ochwepheshe abaseduze kuqala</string>
     <string name="urgency_same_day">Namuhla</string>
     <string name="urgency_same_day_desc">Udinga usizo namuhla</string>
     <string name="urgency_flexible">Noma nini</string>

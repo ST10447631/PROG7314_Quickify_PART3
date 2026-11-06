@@ -36,7 +36,7 @@
     <string name="intake_urgency_title">Hoe dringend is dit?</string>
     <string name="urgency_emergency">Noodgeval</string>
     <string name="urgency_emergency_desc">Iets dringends of onveiligs wat nie kan wag nie</string>
-    <string name="urgency_emergency_badge">Stel vakmanne dadelik in kennis</string>
+    <string name="urgency_emergency_badge">Word eerste aan vakmanne naby gewys</string>
     <string name="urgency_same_day">Dieselfde dag</string>
     <string name="urgency_same_day_desc">Jy het vandag hulp nodig</string>
     <string name="urgency_flexible">Buigsaam</string>
