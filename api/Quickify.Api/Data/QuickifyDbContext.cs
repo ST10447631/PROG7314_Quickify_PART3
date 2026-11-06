@@ -22,6 +22,7 @@ public class QuickifyDbContext : DbContext
     public DbSet<Quote> Quotes => Set<Quote>();
     public DbSet<VerificationDocument> VerificationDocuments => Set<VerificationDocument>();
     public DbSet<JobRating> JobRatings => Set<JobRating>();
+    public DbSet<RequestPhoto> RequestPhotos => Set<RequestPhoto>();
 
     /// <summary>Store every enum as readable text (e.g. "Pending") instead of an int.</summary>
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
@@ -91,6 +92,14 @@ public class QuickifyDbContext : DbContext
             .HasOne(i => i.Request)
             .WithMany(r => r.IntakeResponses)
             .HasForeignKey(i => i.RequestId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // ---------- RequestPhoto (private blob container request-photos) ----------
+        // Cascade is safe here: the only path to this table is through the request.
+        modelBuilder.Entity<RequestPhoto>()
+            .HasOne(p => p.Request)
+            .WithMany(r => r.Photos)
+            .HasForeignKey(p => p.RequestId)
             .OnDelete(DeleteBehavior.Cascade);
 
         // ---------- Quote (UD2) ----------
