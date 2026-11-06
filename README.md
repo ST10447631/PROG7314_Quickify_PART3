@@ -8,9 +8,8 @@ Request lifecycle: `REQUESTED → QUOTED → ACCEPTED → CONFIRMED → EN_ROUTE
 
 ## Demo video
 
-> **TODO (Imraan):** replace the link below with the unlisted YouTube link before submission.
+https://youtu.be/Qxh2oD7Y944
 
-[Watch the demo](PASTE_YOUTUBE_LINK_HERE)
 
 ## Team
 
