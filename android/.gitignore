@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+.vs/
+api/Quickify.Api/Properties/PublishProfiles/
+
+.vs/
+api/Quickify.Api/Properties/PublishProfiles/
