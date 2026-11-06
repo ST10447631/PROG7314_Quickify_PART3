@@ -108,6 +108,7 @@
 
     <string name="track_truck_description">Imoto yomhlinzeki</string>
     <string name="track_call">Shaya ucingo</string>
+    <string name="track_title">Ukubhuka kwakho</string>
 
     <string name="rate_heading">Umsebenzi uphelile — %1$s wenze kanjani?</string>
     <string name="rate_star_description">Izinkanyezi %1$d kwezingu-%2$d</string>

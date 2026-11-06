@@ -38,6 +38,15 @@
                 <include layout="@layout/view_back_button" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/tvTrackTitle"
+                style="@style/TextAppearance.Quickify.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:accessibilityHeading="true"
+                android:text="@string/track_title" />
+
             <com.quickify.app.ui.common.StatusTimelineView
                 android:id="@+id/statusTimeline"
                 android:layout_width="match_parent"
@@ -55,8 +64,7 @@
                  the callout destination as a fixed pin. -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="240dp"
-                android:layout_weight="1">
+                android:layout_height="180dp">
 
                 <com.quickify.app.ui.map.LocationMapView
                     android:id="@+id/mapDestination"

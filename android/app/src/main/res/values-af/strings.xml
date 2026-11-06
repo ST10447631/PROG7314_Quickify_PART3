@@ -108,6 +108,7 @@
 
     <string name="track_truck_description">Verskaffer se voertuig</string>
     <string name="track_call">Bel</string>
+    <string name="track_title">Jou bespreking</string>
 
     <string name="rate_heading">Werk voltooi — Hoe het %1$s gevaar?</string>
     <string name="rate_star_description">%1$d uit %2$d sterre</string>
