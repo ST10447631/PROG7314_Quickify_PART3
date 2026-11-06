@@ -186,6 +186,4 @@ Everything below was added or changed after the Part 2 submission.
 - Verification review is done through Swagger with an admin account rather than a dedicated admin screen; an admin portal was out of scope.
 - A debug-only "16 KB page size" dialog appears on launch because `libmaplibre.so` is not 16 KB-aligned. It is a build warning, not a crash, and does not affect release behaviour.
 
-## AI usage
 
-See `AI-USAGE.md`.
