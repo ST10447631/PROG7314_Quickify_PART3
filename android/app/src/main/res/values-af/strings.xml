@@ -210,7 +210,7 @@
     <string name="request_action_rate_job">Gradeer hierdie werk</string>
     <string name="request_action_already_rated">Jy het hierdie werk reeds gegradeer</string>
     <string name="request_action_booking">Bekyk bespreking</string>
-    <string name="request_action_tracking">Volg verskaffer</string>
+    <string name="request_action_tracking">Bekyk vordering</string>
     <string name="request_action_opening">Maak tans oop…</string>
     <string name="request_action_no_quote">Ons kon nie die aanvaarde kwotasie vir hierdie versoek vind nie. Probeer binnekort weer.</string>
     <string name="request_action_no_time">Hierdie bespreking het nog nie \'n bevestigde tyd nie. Probeer oor \'n oomblik weer.</string>

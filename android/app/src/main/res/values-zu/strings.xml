@@ -210,7 +210,7 @@
     <string name="request_action_rate_job">Linganisa lo msebenzi</string>
     <string name="request_action_already_rated">Usuwulinganisile lo msebenzi</string>
     <string name="request_action_booking">Bheka ukubhuka</string>
-    <string name="request_action_tracking">Landela umhlinzeki</string>
+    <string name="request_action_tracking">Bheka inqubekela phambili</string>
     <string name="request_action_opening">Iyavula…</string>
     <string name="request_action_no_quote">Asikwazanga ukuthola ikhotheshini eyamukelwe yalesi sicelo. Zama futhi emva kwesikhashana.</string>
     <string name="request_action_no_time">Lokhu kubhuka akukabi nesikhathi esiqinisekisiwe. Zama futhi ngemuva kwesikhashana.</string>

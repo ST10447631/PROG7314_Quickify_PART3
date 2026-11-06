@@ -249,7 +249,7 @@
     <string name="request_action_rate_job">Rate this job</string>
     <string name="request_action_already_rated">You\'ve rated this job</string>
     <string name="request_action_booking">View booking</string>
-    <string name="request_action_tracking">Track provider</string>
+    <string name="request_action_tracking">View progress</string>
     <string name="request_action_opening">Opening…</string>
     <string name="request_action_no_quote">We couldn\'t find the accepted quote for this request. Try again in a moment.</string>
     <string name="request_action_no_time">This booking doesn\'t have a confirmed time yet. Try again in a moment.</string>
