@@ -207,4 +207,42 @@
     <string name="api_option_interior_room">Binnekamer</string>
     <string name="api_option_exterior_wall">Buitemuur</string>
     <string name="api_option_roof">Dak</string>
+
+    <string name="photo_problem_not_image">Ons kan nie daardie lêer as \'n foto gebruik nie. Kies \'n JPG- of PNG-prent.</string>
+    <string name="photo_problem_unreadable">Daardie foto kon nie gelees word nie. Probeer \'n ander een.</string>
+    <string name="photo_remove_message">Verwyder hierdie foto?</string>
+    <string name="photo_remove">Verwyder</string>
+    <string name="photo_keep">Behou</string>
+    <string name="photos_upload_failed">Jou versoek is gestuur, maar sommige foto\'s kon nie aangeheg word nie.</string>
+    <string name="photos_queued_without">Geen verbinding nie: jou versoek is gestoor en word gestuur sodra jy weer aanlyn is, maar foto\'s kan nie vanlyn aangeheg word nie.</string>
+    <string name="send_quote_photos_heading">Kliënt se foto\'s</string>
+    <string name="send_quote_photo_description">Foto van die kliënt</string>
+
+    <string name="verification_title">Verifikasie</string>
+    <string name="verification_intro">Laai jou dokumente op sodat ons jou kan verifieer. Gereguleerde ambagte word aangeskakel sodra jou sertifikaat goedgekeur is.</string>
+    <string name="verification_loading">Laai tans jou dokumente…</string>
+    <string name="verification_add_heading">Voeg \'n dokument by</string>
+    <string name="verification_category_label">Vir watter ambag is hierdie sertifikaat?</string>
+    <string name="verification_choose_file">Kies \'n lêer (PDF, PNG of JPG)</string>
+    <string name="verification_uploading">Laai tans op…</string>
+    <string name="verification_upload_done">Opgelaai. Ons sal dit binnekort nagaan.</string>
+    <string name="verification_documents_heading">Jou dokumente</string>
+    <string name="verification_no_documents">Jy het nog niks opgelaai nie.</string>
+    <string name="verification_no_category">Voeg \'n gereguleerde ambag by jou profiel voordat jy \'n ambagsertifikaat oplaai.</string>
+    <string name="verification_review_note">Beoordelaar se nota: %1$s</string>
+    <string name="verification_doc_meta">%1$s · %2$s</string>
+    <string name="verification_entry">Verifikasie</string>
+    <string name="verification_type_identity">Identiteitsdokument</string>
+    <string name="verification_type_address">Bewys van besigheidsadres</string>
+    <string name="verification_type_trade">Ambagsertifisering</string>
+    <string name="verification_type_insurance">Openbare aanspreeklikheidsversekering</string>
+    <string name="verification_status_pending">Wag op beoordeling</string>
+    <string name="verification_status_approved">Goedgekeur</string>
+    <string name="verification_status_rejected">Afgekeur</string>
+    <string name="verification_status_expired">Verstryk</string>
+    <string name="verification_problem_empty">Daardie lêer is leeg. Kies asseblief \'n ander een.</string>
+    <string name="verification_problem_too_large">Daardie lêer is groter as 5 MB. Kies asseblief \'n kleiner een.</string>
+    <string name="verification_problem_type">Slegs PDF-, PNG- of JPG-lêers word aanvaar.</string>
+    <string name="verification_problem_unreadable">Ons kon nie daardie lêer lees nie. Probeer asseblief \'n ander een.</string>
+    <string name="verification_rejected_generic">Die bediener het hierdie oplaaiing nie aanvaar nie.</string>
 </resources>
