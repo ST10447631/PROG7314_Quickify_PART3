@@ -207,4 +207,42 @@
     <string name="api_option_interior_room">Igumbi langaphakathi</string>
     <string name="api_option_exterior_wall">Udonga lwangaphandle</string>
     <string name="api_option_roof">Uphahla</string>
+
+    <string name="photo_problem_not_image">Lelo fayela akusona isithombe esingasisebenzisa. Khetha isithombe se-JPG noma se-PNG.</string>
+    <string name="photo_problem_unreadable">Leso sithombe asikwazanga ukufundwa. Zama esinye.</string>
+    <string name="photo_remove_message">Susa lesi sithombe?</string>
+    <string name="photo_remove">Susa</string>
+    <string name="photo_keep">Gcina</string>
+    <string name="photos_upload_failed">Isicelo sakho sithunyelwe, kodwa ezinye izithombe azikwazanga ukunamathiselwa.</string>
+    <string name="photos_queued_without">Akukho ukuxhumana: isicelo sakho silondoloziwe futhi sizothunyelwa uma usubuyele ku-inthanethi, kodwa izithombe azikwazi ukunamathiselwa ungaxhunyiwe.</string>
+    <string name="send_quote_photos_heading">Izithombe zekhasimende</string>
+    <string name="send_quote_photo_description">Isithombe esivela ekhasimendeni</string>
+
+    <string name="verification_title">Ukuqinisekiswa</string>
+    <string name="verification_intro">Layisha amadokhumenti akho ukuze sikuqinisekise. Imisebenzi elawulwayo ivulwa uma isitifiketi sakho samukelwe.</string>
+    <string name="verification_loading">Ilayisha amadokhumenti akho…</string>
+    <string name="verification_add_heading">Engeza idokhumenti</string>
+    <string name="verification_category_label">Lesi sitifiketi singesawuphi umsebenzi?</string>
+    <string name="verification_choose_file">Khetha ifayela (PDF, PNG noma JPG)</string>
+    <string name="verification_uploading">Iyalayisha…</string>
+    <string name="verification_upload_done">Ilayishiwe. Sizoyibuyekeza maduze.</string>
+    <string name="verification_documents_heading">Amadokhumenti akho</string>
+    <string name="verification_no_documents">Awukalayishi lutho okwamanje.</string>
+    <string name="verification_no_category">Engeza umsebenzi olawulwayo kuphrofayela yakho ngaphambi kokulayisha isitifiketi somsebenzi.</string>
+    <string name="verification_review_note">Inothi lombuyekezi: %1$s</string>
+    <string name="verification_doc_meta">%1$s · %2$s</string>
+    <string name="verification_entry">Ukuqinisekiswa</string>
+    <string name="verification_type_identity">Idokhumenti kamazisi</string>
+    <string name="verification_type_address">Ubufakazi bekheli lebhizinisi</string>
+    <string name="verification_type_trade">Isitifiketi somsebenzi</string>
+    <string name="verification_type_insurance">Umshwalense wesibopho somphakathi</string>
+    <string name="verification_status_pending">Kulindwe ukubuyekezwa</string>
+    <string name="verification_status_approved">Kwamukelwe</string>
+    <string name="verification_status_rejected">Kwenqatshiwe</string>
+    <string name="verification_status_expired">Kuphelelwe yisikhathi</string>
+    <string name="verification_problem_empty">Lelo fayela alinalutho. Sicela ukhethe elinye.</string>
+    <string name="verification_problem_too_large">Lelo fayela lingaphezu kuka-5 MB. Sicela ukhethe elincane.</string>
+    <string name="verification_problem_type">Kwamukelwa amafayela e-PDF, e-PNG noma e-JPG kuphela.</string>
+    <string name="verification_problem_unreadable">Asikwazanga ukufunda lelo fayela. Sicela uzame elinye.</string>
+    <string name="verification_rejected_generic">Iseva ayikwamukelanga lokhu okulayishiwe.</string>
 </resources>

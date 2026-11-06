@@ -28,6 +28,7 @@ import com.quickify.app.data.DocumentFileValidator.Problem
 import com.quickify.app.network.dto.VerificationDocumentDto
 import com.quickify.app.network.dto.VerificationDocumentStatus
 import com.quickify.app.network.dto.VerificationDocumentType
+import com.quickify.app.ui.category.categoryLabel
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.common.setupBackButton
@@ -167,7 +168,7 @@ class VerificationActivity : AppCompatActivity() {
     private fun bindCategories(categories: List<CategoryOption>) {
         if (categories == shownCategories) return
         shownCategories = categories
-        spinnerCategory.adapter = spinnerAdapter(categories.map { it.label })
+        spinnerCategory.adapter = spinnerAdapter(categories.map { categoryLabel(it.id, it.label) })
         updateCategoryVisibility()
     }
 
@@ -184,7 +185,7 @@ class VerificationActivity : AppCompatActivity() {
 
             val typeText = type?.let { typeLabel(it) } ?: doc.type
             val category = doc.categoryId?.let { id ->
-                shownCategories.firstOrNull { it.id == id }?.label ?: id
+                categoryLabel(id, shownCategories.firstOrNull { it.id == id }?.label ?: id)
             }
             row.findViewById<TextView>(R.id.tvDocMeta).text =
                 if (category != null) getString(R.string.verification_doc_meta, typeText, category) else typeText
