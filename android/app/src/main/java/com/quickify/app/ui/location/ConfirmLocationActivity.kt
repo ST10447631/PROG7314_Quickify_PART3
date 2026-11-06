@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import android.widget.Toast
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
@@ -69,7 +70,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
             return
         }
         val description = intent.getStringExtra(EXTRA_DESCRIPTION).orEmpty()
-        val photoCount = intent.getIntExtra(EXTRA_PHOTO_COUNT, 0)
+        val photoPaths = intent.getStringArrayListExtra(EXTRA_PHOTO_PATHS).orEmpty()
         val intakeAnswers = intent.getIntakeAnswersExtra(EXTRA_INTAKE_ANSWERS)
 
         val requestBody = CreateServiceRequestBody(
@@ -90,9 +91,9 @@ class ConfirmLocationActivity : AppCompatActivity() {
         btnSend.setOnClickListener {
             Log.d(
                 tag,
-                "Send request tapped: category=${category.displayName}, body=$requestBody, photos=$photoCount"
+                "Send request tapped: category=${category.displayName}, body=$requestBody, photos=${photoPaths.size}"
             )
-            viewModel.submit(requestBody, category.displayName)
+            viewModel.submit(requestBody, category.displayName, photoPaths)
         }
 
         lifecycleScope.launch {
@@ -107,7 +108,10 @@ class ConfirmLocationActivity : AppCompatActivity() {
                             SendState.Sending -> renderSending()
                             is SendState.Failed -> renderFailed(state.error)
                             is SendState.Sent -> {
-                                Log.d(tag, "Request created, id=${state.requestId}")
+                                if (state.photosFailed > 0) {
+                                    // applicationContext: the toast must outlive this screen, which is about to close
+                                    Toast.makeText(applicationContext, R.string.photos_upload_failed, Toast.LENGTH_LONG).show()
+                                }
                                 startActivities(
                                     arrayOf(
                                         Intent(this@ConfirmLocationActivity, CustomerHomeActivity::class.java)
@@ -121,6 +125,9 @@ class ConfirmLocationActivity : AppCompatActivity() {
                                 // confirmation is skipped on purpose - it hasn't been
                                 // sent. Home shows it as waiting until the queue drains.
                                 Log.d(tag, "No network - request queued, going home")
+                                if (photoPaths.isNotEmpty()) {
+                                    Toast.makeText(applicationContext, R.string.photos_queued_without, Toast.LENGTH_LONG).show()
+                                }
                                 startActivity(
                                     Intent(this@ConfirmLocationActivity, CustomerHomeActivity::class.java)
                                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -253,7 +260,7 @@ class ConfirmLocationActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_CATEGORY = "extra_category"
         private const val EXTRA_DESCRIPTION = "extra_description"
-        private const val EXTRA_PHOTO_COUNT = "extra_photo_count"
+        private const val EXTRA_PHOTO_PATHS = "extra_photo_paths"
         private const val EXTRA_URGENCY = "extra_urgency"
         private const val EXTRA_INTAKE_ANSWERS = "extra_intake_answers"
         private const val SLOW_HINT_DELAY_MS = 6_000L
@@ -263,13 +270,13 @@ class ConfirmLocationActivity : AppCompatActivity() {
             context: Context,
             category: CategoryDto,
             description: String,
-            photoCount: Int,
+            photoPaths: List<String>,
             urgency: Urgency,
             intakeAnswers: List<IntakeAnswerDto>
         ): Intent = Intent(context, ConfirmLocationActivity::class.java).apply {
             putExtra(EXTRA_CATEGORY, category)
             putExtra(EXTRA_DESCRIPTION, description)
-            putExtra(EXTRA_PHOTO_COUNT, photoCount)
+            putStringArrayListExtra(EXTRA_PHOTO_PATHS, ArrayList(photoPaths))
             putExtra(EXTRA_URGENCY, urgency.name)
             putIntakeAnswersExtra(EXTRA_INTAKE_ANSWERS, intakeAnswers)
         }

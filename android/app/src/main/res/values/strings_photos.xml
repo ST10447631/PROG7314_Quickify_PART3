@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_problem_not_image">That file isn\'t a photo we can use. Pick a JPG or PNG image.</string>
+    <string name="photo_problem_unreadable">That photo couldn\'t be read. Try another one.</string>
+    <string name="photo_remove_message">Remove this photo?</string>
+    <string name="photo_remove">Remove</string>
+    <string name="photo_keep">Keep</string>
+    <string name="photos_upload_failed">Your request was sent, but some photos couldn\'t be attached.</string>
+    <string name="photos_queued_without">No connection: your request is saved and will send when you\'re back online, but photos can\'t be attached offline.</string>
+    <string name="send_quote_photos_heading">Customer photos</string>
+    <string name="send_quote_photo_description">Photo from the customer</string>
+</resources>

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.quickify.app.data.CreateRequestOutcome
 import com.quickify.app.data.LoadError
+import com.quickify.app.data.RequestPhotoRepository
 import com.quickify.app.data.RequestRepository
 import com.quickify.app.data.UserRepository
 import com.quickify.app.data.toLoadError
@@ -20,7 +21,9 @@ sealed interface SendState {
     data object Idle : SendState
     data object Sending : SendState
     data class Failed(val error: LoadError) : SendState
-    data class Sent(val requestId: String) : SendState
+    /** [photosFailed] counts photos that could not be attached; the request itself was created. */
+    data class Sent(val requestId: String, val photosFailed: Int = 0) : SendState
+
 
     /** Saved on the device with no network; it will be sent when one returns. */
     data object Queued : SendState
@@ -40,7 +43,8 @@ sealed interface AddressState {
 @HiltViewModel
 class ConfirmLocationViewModel @Inject constructor(
     private val requestRepository: RequestRepository,
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val photoRepository: RequestPhotoRepository
 ) : ViewModel() {
 
     private val _sendState = MutableStateFlow<SendState>(SendState.Idle)
@@ -76,7 +80,7 @@ class ConfirmLocationViewModel @Inject constructor(
         if (current is AddressState.NotSet || current is AddressState.Failed) loadAddress()
     }
 
-    fun submit(body: CreateServiceRequestBody, categoryName: String) {
+    fun submit(body: CreateServiceRequestBody, categoryName: String, photoPaths: List<String> = emptyList()) {
         // The server has confirmed there is no address, so a request could not be matched to providers.
         if (_address.value is AddressState.NotSet) return
         if (_sendState.value is SendState.Sending ||
@@ -88,12 +92,26 @@ class ConfirmLocationViewModel @Inject constructor(
             _sendState.value = requestRepository.createRequest(body, categoryName).fold(
                 onSuccess = { outcome ->
                     when (outcome) {
-                        is CreateRequestOutcome.Sent -> SendState.Sent(outcome.requestId)
-                        is CreateRequestOutcome.Queued -> SendState.Queued
+                        is CreateRequestOutcome.Sent ->
+                            SendState.Sent(outcome.requestId, attachPhotos(outcome.requestId, photoPaths))
+                        is CreateRequestOutcome.Queued -> {
+                            // Photos can't ride in the offline outbox, so drop the staged copies
+                            photoRepository.discard(photoPaths)
+                            SendState.Queued
+                        }
                     }
                 },
+                // Failure keeps the staged files so the customer can tap Retry
                 onFailure = { SendState.Failed(it.toLoadError()) }
             )
         }
+    }
+
+    /** Uploads one by one (the request exists now). Returns how many failed; the files are deleted either way. */
+    private suspend fun attachPhotos(requestId: String, paths: List<String>): Int {
+        var failed = 0
+        paths.forEach { path -> if (!photoRepository.upload(requestId, path)) failed++ }
+        photoRepository.discard(paths)
+        return failed
     }
 }

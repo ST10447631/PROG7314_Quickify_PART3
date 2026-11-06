@@ -19,7 +19,9 @@ data class ServiceRequestDetailResponse(
     val expiresAt: String? = null,
     val confirmedCalloutTime: String? = null,
     val detailsDisclosed: Boolean = false,
-    val preciseAddress: String? = null
+    val preciseAddress: String? = null,
+    // Short-lived read links for the customer's photos (private container, so never permanent URLs)
+    val photoUrls: List<String>? = null
 )
 
 @Serializable
