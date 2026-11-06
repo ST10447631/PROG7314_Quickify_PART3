@@ -80,10 +80,6 @@ class QuoteDetailActivity : AppCompatActivity() {
             Log.d(tag, "Accept tapped: ${quote.businessName} (${quote.id}), amount=R${quote.amount}")
             acceptQuote(quote)
         }
-        findViewById<View>(R.id.btnMessageProvider).setOnClickListener {
-            Log.d(tag, "Message before deciding tapped: ${quote.businessName} (${quote.id})")
-            // TODO: open a conversation with the provider once messaging exists.
-        }
     }
 
     override fun onDestroy() {

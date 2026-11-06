@@ -312,14 +312,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/quote_detail_accept" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMessageProvider"
-            style="@style/Widget.Quickify.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/quote_detail_message" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -251,14 +251,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             tools:text="Confirm Today, 15:30" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSuggestTime"
-            style="@style/Widget.Quickify.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/confirm_time_suggest" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

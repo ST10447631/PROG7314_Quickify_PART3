@@ -92,7 +92,6 @@
     <string name="quote_detail_price_label">Quoted price</string>
     <string name="quote_detail_note" translatable="false">“%1$s”</string>
     <string name="quote_detail_accept">Accept this quote</string>
-    <string name="quote_detail_message">Message before deciding</string>
 
     <!-- Confirm callout time -->
     <string name="confirm_time_title">Confirm callout time</string>
@@ -112,7 +111,6 @@
     <string name="confirm_time_next_title">What happens next</string>
     <string name="confirm_time_next_message">Confirming shares your address and contact number with %1$s so they can reach you.</string>
     <string name="confirm_time_confirm">Confirm %1$s</string>
-    <string name="confirm_time_suggest">Suggest another time</string>
 
     <!-- Booking confirmed -->
     <string name="booked_title">Booking confirmed</string>
@@ -130,7 +128,6 @@
     <!-- Live tracking -->
     <string name="track_truck_description">Provider\'s vehicle</string>
     <string name="track_call">Call</string>
-    <string name="track_message">Message</string>
 
     <!-- Rate the job -->
     <string name="rate_heading">Job complete — How did %1$s do?</string>

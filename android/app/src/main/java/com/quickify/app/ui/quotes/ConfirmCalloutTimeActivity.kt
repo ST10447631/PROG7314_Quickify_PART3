@@ -44,7 +44,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
     private val viewModel: ConfirmCalloutTimeViewModel by viewModels()
 
     private lateinit var btnConfirm: MaterialButton
-    private lateinit var btnSuggest: MaterialButton
     private lateinit var progress: View
     private lateinit var statusTitle: TextView
     private lateinit var statusMessage: TextView
@@ -93,7 +92,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         loadRequestSummary(quote.requestId)
 
         btnConfirm = findViewById(R.id.btnConfirmTime)
-        btnSuggest = findViewById(R.id.btnSuggestTime)
         progress = findViewById(R.id.progressConfirm)
         statusTitle = findViewById(R.id.tvConfirmStatusTitle)
         statusMessage = findViewById(R.id.tvConfirmStatusMessage)
@@ -105,11 +103,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
                     "time=$proposedAt"
             )
             viewModel.confirm(quote.requestId, proposedAt)
-        }
-
-        btnSuggest.setOnClickListener {
-            Log.d(tag, "Suggest another time tapped")
-            // TODO: let the customer propose a different time and count it against the cap.
         }
 
         lifecycleScope.launch {
@@ -162,7 +155,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         statusMessage.visibility = View.GONE
         btnConfirm.isEnabled = true
         btnConfirm.text = getString(R.string.confirm_time_confirm, proposedTime)
-        btnSuggest.isEnabled = true
     }
 
     private fun renderConfirming() {
@@ -170,7 +162,6 @@ class ConfirmCalloutTimeActivity : AppCompatActivity() {
         progress.visibility = View.VISIBLE
         btnConfirm.isEnabled = false
         btnConfirm.setText(R.string.confirm_time_confirming)
-        btnSuggest.isEnabled = false
         btnConfirm.postDelayed(revealSlowHint, SLOW_HINT_DELAY_MS)
     }
 

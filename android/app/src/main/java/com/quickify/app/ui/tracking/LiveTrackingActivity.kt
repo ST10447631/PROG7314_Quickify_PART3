@@ -121,10 +121,6 @@ class LiveTrackingActivity : AppCompatActivity() {
             if (phone != null) dial(phone)
         }
         findViewById<View>(R.id.tvCallUnavailable).visibility = if (phone == null) View.VISIBLE else View.GONE
-        findViewById<View>(R.id.btnMessage).setOnClickListener {
-            Log.d(tag, "Message tapped: ${quote.businessName} (${quote.id})")
-            // TODO: open a conversation with the provider once messaging exists.
-        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

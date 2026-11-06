@@ -76,7 +76,6 @@
     <string name="quote_detail_tier_badge">%1$s-vakman</string>
     <string name="quote_detail_price_label">Gekwoteerde prys</string>
     <string name="quote_detail_accept">Aanvaar hierdie kwotasie</string>
-    <string name="quote_detail_message">Stuur boodskap voor jy besluit</string>
 
     <string name="confirm_time_title">Bevestig uitroeptyd</string>
     <string name="confirm_time_price_label">Aanvaarde prys</string>
@@ -94,7 +93,6 @@
     <string name="confirm_time_next_title">Wat gebeur hierna</string>
     <string name="confirm_time_next_message">As jy bevestig, word jou adres en kontaknommer met %1$s gedeel sodat hulle jou kan bereik.</string>
     <string name="confirm_time_confirm">Bevestig %1$s</string>
-    <string name="confirm_time_suggest">Stel \'n ander tyd voor</string>
 
     <string name="booked_title">Bespreking bevestig</string>
     <string name="booked_subheading">%1$s arriveer %2$s om %3$s</string>
@@ -110,7 +108,6 @@
 
     <string name="track_truck_description">Verskaffer se voertuig</string>
     <string name="track_call">Bel</string>
-    <string name="track_message">Boodskap</string>
 
     <string name="rate_heading">Werk voltooi — Hoe het %1$s gevaar?</string>
     <string name="rate_star_description">%1$d uit %2$d sterre</string>
