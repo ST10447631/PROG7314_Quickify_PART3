@@ -16,7 +16,7 @@ https://youtu.be/Qxh2oD7Y944
 | Name | Student number | Main areas |
 | --- | --- | --- |
 | Kaveer Lala | ST10442012 | REST API, database, offline sync, reliability tiers, double-blind ratings |
-| Imraan Moolla | ST10447631 | Structured quoting, provider verification, blob storage, photo upload |
+| Imraan Moolla | ST10447631 | Structured quoting, BIotmetric Authentication/ Google Sign in, provider verification, blob storage, photo upload |
 | Takalani Nemuhuyuni | ST10440111 | Push notifications, job lifecycle, localisation |
 
 ## Architecture
