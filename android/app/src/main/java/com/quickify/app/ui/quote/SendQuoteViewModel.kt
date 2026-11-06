@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.quickify.app.data.RequestPhotoRepository
 
 /** What the Send Quote screen is doing right now. */
 sealed interface SendQuoteUiState {
@@ -27,11 +28,25 @@ sealed interface SendQuoteUiState {
  */
 @HiltViewModel
 class SendQuoteViewModel @Inject constructor(
-    private val repository: QuoteRepository
+    private val repository: QuoteRepository,
+    private val photoRepository: RequestPhotoRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<SendQuoteUiState>(SendQuoteUiState.Ready)
     val state: StateFlow<SendQuoteUiState> = _state.asStateFlow()
+
+
+    // Short-lived read links for the customer's photos (empty when there are none or loading failed)
+    private val _photos = MutableStateFlow<List<String>>(emptyList())
+    val photos: StateFlow<List<String>> = _photos.asStateFlow()
+    private var photosRequested = false
+
+    /** Loads once per screen: the links last 30 minutes, so rotation must not refetch them. */
+    fun loadPhotos(requestId: String) {
+        if (photosRequested) return
+        photosRequested = true
+        viewModelScope.launch { _photos.value = photoRepository.getPhotoUrls(requestId) }
+    }
 
     /**
      * Sends the quote. The typed amount is authoritative - it is what the

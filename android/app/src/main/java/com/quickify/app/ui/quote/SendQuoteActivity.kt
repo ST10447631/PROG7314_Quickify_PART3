@@ -22,6 +22,10 @@ import com.google.android.material.textfield.TextInputEditText
 import com.quickify.app.R
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import android.net.Uri
+import android.widget.ImageView
+import android.widget.LinearLayout
+import coil.load
 
 /**
  * Send Quote (UD2 - Structured Quoting): the provider prices a job in-app.
@@ -85,6 +89,8 @@ class SendQuoteActivity : AppCompatActivity() {
         showJobSummary()
         setupListeners()
         observeViewModel()
+        viewModel.loadPhotos(requestId)
+        observePhotos()
     }
 
     private fun bindViews() {
@@ -149,6 +155,41 @@ class SendQuoteActivity : AppCompatActivity() {
         R.id.chipToday -> "Today"
         R.id.chipTomorrow -> "Tomorrow"
         else -> null
+    }
+
+
+
+    private fun observePhotos() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.photos.collect(::showPhotos)
+            }
+        }
+    }
+
+    /** Thumbnails of what the customer attached. Tap opens the full photo in the browser. */
+    private fun showPhotos(urls: List<String>) {
+        val section = findViewById<View>(R.id.quotePhotosSection)
+        val row = findViewById<LinearLayout>(R.id.quotePhotos)
+        row.removeAllViews()
+        if (urls.isEmpty()) {
+            section.visibility = View.GONE
+            return
+        }
+        val density = resources.displayMetrics.density
+        val size = (96 * density).toInt()
+        urls.forEach { url ->
+            val image = ImageView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(size, size).apply { marginEnd = (8 * density).toInt() }
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                contentDescription = getString(R.string.send_quote_photo_description)
+                load(url) { crossfade(true) }
+                setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            }
+            row.addView(image)
+        }
+        section.visibility = View.VISIBLE
+        Log.d(tag, "Showing ${urls.size} customer photos")
     }
 
     private fun observeViewModel() {
