@@ -17,11 +17,22 @@
     app:strokeColor="@color/border_subtle"
     app:strokeWidth="1.5dp">
 
+    <!-- Shown while the slot is empty -->
     <ImageView
+        android:id="@+id/imgPhotoPlaceholder"
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:layout_gravity="center"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_camera"
         app:tint="@color/ink_muted" />
+
+    <!-- Shown once a photo is picked -->
+    <ImageView
+        android:id="@+id/imgPhotoThumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
 </com.google.android.material.card.MaterialCardView>

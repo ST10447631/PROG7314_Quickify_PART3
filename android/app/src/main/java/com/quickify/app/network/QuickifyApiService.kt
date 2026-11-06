@@ -37,6 +37,7 @@ import retrofit2.http.Multipart
 import retrofit2.http.Part
 
 import com.quickify.app.network.dto.VerificationDocumentDto
+import com.quickify.app.network.dto.RequestPhotoResponse
 
 /**
  * Retrofit interface for the Quickify API. Paths are relative to [ApiConfig.BASE_URL].
@@ -119,6 +120,14 @@ interface QuickifyApiService {
         @Path("requestId") requestId: String,
         @Body body: CancelRequestBody
     ): LifecycleResponse
+
+    /** Attaches one photo (multipart "file", JPG/PNG) to the caller's own open request. Max 3 per request. */
+    @Multipart
+    @POST("api/v1/requests/{requestId}/photos")
+    suspend fun uploadRequestPhoto(
+        @Path("requestId") requestId: String,
+        @Part file: MultipartBody.Part
+    ): RequestPhotoResponse
 
     // ---------- Users / Settings ----------
 

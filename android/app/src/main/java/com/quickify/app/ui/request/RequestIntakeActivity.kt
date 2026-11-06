@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.TextView
+
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -34,6 +35,19 @@ import com.quickify.app.ui.category.label
 import com.quickify.app.ui.common.applySelectedStyle
 import com.quickify.app.ui.location.ConfirmLocationActivity
 import com.quickify.app.ui.common.setupBackButton
+import android.net.Uri
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
+import coil.load
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.quickify.app.data.PhotoStager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 class RequestIntakeActivity : AppCompatActivity() {
 
@@ -57,8 +71,15 @@ class RequestIntakeActivity : AppCompatActivity() {
 
     private var selectedUrgency: Urgency? = null
 
-    // TODO: track the chosen photos once the picker exists; for now no photo can be added.
-    private var photoCount = 0
+    // Staged copies (small JPEGs in the app cache) of the photos the customer picked, in slot order.
+    // Paths, not content URIs: a picker URI can lose its permission by the time the next screen needs it.
+    private val photoPaths = mutableListOf<String>()
+    private val photoSlots = mutableListOf<View>()
+
+    // System photo picker: needs no storage permission
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) addPhoto(uri) else Log.d(tag, "Photo picker cancelled")
+    }
 
     private val urgencyCards = mutableMapOf<Urgency, MaterialCardView>()
 
@@ -86,6 +107,11 @@ class RequestIntakeActivity : AppCompatActivity() {
         val restoredAnswers = savedInstanceState?.getBundle(STATE_ANSWERS)
             ?.let { saved -> saved.keySet().associateWith { saved.getString(it).orEmpty() } }
             .orEmpty()
+
+        // Survive rotation: the staged files are still in the cache, so only keep the ones that exist
+        savedInstanceState?.getStringArrayList(STATE_PHOTOS)
+            ?.filter { File(it).exists() }
+            ?.let { photoPaths.addAll(it) }
 
         applyWindowInsets()
         populatePhotoSlots()
@@ -115,11 +141,11 @@ class RequestIntakeActivity : AppCompatActivity() {
             Log.d(
                 tag,
                 "Continue tapped: category=${category.displayName}, " +
-                    "description=\"$description\", photos=$photoCount, urgency=$urgency, " +
+                        "description=\"$description\", photos=${photoPaths.size}, urgency=$urgency, " +
                     "intakeAnswers=$intakeAnswers"
             )
             startActivity(
-                ConfirmLocationActivity.createIntent(this, category, description, photoCount, urgency, intakeAnswers)
+                ConfirmLocationActivity.createIntent(this, category, description, photoPaths, urgency, intakeAnswers)
             )
         }
     }
@@ -127,6 +153,7 @@ class RequestIntakeActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         selectedUrgency?.let { outState.putString(STATE_URGENCY, it.name) }
+        outState.putStringArrayList(STATE_PHOTOS, ArrayList(photoPaths))
         outState.putBundle(STATE_ANSWERS, Bundle().apply { answers.forEach { (key, value) -> putString(key, value) } })
     }
 
@@ -149,11 +176,69 @@ class RequestIntakeActivity : AppCompatActivity() {
         val container = findViewById<LinearLayout>(R.id.photoSlots)
         repeat(MAX_PHOTOS) { index ->
             val slot = layoutInflater.inflate(R.layout.item_photo_slot, container, false)
-            slot.setOnClickListener {
-                Log.d(tag, "Photo slot ${index + 1} tapped (picker not implemented yet)")
-                // TODO: launch the image picker / camera and show the chosen photo in this slot.
-            }
+            slot.setOnClickListener { onPhotoSlotTapped(index) }
+            photoSlots.add(slot)
             container.addView(slot)
+        }
+        renderPhotoSlots()
+    }
+
+    /** Empty slot: open the picker. Filled slot: offer to remove that photo. */
+    private fun onPhotoSlotTapped(index: Int) {
+        val path = photoPaths.getOrNull(index)
+        if (path == null) {
+            Log.d(tag, "Photo slot ${index + 1} tapped, opening picker")
+            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setMessage(R.string.photo_remove_message)
+            .setPositiveButton(R.string.photo_remove) { _, _ ->
+                photoPaths.remove(path)
+                File(path).delete()
+                renderPhotoSlots()
+            }
+            .setNegativeButton(R.string.photo_keep, null)
+            .show()
+    }
+
+    private fun addPhoto(uri: Uri) {
+        if (photoPaths.size >= MAX_PHOTOS) return
+        lifecycleScope.launch {
+            // Decoding and shrinking a camera photo takes a moment, so keep it off the main thread
+            when (val result = withContext(Dispatchers.IO) { PhotoStager.stage(this@RequestIntakeActivity, uri) }) {
+                is PhotoStager.Result.Ok -> {
+                    if (photoPaths.size < MAX_PHOTOS) {
+                        photoPaths.add(result.path)
+                        renderPhotoSlots()
+                    } else {
+                        File(result.path).delete()
+                    }
+                }
+                is PhotoStager.Result.Bad -> {
+                    val message = when (result.problem) {
+                        PhotoStager.Problem.NotAnImage -> R.string.photo_problem_not_image
+                        PhotoStager.Problem.Unreadable -> R.string.photo_problem_unreadable
+                    }
+                    Toast.makeText(this@RequestIntakeActivity, message, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    private fun renderPhotoSlots() {
+        photoSlots.forEachIndexed { index, slot ->
+            val thumb = slot.findViewById<ImageView>(R.id.imgPhotoThumb)
+            val placeholder = slot.findViewById<ImageView>(R.id.imgPhotoPlaceholder)
+            val path = photoPaths.getOrNull(index)
+            if (path == null) {
+                thumb.visibility = View.GONE
+                placeholder.visibility = View.VISIBLE
+            } else {
+                thumb.load(File(path))
+                thumb.visibility = View.VISIBLE
+                placeholder.visibility = View.GONE
+            }
         }
     }
 
@@ -274,6 +359,7 @@ class RequestIntakeActivity : AppCompatActivity() {
         private const val EXTRA_CATEGORY = "extra_category"
         private const val STATE_URGENCY = "state_selected_urgency"
         private const val STATE_ANSWERS = "state_intake_answers"
+        private const val STATE_PHOTOS = "state_photo_paths"
         private const val TYPE_YES_NO = "yesno"
         private const val TYPE_SELECT = "select"
         private const val TYPE_TEXT = "text"
