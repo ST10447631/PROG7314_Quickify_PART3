@@ -19,7 +19,11 @@ import javax.inject.Inject
 
 sealed interface DetailUiState {
     data object Loading : DetailUiState
-    data class Loaded(val detail: RequestDetail, val alreadyRated: Boolean = false) : DetailUiState
+    data class Loaded(
+        val detail: RequestDetail,
+        val alreadyRated: Boolean = false,
+        val quote: Quote? = null
+    ) : DetailUiState
     data class Failed(val error: LoadError) : DetailUiState
 }
 
@@ -58,7 +62,7 @@ class RequestDetailViewModel @Inject constructor(
         _state.value = DetailUiState.Loading
         loadJob = viewModelScope.launch {
             _state.value = requestRepository.getRequestDetail(requestId).fold(
-                onSuccess = { DetailUiState.Loaded(it, hasRated(it, known = false)) },
+                onSuccess = { DetailUiState.Loaded(it, hasRated(it, known = false), acceptedQuote(it, null)) },
                 onFailure = { DetailUiState.Failed(it.toLoadError()) }
             )
         }
@@ -73,7 +77,11 @@ class RequestDetailViewModel @Inject constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             requestRepository.getRequestDetail(requestId).onSuccess {
-                _state.value = DetailUiState.Loaded(it, hasRated(it, known = current.alreadyRated))
+                _state.value = DetailUiState.Loaded(
+                    it,
+                    hasRated(it, known = current.alreadyRated),
+                    acceptedQuote(it, current.quote)
+                )
             }
         }
     }
@@ -89,6 +97,10 @@ class RequestDetailViewModel @Inject constructor(
             _openState.value = OpenState.Ready(route, null)
             return
         }
+        loaded.quote?.let {
+            _openState.value = OpenState.Ready(route, it)
+            return
+        }
         _openState.value = OpenState.Opening
         viewModelScope.launch {
             _openState.value = quoteRepository.getAcceptedQuote(detail.id).fold(
@@ -100,6 +112,11 @@ class RequestDetailViewModel @Inject constructor(
 
     fun onOpened() {
         _openState.value = OpenState.Idle
+    }
+
+    private suspend fun acceptedQuote(detail: RequestDetail, known: Quote?): Quote? {
+        if (detail.progress.route()?.needsAcceptedQuote != true) return null
+        return known ?: quoteRepository.getAcceptedQuote(detail.id).getOrNull()
     }
 
     private suspend fun hasRated(detail: RequestDetail, known: Boolean): Boolean {

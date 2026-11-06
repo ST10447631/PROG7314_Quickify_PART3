@@ -203,6 +203,9 @@
     <string name="request_detail_callout">Isikhathi sokufika</string>
     <string name="request_detail_address">Ikheli</string>
     <string name="request_detail_description_label">Okucelile</string>
+    <string name="request_detail_section_quote">Ikhotheshini eyamukelwe</string>
+    <string name="request_detail_section_answers">Izimpendulo zakho</string>
+    <string name="request_detail_section_details">Imininingwane</string>
     <string name="request_detail_loading">Ilayisha isicelo…</string>
     <string name="request_action_awaiting_quotes">Hlola amakhotheshini</string>
     <string name="request_action_view_quotes">Qhathanisa amakhotheshini</string>

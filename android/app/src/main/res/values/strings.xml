@@ -242,6 +242,9 @@
     <string name="request_detail_callout">Callout time</string>
     <string name="request_detail_address">Address</string>
     <string name="request_detail_description_label">What you asked for</string>
+    <string name="request_detail_section_quote">Accepted quote</string>
+    <string name="request_detail_section_answers">Your answers</string>
+    <string name="request_detail_section_details">Details</string>
     <string name="request_detail_loading">Loading request…</string>
     <string name="request_action_awaiting_quotes">Check for quotes</string>
     <string name="request_action_view_quotes">Compare quotes</string>

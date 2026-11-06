@@ -19,13 +19,19 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.quickify.app.R
+import com.quickify.app.ui.category.intakeOptionLabel
+import com.quickify.app.ui.category.intakeQuestionLabel
 import com.quickify.app.ui.category.label
 import com.quickify.app.ui.common.LoadStateView
 import com.quickify.app.ui.common.RequestProgress
 import com.quickify.app.ui.common.messageRes
 import com.quickify.app.ui.common.StatusTimelineView
+import com.quickify.app.ui.quotes.Quote
+import com.quickify.app.ui.quotes.showRatingOrNewProvider
+import com.quickify.app.ui.quotes.styleAsTierBadge
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 import com.quickify.app.ui.common.setupBackButton
 
 @AndroidEntryPoint
@@ -43,6 +49,7 @@ class RequestDetailActivity : AppCompatActivity() {
     private lateinit var timeline: StatusTimelineView
     private lateinit var notice: TextView
     private lateinit var rows: LinearLayout
+    private lateinit var answers: LinearLayout
 
     private var currentDetail: RequestDetail? = null
     private var alreadyRated = false
@@ -67,6 +74,7 @@ class RequestDetailActivity : AppCompatActivity() {
         timeline = findViewById(R.id.requestDetailTimeline)
         notice = findViewById(R.id.tvStatusNotice)
         rows = findViewById(R.id.requestDetailRows)
+        answers = findViewById(R.id.requestDetailAnswers)
         loadState = LoadStateView(findViewById(R.id.requestDetailLoadState)) { viewModel.load() }
 
         applyWindowInsets()
@@ -101,12 +109,12 @@ class RequestDetailActivity : AppCompatActivity() {
                 loadState.hide()
                 scroll.visibility = View.VISIBLE
                 alreadyRated = state.alreadyRated
-                showDetail(state.detail)
+                showDetail(state.detail, state.quote)
             }
         }
     }
 
-    private fun showDetail(detail: RequestDetail) {
+    private fun showDetail(detail: RequestDetail, quote: Quote?) {
         currentDetail = detail
 
         findViewById<TextView>(R.id.tvRequestDetailTitle).text = detail.category.label(this)
@@ -131,14 +139,13 @@ class RequestDetailActivity : AppCompatActivity() {
             RequestProgress.Expired -> showNotice(R.string.status_notice_expired)
         }
 
-        val hasDescription = detail.description.isNotBlank()
-        findViewById<View>(R.id.tvRequestDetailDescriptionLabel).visibility =
-            if (hasDescription) View.VISIBLE else View.GONE
-        findViewById<TextView>(R.id.tvRequestDetailDescription).apply {
-            text = detail.description
-            visibility = if (hasDescription) View.VISIBLE else View.GONE
-        }
+        showQuote(quote)
 
+        findViewById<View>(R.id.sectionRequestDescription).visibility =
+            if (detail.description.isNotBlank()) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.tvRequestDetailDescription).text = detail.description
+
+        populateAnswers(detail)
         populateRows(detail)
         renderOpen(viewModel.openState.value.takeUnless { it is OpenState.Ready } ?: OpenState.Idle)
     }
@@ -147,6 +154,43 @@ class RequestDetailActivity : AppCompatActivity() {
         timeline.visibility = View.GONE
         notice.setText(messageRes)
         notice.visibility = View.VISIBLE
+    }
+
+    private fun showQuote(quote: Quote?) {
+        val section = findViewById<View>(R.id.sectionRequestQuote)
+        if (quote == null) {
+            section.visibility = View.GONE
+            return
+        }
+        findViewById<TextView>(R.id.tvRequestQuoteProvider).text = quote.businessName
+        findViewById<View>(R.id.ivRequestQuoteStar).visibility = if (quote.rating > 0f) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.tvRequestQuoteRating).showRatingOrNewProvider(quote.rating)
+        findViewById<TextView>(R.id.badgeRequestQuoteTier).apply {
+            text = getString(R.string.quote_detail_tier_badge, getString(quote.tier.labelRes))
+            styleAsTierBadge(quote.tier)
+        }
+        findViewById<TextView>(R.id.tvRequestQuotePrice).text =
+            getString(R.string.quote_price, NumberFormat.getIntegerInstance().format(quote.amount))
+        section.visibility = View.VISIBLE
+    }
+
+    private fun populateAnswers(detail: RequestDetail) {
+        answers.removeAllViews()
+        detail.intakeAnswers.forEach { answer ->
+            val row = layoutInflater.inflate(R.layout.item_answer_row, answers, false)
+            row.findViewById<TextView>(R.id.tvAnswerQuestion).text =
+                intakeQuestionLabel(answer.questionKey, answer.questionKey)
+            row.findViewById<TextView>(R.id.tvAnswerValue).text = answerLabel(answer.answerValue)
+            answers.addView(row)
+        }
+        findViewById<View>(R.id.sectionRequestAnswers).visibility =
+            if (detail.intakeAnswers.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun answerLabel(value: String): String = when (value) {
+        "yes" -> getString(R.string.answer_yes)
+        "no" -> getString(R.string.answer_no)
+        else -> intakeOptionLabel(value)
     }
 
     private fun populateRows(detail: RequestDetail) {
@@ -163,6 +207,8 @@ class RequestDetailActivity : AppCompatActivity() {
         if (detail.detailsDisclosed) {
             detail.preciseAddress?.let { addRow(R.string.request_detail_address, it) }
         }
+        findViewById<View>(R.id.sectionRequestDetails).visibility =
+            if (rows.childCount == 0) View.GONE else View.VISIBLE
     }
 
     private fun addRow(@StringRes labelRes: Int, value: String) {

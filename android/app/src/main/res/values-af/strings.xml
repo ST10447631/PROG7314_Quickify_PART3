@@ -203,6 +203,9 @@
     <string name="request_detail_callout">Uitroeptyd</string>
     <string name="request_detail_address">Adres</string>
     <string name="request_detail_description_label">Waarvoor jy gevra het</string>
+    <string name="request_detail_section_quote">Aanvaarde kwotasie</string>
+    <string name="request_detail_section_answers">Jou antwoorde</string>
+    <string name="request_detail_section_details">Besonderhede</string>
     <string name="request_detail_loading">Laai tans versoek…</string>
     <string name="request_action_awaiting_quotes">Kyk vir kwotasies</string>
     <string name="request_action_view_quotes">Vergelyk kwotasies</string>

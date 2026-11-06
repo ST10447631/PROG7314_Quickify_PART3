@@ -92,7 +92,20 @@ class RequestDetailViewModelTest {
         viewModel.open()
 
         assertEquals(OpenState.Idle, viewModel.openState.value)
-        coVerify(exactly = 0) { quotes.getAcceptedQuote(any()) }
+        coVerify(exactly = 1) { quotes.getAcceptedQuote(any()) }
+    }
+
+    @Test
+    fun theAcceptedQuoteLoadsWithTheRequestAndIsReusedWhenOpening() {
+        coEvery { requests.getRequestDetail(requestId) } returns Result.success(detail(RequestStatus.EN_ROUTE))
+        val viewModel = viewModel()
+
+        assertEquals(quote, loaded(viewModel).quote)
+
+        viewModel.open()
+
+        assertEquals(OpenState.Ready(RequestRoute.TRACKING, quote), viewModel.openState.value)
+        coVerify(exactly = 1) { quotes.getAcceptedQuote(requestId) }
     }
 
     @Test
